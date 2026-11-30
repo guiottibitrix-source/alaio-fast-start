@@ -63,3 +63,60 @@ h1,h2,h3,.page-title,.section-title{font-family:var(--font-display)}
 [dir=rtl] .fab,[dir=rtl] .apanel{right:auto;left:20px}
 [dir=rtl] ul.points li .stage-pill{margin-left:0;margin-right:6px}
 @media (max-width:720px){.stats{gap:8px;min-width:0}.chip.level{display:none}.brand-row{gap:8px}.userbox .ut{display:none}.logo-sub{display:none}.langsel{max-width:112px}.fab span{display:none}.fab{padding:14px}}
+
+/* ===== Light theme (default). Brandbook: Soft Cloud / Lavender / Pure White surfaces, Midnight Ink text, Creative Violet accent ===== */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg-1:rgba(37,30,73,.03);--card:#FFFFFF;--card-2:#F4EEFF;--border:rgba(37,30,73,.12);--overlay:#FFFFFF;--header:rgba(255,255,255,.9);
+  --text-1:#251E49;--text-2:rgba(37,30,73,.8);--text-3:rgba(37,30,73,.64);
+  --accent:#7438E3;--accent-ink:#FFFFFF;--danger:#C2307A;--info:#7438E3;--secondary-accent:#7438E3;--warning:#EE5EA0;--positive:#7438E3;
+  --glow:0 1px 2px rgba(37,30,73,.06),0 10px 28px rgba(37,30,73,.08);
+}
+:root[data-theme="light"] html,html[data-theme="light"]{background:radial-gradient(900px 520px at 92% -10%,rgba(166,119,252,.20) 0%,transparent 62%),radial-gradient(700px 480px at -8% 108%,rgba(255,138,243,.12) 0%,transparent 60%),radial-gradient(600px 420px at 40% 120%,rgba(255,217,114,.18) 0%,transparent 60%),#F4F4F4;background-attachment:fixed}
+html[data-theme="light"] .card,html[data-theme="light"] .kpi-card,html[data-theme="light"] .lesson-row,html[data-theme="light"] .stage,html[data-theme="light"] .res{box-shadow:0 1px 2px rgba(37,30,73,.05),0 6px 20px rgba(37,30,73,.05)}
+/* the hero is always the violet brand block: keep its yellow button and white text */
+html[data-theme="light"] .hero-card{--accent:#FFD972;--accent-ink:#251E49;--text-1:#FFFFFF}
+html[data-theme="light"] .logo{color:#251E49}
+html[data-theme="light"] .chip.level{background:#F4EEFF;border-color:rgba(116,56,227,.3);color:#7438E3}
+html[data-theme="light"] .chip strong{color:#7438E3}
+html[data-theme="light"] .userbox .avatar{border-color:rgba(37,30,73,.15);background:#F4EEFF}
+html[data-theme="light"] .langsel{background:#fff}
+html[data-theme="light"] .toast{background:#251E49;color:#fff;border-color:#251E49}
+html[data-theme="light"] .toast b{color:#FFD972}
+html[data-theme="light"] .apanel{box-shadow:0 20px 60px rgba(37,30,73,.25)}
+html[data-theme="light"] .amsg.ai{background:#F4EEFF}
+html[data-theme="light"] .node.done .dot,html[data-theme="light"] .lesson-row.done .dot{color:#fff}
+html[data-theme="light"] .fab{color:#251E49}
+html[data-theme="light"] .qback{background:rgba(37,30,73,.55)}
+html[data-theme="light"] .explain{background:#F4EEFF;border-color:rgba(116,56,227,.3)}
+html[data-theme="light"] .btn.warnish{border-color:#C2307A;color:#C2307A}
+html[data-theme="light"] .btn.warnish:hover{background:rgba(238,94,160,.1)}
+html[data-theme="light"] .qd.review{background:#EE5EA0}
+/* lesson diagrams were drawn for a dark page: remap their colors */
+html[data-theme="light"] .fig svg [fill="#FFFFFF"]{fill:#251E49}
+html[data-theme="light"] .fig svg [fill="#CBC2E8"]{fill:rgba(37,30,73,.78)}
+html[data-theme="light"] .fig svg [fill="#9C93C2"]{fill:rgba(37,30,73,.62)}
+html[data-theme="light"] .fig svg [stroke="#9C93C2"]{stroke:rgba(37,30,73,.5)}
+html[data-theme="light"] .fig svg [fill="rgba(255,255,255,.06)"],html[data-theme="light"] .fig svg [fill="rgba(255,255,255,.05)"]{fill:rgba(37,30,73,.05)}
+html[data-theme="light"] .fig svg [stroke="rgba(255,255,255,.14)"],html[data-theme="light"] .fig svg [stroke="rgba(255,255,255,.12)"]{stroke:rgba(37,30,73,.2)}
+html[data-theme="light"] .fig svg [fill="#FFD972"]{fill:#7438E3}
+html[data-theme="light"] .fig svg [stroke="#FFD972"]{stroke:#7438E3}
+html[data-theme="light"] .fig svg [fill="#FF8AF3"]{fill:#C2307A}
+html[data-theme="light"] .fig svg [fill="rgba(255,217,114,.10)"],html[data-theme="light"] .fig svg [fill="rgba(255,217,114,.12)"],html[data-theme="light"] .fig svg [fill="rgba(255,217,114,.06)"],html[data-theme="light"] .fig svg [fill="rgba(255,217,114,.16)"]{fill:rgba(116,56,227,.08)}
+/* theme toggle */
+.themebtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:var(--radius-pill);background:var(--card-2);border:1px solid var(--border);color:var(--text-1);cursor:pointer;flex-shrink:0}
+.themebtn:hover{border-color:var(--accent)}
+html[data-theme="light"] .hero-card{color:#fff}
+html[data-theme="light"] .node .dot,html[data-theme="light"] .lesson-row .dot{background:#fff}
+html[data-theme="light"] .node.done .dot,html[data-theme="light"] .lesson-row.done .dot{background:var(--accent)}
+html[data-theme="light"] .node.trophy.won .dot{background:var(--warning)}
+html[data-theme="light"] .node.current .dot{border-color:#7438E3;box-shadow:0 0 0 4px rgba(116,56,227,.16),0 0 22px rgba(116,56,227,.22)}
+html[data-theme="light"] .node.partial .dot{color:#7438E3}
+html[data-theme="light"] .qcard{background:#fff;border-color:rgba(116,56,227,.3);box-shadow:0 24px 60px rgba(37,30,73,.3)}
+html[data-theme="light"] input[type=range]::-webkit-slider-thumb{border-color:#fff}
+html[data-theme="light"] .rail{background:#E9E4F7}
+html[data-theme="light"] .btn.primary{background:#7438E3;color:#fff}
+html[data-theme="light"] .btn.primary:hover{background:#5F2CC0}
+html[data-theme="light"] .hero-card .btn.primary{background:#FFD972;color:#251E49}
+html[data-theme="light"] .hero-card .btn.primary:hover{background:#FFE48F}
+html[data-theme="light"] a.ext{color:#7438E3}

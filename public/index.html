@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Alaio Fast Start</title>
 <link rel="icon" href="/_gw/icon">
+<script>/* apply the theme before first paint: saved choice, else light by day / dark at night or when the browser prefers dark */
+(function(){var m='auto';try{m=localStorage.getItem('afs-theme')||'auto'}catch(e){}
+var hr=new Date().getHours(),night=hr>=19||hr<6,pd=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+document.documentElement.dataset.theme=(m==='dark'||(m==='auto'&&(pd||night)))?'dark':'light'})()</script>
 <link rel="stylesheet" href="/assets/fonts/inter.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@500;600&display=swap">

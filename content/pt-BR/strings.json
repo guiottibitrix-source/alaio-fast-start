@@ -125,5 +125,10 @@
  "openFromPortalBody": "O Alaio Fast Start entra automaticamente com o seu perfil do Portal de Parceiros. Abra-o de dentro do portal.",
  "loadError": "Algo deu errado ao carregar. Recarregue a página.",
  "sessionExpired": "Sua sessão expirou. Abra o app novamente pelo Portal de Parceiros.",
- "loading": "Carregando…"
+ "loading": "Carregando…",
+ "themeLabel": "Tema",
+ "themeAuto": "Automático (segue o navegador e o horário)",
+ "themeLight": "Claro",
+ "themeDark": "Escuro",
+ "themeToast": "Tema: {mode}"
 }

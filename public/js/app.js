@@ -7,6 +7,23 @@ const S = { lang: 'en', langs: {}, strings: {}, ui: {}, shared: {}, user: null, 
   calc: { market: 'USD', line: 'E', bill: 0, on: new Set([1, 3, 4, 6, 8, 16]), users: 50 } };
 const t = (k, v) => { let s = S.strings[k] ?? k; if (v) for (const [a, b] of Object.entries(v)) s = s.replaceAll('{' + a + '}', b); return s; };
 
+/* ---------- theme: auto (browser preference or night time, by the browser's timezone) / light / dark ---------- */
+const THEMES = ['auto', 'light', 'dark'];
+const themeMode = () => { const m = LS.get('afs-theme'); return THEMES.includes(m) ? m : 'auto'; };
+const resolveTheme = m => { if (m !== 'auto') return m; const h = new Date().getHours(); return (matchMedia('(prefers-color-scheme: dark)').matches || h >= 19 || h < 6) ? 'dark' : 'light'; };
+function applyTheme() {
+  const th = resolveTheme(themeMode()); document.documentElement.dataset.theme = th;
+  const logo = $('#logo img'); if (logo) logo.src = th === 'dark' ? '/assets/brand/logo-horizontal-gradient-white.svg' : '/assets/brand/logo-horizontal-gradient-dark.svg';
+  const b = $('#themebtn'); if (b) { const lbl = t('theme' + { auto: 'Auto', light: 'Light', dark: 'Dark' }[themeMode()]); b.title = b.ariaLabel = t('themeLabel') + ': ' + lbl; b.innerHTML = themeIcon(themeMode()); }
+}
+const themeIcon = m => ({
+  light: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  dark: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>',
+  auto: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg>'
+}[m]);
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (themeMode() === 'auto') applyTheme(); });
+setInterval(() => { if (themeMode() === 'auto') applyTheme(); }, 10 * 60 * 1000);
+
 /* ---------- api ---------- */
 async function api(path, { method = 'GET', body } = {}) {
   const r = await fetch(path, { method, headers: { ...(S.token ? { authorization: 'Bearer ' + S.token } : {}), ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
@@ -80,7 +97,7 @@ function renderHeader(route) {
   const u = S.user, ph = safePhoto(u.photo);
   const langOpts = Object.entries(S.langs).map(([k, v]) => `<option value="${esc(k)}"${k === S.lang ? ' selected' : ''}>${esc(v.name)}</option>`).join('');
   $('#stats').innerHTML = `<span class="chip pct">${pct}% ${t('complete')}</span><span class="chip">${svg('bolt', 'var(--accent)', 14)}<strong>${xpNow}</strong> / ${xpMax} XP</span>
-    <select class="langsel" id="lang" aria-label="${esc(t('langLabel'))}">${langOpts}</select>
+    <button class="themebtn" id="themebtn" type="button"></button><select class="langsel" id="lang" aria-label="${esc(t('langLabel'))}">${langOpts}</select>
     <div class="userbox">${ph ? `<img class="avatar" src="${esc(ph)}" alt="" referrerpolicy="no-referrer">` : `<div class="avatar" aria-hidden="true">${esc(initials(u.name))}</div>`}
       <div class="ut"><span class="un">${esc(u.name)}</span><span class="uc">${esc(u.company || '')}</span></div>${u.level ? `<span class="chip level" title="${esc(t('partnerLevel'))}">${esc(u.level)}</span>` : ''}</div>`;
   const node = (href, cls, inner, label, aria, locked) => `<a class="node ${cls}${locked ? ' locked' : ''}" ${locked ? 'aria-disabled="true" data-locked="1"' : `href="#${href}"`} aria-label="${esc(aria)}"${cls.includes('current') ? ' aria-current="page"' : ''}><span class="dot">${inner}</span><span class="node-label">${esc(label)}</span></a>`;
@@ -93,6 +110,7 @@ function renderHeader(route) {
   });
   const rl = !allDone();
   h += node('review', 'trophy' + (S.course.confirmed ? ' won done' : '') + (route === 'review' ? ' current' : ''), rl ? lockSvg(15) : svg('trophy', 'currentColor', 17), S.course.confirmed ? t('navReviewDone') : t('navReview'), t('finalTitle'), rl);
+  applyTheme();
   const track = $('#track'); track.style.gridTemplateColumns = `repeat(${N + 1},1fr)`; track.innerHTML = h;
   const rail = $('.rail', track); rail.style.left = `calc(100%/${(N + 1) * 2})`; rail.style.right = rail.style.left;
   const idx = S.course.confirmed ? N : Math.min(N, doneCount() + 1), w = (idx / N * 100) + '%', fill = $('#fill');
@@ -323,6 +341,7 @@ document.addEventListener('click', async e => {
     if (d.line) { S.calc.line = d.line; return refreshCalc(); }
     if (d.bill !== undefined) { S.calc.bill = +d.bill; return refreshCalc(); }
     const i = +d.app; S.calc.on.has(i) ? S.calc.on.delete(i) : S.calc.on.add(i); ca.classList.toggle('on'); ca.setAttribute('aria-pressed', S.calc.on.has(i)); return updateCalc(); }
+  if (el.closest('#themebtn')) { const m = THEMES[(THEMES.indexOf(themeMode()) + 1) % 3]; LS.set('afs-theme', m); applyTheme(); const nm = t('theme' + { auto: 'Auto', light: 'Light', dark: 'Dark' }[m]); return toast(esc(t('themeToast', { mode: m === 'auto' ? nm.split(' (')[0] + ' · ' + t('theme' + (resolveTheme('auto') === 'dark' ? 'Dark' : 'Light')) : nm }))); }
   const lk = el.closest('[data-locked]'); if (lk) { e.preventDefault(); return toast(esc(t('lockedToast'))); }
   const q = el.closest('[data-quiz]'); if (q) return openQuiz(+q.dataset.quiz, !!q.dataset.summary);
   if (S.q) {

@@ -137,5 +137,10 @@
  "openFromPortalBody": "Alaio Fast Start signs you in automatically with your Partner Portal profile. Please open it from inside the portal.",
  "loadError": "Something went wrong while loading. Please reload the page.",
  "sessionExpired": "Your session expired. Please reopen the app from the Partner Portal.",
- "loading": "Loading…"
+ "loading": "Loading…",
+ "themeLabel": "Theme",
+ "themeAuto": "Auto (follows your browser and time of day)",
+ "themeLight": "Light",
+ "themeDark": "Dark",
+ "themeToast": "Theme: {mode}"
 }
