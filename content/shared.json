@@ -1,0 +1,366 @@
+{
+ "CALC_DATA": {
+  "USD": {
+   "label": "International (US$)",
+   "pat": "US$ #",
+   "th": ",",
+   "src": "https://www.bitrix24.com/prices/",
+   "tariffs": {
+    "Basic": {
+     "E": [
+      69,
+      49
+     ],
+     "V": [
+      89,
+      59
+     ]
+    },
+    "Standard": {
+     "E": [
+      144,
+      99
+     ],
+     "V": [
+      199,
+      120
+     ]
+    },
+    "Professional": {
+     "E": [
+      289,
+      199
+     ],
+     "V": [
+      399,
+      240
+     ]
+    },
+    "Enterprise": {
+     "E": [
+      579,
+      399
+     ],
+     "V": [
+      799,
+      480
+     ]
+    }
+   },
+   "apps": [
+    [
+     "Slack",
+     10,
+     "slack"
+    ],
+    [
+     "Asana",
+     15,
+     "asana"
+    ],
+    [
+     "Teams",
+     7,
+     "teams"
+    ],
+    [
+     "Google Drive",
+     13,
+     "google_drive"
+    ],
+    [
+     "Salesforce",
+     25,
+     "salesforce"
+    ],
+    [
+     "HubSpot",
+     15,
+     "hubspot"
+    ],
+    [
+     "ChatGPT",
+     20,
+     "chat_gpt"
+    ],
+    [
+     "Jira",
+     12,
+     "jira"
+    ],
+    [
+     "Clockify",
+     9,
+     "clockify"
+    ],
+    [
+     "Pipedrive",
+     56,
+     "pipedrive"
+    ],
+    [
+     "monday.com",
+     12,
+     "monday"
+    ],
+    [
+     "Trello",
+     11,
+     "trello"
+    ],
+    [
+     "ClickUp",
+     20,
+     "clickup"
+    ],
+    [
+     "Zoho",
+     45,
+     "zoho"
+    ],
+    [
+     "Wrike",
+     25,
+     "wrike"
+    ],
+    [
+     "Wix",
+     29,
+     "wix"
+    ],
+    [
+     "Miro",
+     12,
+     "miro"
+    ],
+    [
+     "Calendly",
+     11,
+     "calendly"
+    ]
+   ]
+  },
+  "BRL": {
+   "label": "Brazil (R$)",
+   "pat": "R$ #",
+   "th": ".",
+   "src": "https://www.bitrix24.com.br/prices/",
+   "tariffs": {
+    "Basic": {
+     "E": [
+      399,
+      279
+     ],
+     "V": [
+      549,
+      363
+     ]
+    },
+    "Standard": {
+     "E": [
+      799,
+      559
+     ],
+     "V": [
+      1099,
+      660
+     ]
+    },
+    "Professional": {
+     "E": [
+      1599,
+      1119
+     ],
+     "V": [
+      2199,
+      1320
+     ]
+    },
+    "Enterprise": {
+     "E": [
+      3199,
+      2239
+     ],
+     "V": [
+      4399,
+      2640
+     ]
+    }
+   },
+   "apps": [
+    [
+     "RD Station",
+     83,
+     "rd_station"
+    ],
+    [
+     "Asana",
+     71,
+     "asana"
+    ],
+    [
+     "Kommo",
+     132,
+     "kommo"
+    ],
+    [
+     "Google Drive",
+     68,
+     "google_drive"
+    ],
+    [
+     "Salesforce",
+     131,
+     "salesforce"
+    ],
+    [
+     "HubSpot",
+     79,
+     "hubspot"
+    ],
+    [
+     "ChatGPT",
+     105,
+     "chat_gpt"
+    ],
+    [
+     "Jira",
+     45,
+     "jira"
+    ],
+    [
+     "Clockify",
+     37,
+     "clockify"
+    ],
+    [
+     "Pipedrive",
+     293,
+     "pipedrive"
+    ],
+    [
+     "monday.com",
+     79,
+     "monday"
+    ],
+    [
+     "Trello",
+     31,
+     "trello"
+    ],
+    [
+     "ClickUp",
+     105,
+     "clickup"
+    ],
+    [
+     "Zoho",
+     236,
+     "zoho"
+    ],
+    [
+     "Wrike",
+     131,
+     "wrike"
+    ],
+    [
+     "Wix",
+     152,
+     "wix"
+    ],
+    [
+     "Miro",
+     52,
+     "miro"
+    ],
+    [
+     "Calendly",
+     63,
+     "calendly"
+    ]
+   ]
+  }
+ },
+ "PLAN_USERS": {
+  "Basic": 5,
+  "Standard": 50,
+  "Professional": 100,
+  "Enterprise": 250
+ },
+ "CALC_DEFAULT": [
+  1,
+  3,
+  4,
+  6,
+  8,
+  16
+ ],
+ "FIG": {
+  "oneTier": "<svg viewBox=\"0 0 760 210\" role=\"img\" aria-label=\"One-tier model: Alaio sells to you at the partner price, you resell to the client at the official price and add your services\">\n <defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#FFD972\"/></marker></defs>\n <g font-family=\"inherit\" font-size=\"13\">\n  <rect x=\"10\" y=\"50\" width=\"170\" height=\"96\" rx=\"14\" fill=\"rgba(255,255,255,.06)\" stroke=\"rgba(255,255,255,.14)\"/>\n  <text x=\"95\" y=\"88\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\" font-size=\"16\">Alaio</text>\n  <text x=\"95\" y=\"112\" text-anchor=\"middle\" fill=\"#CBC2E8\">Partner Store</text>\n  <rect x=\"295\" y=\"38\" width=\"170\" height=\"120\" rx=\"14\" fill=\"rgba(255,217,114,.10)\" stroke=\"#FFD972\"/>\n  <text x=\"380\" y=\"80\" text-anchor=\"middle\" fill=\"#FFD972\" font-weight=\"700\" font-size=\"16\">You</text>\n  <text x=\"380\" y=\"104\" text-anchor=\"middle\" fill=\"#FFFFFF\">Margin on the license</text>\n  <text x=\"380\" y=\"124\" text-anchor=\"middle\" fill=\"#FFFFFF\">+ 100% of your services</text>\n  <rect x=\"580\" y=\"50\" width=\"170\" height=\"96\" rx=\"14\" fill=\"rgba(255,255,255,.06)\" stroke=\"rgba(255,255,255,.14)\"/>\n  <text x=\"665\" y=\"88\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\" font-size=\"16\">Client</text>\n  <text x=\"665\" y=\"112\" text-anchor=\"middle\" fill=\"#CBC2E8\">Pays the official price</text>\n  <line x1=\"186\" y1=\"98\" x2=\"288\" y2=\"98\" stroke=\"#FFD972\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n  <text x=\"237\" y=\"86\" text-anchor=\"middle\" fill=\"#CBC2E8\" font-size=\"12\">partner price</text>\n  <line x1=\"471\" y1=\"98\" x2=\"573\" y2=\"98\" stroke=\"#FFD972\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n  <text x=\"522\" y=\"86\" text-anchor=\"middle\" fill=\"#CBC2E8\" font-size=\"12\">official price</text>\n  <text x=\"522\" y=\"120\" text-anchor=\"middle\" fill=\"#CBC2E8\" font-size=\"12\">+ services</text>\n  <text x=\"380\" y=\"196\" text-anchor=\"middle\" fill=\"#9C93C2\" font-size=\"12\">Renewals, upgrades and extra services keep the cycle going every year</text>\n </g></svg>",
+  "ladder": "<svg viewBox=\"0 0 760 230\" role=\"img\" aria-label=\"Partner levels: Bronze, Silver, Gold\">\n <g font-family=\"inherit\">\n  <rect x=\"10\" y=\"140\" width=\"235\" height=\"80\" rx=\"14\" fill=\"rgba(205,127,50,.16)\" stroke=\"#cd7f32\"/>\n  <text x=\"30\" y=\"170\" fill=\"#e4a46a\" font-weight=\"700\" font-size=\"16\">Bronze</text>\n  <text x=\"30\" y=\"193\" fill=\"#FFFFFF\" font-size=\"13\">On acceptance. This course</text>\n  <text x=\"30\" y=\"210\" fill=\"#FFFFFF\" font-size=\"13\">unlocks your 20% discount</text>\n  <rect x=\"262\" y=\"80\" width=\"235\" height=\"140\" rx=\"14\" fill=\"rgba(200,200,220,.10)\" stroke=\"#c9c9de\"/>\n  <text x=\"282\" y=\"110\" fill=\"#e2e2f0\" font-weight=\"700\" font-size=\"16\">Silver</text>\n  <text x=\"282\" y=\"133\" fill=\"#FFFFFF\" font-size=\"13\">Course 2 completed</text>\n  <text x=\"282\" y=\"151\" fill=\"#FFFFFF\" font-size=\"13\">+ sales requirements</text>\n  <text x=\"282\" y=\"175\" fill=\"#CBC2E8\" font-size=\"12\">Bigger discount, listing in</text>\n  <text x=\"282\" y=\"192\" fill=\"#CBC2E8\" font-size=\"12\">the Partner Directory</text>\n  <rect x=\"514\" y=\"20\" width=\"235\" height=\"200\" rx=\"14\" fill=\"rgba(255,217,114,.12)\" stroke=\"#FFD972\"/>\n  <text x=\"534\" y=\"50\" fill=\"#FFD972\" font-weight=\"700\" font-size=\"16\">Gold</text>\n  <text x=\"534\" y=\"73\" fill=\"#FFFFFF\" font-size=\"13\">Higher sales requirements</text>\n  <text x=\"534\" y=\"97\" fill=\"#CBC2E8\" font-size=\"12\">Highest discount, priority in</text>\n  <text x=\"534\" y=\"114\" fill=\"#CBC2E8\" font-size=\"12\">the directory and more</text>\n  <text x=\"534\" y=\"131\" fill=\"#CBC2E8\" font-size=\"12\">co-marketing options</text>\n </g></svg>",
+  "cartCheckout": "<svg viewBox=\"0 0 760 270\" role=\"img\" aria-label=\"The cart shows the full price; the partner discount appears only on the checkout page\">\n <defs><marker id=\"ar2\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#FFD972\"/></marker></defs>\n <g font-family=\"inherit\" font-size=\"13\">\n  <rect x=\"10\" y=\"10\" width=\"320\" height=\"250\" rx=\"14\" fill=\"rgba(255,255,255,.05)\" stroke=\"rgba(255,255,255,.14)\"/>\n  <rect x=\"10\" y=\"10\" width=\"320\" height=\"34\" rx=\"14\" fill=\"rgba(255,255,255,.06)\"/>\n  <circle cx=\"30\" cy=\"27\" r=\"4\" fill=\"#FF8AF3\"/><circle cx=\"44\" cy=\"27\" r=\"4\" fill=\"#FFD972\"/><circle cx=\"58\" cy=\"27\" r=\"4\" fill=\"#A677FC\"/>\n  <text x=\"80\" y=\"31\" fill=\"#CBC2E8\" font-size=\"12\">Partner Store · Cart</text>\n  <text x=\"30\" y=\"76\" fill=\"#FFFFFF\" font-weight=\"700\" font-size=\"15\">Cart</text>\n  <text x=\"30\" y=\"106\" fill=\"#CBC2E8\">Professional, 12 months</text><text x=\"310\" y=\"106\" text-anchor=\"end\" fill=\"#FFFFFF\">$1,000.00</text>\n  <line x1=\"30\" y1=\"122\" x2=\"310\" y2=\"122\" stroke=\"rgba(255,255,255,.12)\"/>\n  <text x=\"30\" y=\"146\" fill=\"#FFFFFF\" font-weight=\"700\">Total</text><text x=\"310\" y=\"146\" text-anchor=\"end\" fill=\"#FFFFFF\" font-weight=\"700\">$1,000.00</text>\n  <rect x=\"30\" y=\"166\" width=\"280\" height=\"40\" rx=\"10\" fill=\"rgba(255,138,243,.12)\" stroke=\"rgba(255,138,243,.5)\"/>\n  <text x=\"170\" y=\"191\" text-anchor=\"middle\" fill=\"#FF8AF3\" font-size=\"12.5\">No discount here yet. This is normal.</text>\n  <rect x=\"200\" y=\"218\" width=\"110\" height=\"30\" rx=\"15\" fill=\"#FFD972\"/><text x=\"255\" y=\"238\" text-anchor=\"middle\" fill=\"#251E49\" font-weight=\"700\" font-size=\"12.5\">Checkout</text>\n  <line x1=\"338\" y1=\"135\" x2=\"420\" y2=\"135\" stroke=\"#FFD972\" stroke-width=\"2\" marker-end=\"url(#ar2)\"/>\n  <rect x=\"430\" y=\"10\" width=\"320\" height=\"250\" rx=\"14\" fill=\"rgba(255,217,114,.06)\" stroke=\"#FFD972\"/>\n  <rect x=\"430\" y=\"10\" width=\"320\" height=\"34\" rx=\"14\" fill=\"rgba(255,255,255,.06)\"/>\n  <circle cx=\"450\" cy=\"27\" r=\"4\" fill=\"#FF8AF3\"/><circle cx=\"464\" cy=\"27\" r=\"4\" fill=\"#FFD972\"/><circle cx=\"478\" cy=\"27\" r=\"4\" fill=\"#A677FC\"/>\n  <text x=\"500\" y=\"31\" fill=\"#CBC2E8\" font-size=\"12\">Partner Store · Checkout</text>\n  <text x=\"450\" y=\"76\" fill=\"#FFFFFF\" font-weight=\"700\" font-size=\"15\">Checkout</text>\n  <text x=\"450\" y=\"104\" fill=\"#CBC2E8\">Client account URL</text><text x=\"730\" y=\"104\" text-anchor=\"end\" fill=\"#FFFFFF\">client.bitrix24.com</text>\n  <text x=\"450\" y=\"128\" fill=\"#CBC2E8\">Professional, 12 months</text><text x=\"730\" y=\"128\" text-anchor=\"end\" fill=\"#FFFFFF\">$1,000.00</text>\n  <rect x=\"444\" y=\"138\" width=\"292\" height=\"28\" rx=\"8\" fill=\"rgba(255,217,114,.16)\"/>\n  <text x=\"450\" y=\"157\" fill=\"#FFD972\" font-weight=\"700\">Partner discount (20%)</text><text x=\"730\" y=\"157\" text-anchor=\"end\" fill=\"#FFD972\" font-weight=\"700\">−$200.00</text>\n  <line x1=\"450\" y1=\"180\" x2=\"730\" y2=\"180\" stroke=\"rgba(255,255,255,.12)\"/>\n  <text x=\"450\" y=\"204\" fill=\"#FFFFFF\" font-weight=\"700\">You pay</text><text x=\"730\" y=\"204\" text-anchor=\"end\" fill=\"#FFFFFF\" font-weight=\"700\">$800.00</text>\n  <text x=\"450\" y=\"238\" fill=\"#9C93C2\" font-size=\"12\">Client still pays you the official $1,000</text>\n </g></svg>",
+  "help": "<svg viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"Where to get help, in order: Partner FAQ and Helpdesk, support chat in your NFR, partner email, your manager\">\n <defs><marker id=\"ar3\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#9C93C2\"/></marker></defs>\n <g font-family=\"inherit\" font-size=\"13\">\n  <rect x=\"10\" y=\"20\" width=\"160\" height=\"110\" rx=\"14\" fill=\"rgba(255,217,114,.10)\" stroke=\"#FFD972\"/><text x=\"26\" y=\"48\" fill=\"#FFD972\" font-weight=\"700\">1</text><text x=\"26\" y=\"72\" fill=\"#FFFFFF\" font-weight=\"700\">Partner FAQ</text><text x=\"26\" y=\"90\" fill=\"#FFFFFF\" font-weight=\"700\">and Helpdesk</text><text x=\"26\" y=\"116\" fill=\"#CBC2E8\" font-size=\"12\">Most answers are here</text><line x1=\"174\" y1=\"75\" x2=\"196\" y2=\"75\" stroke=\"#9C93C2\" stroke-width=\"2\" marker-end=\"url(#ar3)\"/><rect x=\"200\" y=\"20\" width=\"160\" height=\"110\" rx=\"14\" fill=\"rgba(255,255,255,.05)\" stroke=\"rgba(255,255,255,.14)\"/><text x=\"216\" y=\"48\" fill=\"#9C93C2\" font-weight=\"700\">2</text><text x=\"216\" y=\"72\" fill=\"#FFFFFF\" font-weight=\"700\">Support chat</text><text x=\"216\" y=\"90\" fill=\"#FFFFFF\" font-weight=\"700\">in your NFR</text><text x=\"216\" y=\"116\" fill=\"#CBC2E8\" font-size=\"12\">Technical questions</text><line x1=\"364\" y1=\"75\" x2=\"386\" y2=\"75\" stroke=\"#9C93C2\" stroke-width=\"2\" marker-end=\"url(#ar3)\"/><rect x=\"390\" y=\"20\" width=\"160\" height=\"110\" rx=\"14\" fill=\"rgba(255,255,255,.05)\" stroke=\"rgba(255,255,255,.14)\"/><text x=\"406\" y=\"48\" fill=\"#9C93C2\" font-weight=\"700\">3</text><text x=\"406\" y=\"72\" fill=\"#FFFFFF\" font-weight=\"700\">partners@</text><text x=\"406\" y=\"90\" fill=\"#FFFFFF\" font-weight=\"700\">bitrix24.com</text><text x=\"406\" y=\"116\" fill=\"#CBC2E8\" font-size=\"12\">Account and orders</text><line x1=\"554\" y1=\"75\" x2=\"576\" y2=\"75\" stroke=\"#9C93C2\" stroke-width=\"2\" marker-end=\"url(#ar3)\"/><rect x=\"580\" y=\"20\" width=\"160\" height=\"110\" rx=\"14\" fill=\"rgba(255,255,255,.05)\" stroke=\"rgba(255,255,255,.14)\"/><text x=\"596\" y=\"48\" fill=\"#9C93C2\" font-weight=\"700\">4</text><text x=\"596\" y=\"72\" fill=\"#FFFFFF\" font-weight=\"700\">Your manager</text><text x=\"596\" y=\"90\" fill=\"#FFFFFF\" font-weight=\"700\"></text><text x=\"596\" y=\"116\" fill=\"#CBC2E8\" font-size=\"12\">Deals and exceptions</text>\n </g></svg>"
+ },
+ "ICON": {
+  "book": "<path d=\"M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z\"/><path d=\"M20 17v5H6.5A2.5 2.5 0 014 19.5\"/>",
+  "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>",
+  "pct": "<path d=\"M19 5L5 19\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/>",
+  "medal": "<circle cx=\"12\" cy=\"8\" r=\"6\"/><path d=\"M9 14.5L6 22l6-3 6 3-3-7.5\"/>",
+  "check": "<path d=\"M20 6L9 17l-5-5\"/>",
+  "home": "<path d=\"M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z\"/>",
+  "trophy": "<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z\"/><path d=\"M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3\"/>",
+  "bolt": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/>",
+  "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18\"/>",
+  "file": "<path d=\"M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/>",
+  "buoy": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6\"/>",
+  "help": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9a2.5 2.5 0 015 .5c0 1.8-2.5 2-2.5 4M12 17.5v.5\"/>",
+  "bag": "<path d=\"M5 8h14l-1 12H6z\"/><path d=\"M9 8V6a3 3 0 016 0v2\"/>",
+  "spark": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/>",
+  "users": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0113 0\"/><path d=\"M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6\"/>",
+  "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\"/><path d=\"M3.5 6.5l8.5 6.5 8.5-6.5\"/>",
+  "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0116 0\"/>",
+  "reset": "<path d=\"M3 12a9 9 0 1 0 3-6.7L3 8\"/><path d=\"M3 3v5h5\"/>",
+  "bulb": "<path d=\"M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z\"/>",
+  "alert": "<path d=\"M12 3l9.5 17H2.5z\"/><path d=\"M12 10v4M12 17.5v.5\"/>",
+  "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6M12 7.5v.5\"/>",
+  "ext": "<path d=\"M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5\"/>"
+ },
+ "imgExt": {
+  "p_duo": "webp",
+  "p_woman": "webp",
+  "p_suit": "webp",
+  "p_headset": "webp",
+  "p_point": "webp",
+  "p_home": "webp",
+  "a_aska": "webp",
+  "a_reyada": "webp",
+  "a_hugo": "webp",
+  "t_anna": "webp",
+  "t_gustavo": "webp",
+  "t_elias": "webp",
+  "t_joao": "webp",
+  "m_romualdo": "webp",
+  "m_juliano": "webp",
+  "m_eduardo": "webp",
+  "ic_miro": "webp",
+  "ic_wix": "webp",
+  "ic_calendly": "webp",
+  "ic_clockify": "webp",
+  "ic_google_drive": "webp",
+  "ic_wrike": "webp",
+  "ic_chat_gpt": "webp",
+  "ic_kommo": "webp",
+  "ic_zoho": "webp",
+  "ic_hubspot": "webp",
+  "ic_trello": "webp",
+  "ic_jira": "webp",
+  "ic_asana": "webp",
+  "ic_slack": "webp",
+  "ic_clickup": "webp",
+  "ic_pipedrive": "webp",
+  "ic_monday": "webp",
+  "ic_rd_station": "webp",
+  "ic_teams": "webp",
+  "ic_salesforce": "webp"
+ }
+}

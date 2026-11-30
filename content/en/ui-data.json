@@ -1,0 +1,82 @@
+{
+ "TEAM": [
+  {
+   "n": "Gustavo Guiotti",
+   "r": "Onboarding Manager",
+   "reg": "Brazil",
+   "img": "t_gustavo",
+   "regions": [
+    "BR"
+   ],
+   "d": "Guides you from day one to your first sale and answers your questions along the way."
+  },
+  {
+   "n": "João Guiotti",
+   "r": "Head of Onboarding",
+   "img": "t_joao",
+   "regions": [],
+   "d": "Designs the onboarding journey and the courses you’re taking right now."
+  },
+  {
+   "n": "Anna Emelyanova",
+   "r": "Head of Partner Development",
+   "img": "t_anna",
+   "regions": [],
+   "d": "Builds the programs, playbooks and growth paths that take partners to Silver and Gold."
+  },
+  {
+   "n": "Elias Zekria",
+   "r": "Head of the Partner Department",
+   "img": "t_elias",
+   "regions": [],
+   "d": "Leads the partner department and the partner program worldwide."
+  }
+ ],
+ "MENTORS": [
+  {
+   "n": "Romualdo Silva",
+   "c": "CRMThink",
+   "u": "https://www.crmthink.com.br/",
+   "img": "m_romualdo",
+   "regions": [
+    "BR"
+   ],
+   "d": "Personalized Alaio business mentoring."
+  },
+  {
+   "n": "Juliano Reyes",
+   "c": "TLJ Tech",
+   "u": "https://tlj.net.br/",
+   "img": "m_juliano",
+   "regions": [
+    "BR"
+   ],
+   "d": "Personalized mentoring for Alaio sales and business growth."
+  },
+  {
+   "n": "Eduardo Pegoretti",
+   "c": "Fluidz",
+   "u": "https://fluidz.com.br/",
+   "img": "m_eduardo",
+   "regions": [
+    "BR"
+   ],
+   "d": "Personalized mentoring on Alaio implementation and business structuring."
+  }
+ ],
+ "REGIONS": {
+  "BR": "Brazil",
+  "LATAM": "Spanish-speaking LatAm",
+  "EN": "International (English)"
+ },
+ "RULES": [
+  "Always sell at the official price. Price dumping costs you the partnership.",
+  "Your discount shows at checkout, not in the cart.",
+  "Register every purchase to the end client’s account, never your own.",
+  "A client who buys directly earns you no commission. Link them to your Partner ID.",
+  "There are no refunds.",
+  "No white-labeling, no bundling, no “Alaio” or “Alaio” in domains or ads.",
+  "Never ask for a login or password. Contract before any paid service.",
+  "Leads from Alaio never get offers from competitors."
+ ]
+}

@@ -1,0 +1,1243 @@
+[
+ {
+  "id": 1,
+  "short": "Welcome",
+  "title": "Welcome to Alaio: the opportunity and our deal",
+  "min": 12,
+  "img": "p_duo",
+  "objective": "Get you excited and on the same page from minute one: where you’ve landed, who does what, and what real partners have built with it.",
+  "sections": [
+   {
+    "h": "Why this partnership, why now",
+    "w": "full",
+    "text": [
+     "Most small and mid-sized businesses still run on a patchwork: one tool for CRM, another for tasks, a messenger for the team, spreadsheets for everything else. Every one of those tools is a separate bill, a separate login and a separate place where information gets lost.",
+     "That gap is your business. You bring one platform that replaces the patchwork, you set it up so it fits how the client actually works, and you stay with them as they grow. <strong>The license is the door; your services are the house.</strong>"
+    ]
+   },
+   {
+    "h": "Bitrix24 is becoming Alaio",
+    "w": "full",
+    "text": [
+     "You may know the platform as <strong>Bitrix24</strong>. The company behind it has operated as Alaio since 2024, and now the product, the partner program and its materials carry the same name: <strong>Alaio</strong>. That’s why this course says Alaio everywhere."
+    ],
+    "items": [
+     {
+      "t": "What changes: the name and logo, partner badges and certificates, course and marketing materials and, over time, web addresses",
+      "k": true
+     },
+     {
+      "t": "What stays the same: the platform and your clients’ accounts, your partner status, discount and rules, your manager and your contacts",
+      "k": true
+     },
+     "Some links in this course still point to bitrix24 addresses during the transition. They work as usual",
+     {
+      "t": "Official rebrand date and what changes for domains, accounts and partner materials",
+      "v": true,
+      "note": "confirm with marketing (planned for December 15)"
+     }
+    ],
+    "callout": {
+     "k": "tip",
+     "t": "Talking to clients who know Bitrix24?",
+     "x": "During the transition, say “Alaio, formerly Bitrix24”. It reassures clients that the product and their data are the same, only the name is new."
+    }
+   },
+   {
+    "h": "Alaio in numbers",
+    "w": "full",
+    "stats": [
+     [
+      "15M+",
+      "companies use Alaio worldwide"
+     ],
+     [
+      "1M+",
+      "new users join every year"
+     ],
+     [
+      "130+",
+      "countries with Alaio partners"
+     ],
+     [
+      "35+",
+      "tools in one platform"
+     ],
+     [
+      "18",
+      "languages"
+     ],
+     [
+      "99.99%",
+      "uptime SLA"
+     ]
+    ],
+    "cap": "Source: <a class=\"ext\" href=\"https://www.bitrix24.com/\" target=\"_blank\" rel=\"noopener\">bitrix24.com</a> and the Bitrix24 Partner Program Tutorial."
+   },
+   {
+    "h": "Our story",
+    "w": "half",
+    "timeline": [
+     [
+      "1998",
+      "The company is founded, starting as a website CMS"
+     ],
+     [
+      "Late 2000s",
+      "Its own CRM is born, the core of today’s platform"
+     ],
+     [
+      "2012",
+      "The Bitrix24 cloud workspace launches in April"
+     ],
+     [
+      "2024",
+      "The companies behind the platform are renamed Alaio"
+     ],
+     [
+      "2026",
+      "Alaio Vibecode launches, and Alaio becomes Alaio: one name for the company, the product and the partner program"
+     ]
+    ]
+   },
+   {
+    "h": "Where we are",
+    "w": "half",
+    "items": [
+     {
+      "t": "Alaio, Inc. in the United States and Alaio Cloud Limited in Cyprus run the global business",
+      "k": true
+     },
+     "Regional entities include Bitrix24 India and ALAIO ME in Bahrain for the Middle East",
+     "Cloud data hosted in data centers in North America and Europe, GDPR compliant",
+     "Cloud, On-premise, browser, desktop and a full mobile app with no loss of features",
+     "Featured in PC Magazine, TechRepublic and HuffPost"
+    ]
+   },
+   {
+    "h": "Trusted by organizations of every size",
+    "w": "full",
+    "logos": [
+     [
+      "Enterprise",
+      [
+       "KPMG",
+       "GIGroup",
+       "Acrelec",
+       "FRoSTA",
+       "Asia Commercial Bank"
+      ]
+     ],
+     [
+      "Government",
+      [
+       "ZATCA (Saudi Arabia)",
+       "Hellenic Parliament",
+       "İstanbul Metro"
+      ]
+     ],
+     [
+      "Non-profit",
+      [
+       "The Commonwealth",
+       "Franciscan Friars",
+       "Brazilian Farmers Association"
+      ]
+     ]
+    ],
+    "callout": {
+     "k": "tip",
+     "t": "Use this in your pitch",
+     "x": "Name drops open doors, especially with larger clients. Enterprise is a growing focus, so these references matter more every year."
+    }
+   },
+   {
+    "h": "What clients say",
+    "w": "full",
+    "text": [
+     "Real stories from the <a class=\"ext\" href=\"https://www.bitrix24.com/testimonials/\" target=\"_blank\" rel=\"noopener\">Alaio customer stories page</a>. Read a few before your first demo: they’re the fastest way to show a prospect that companies like theirs already succeed with the platform."
+    ],
+    "customers": [
+     {
+      "m": "$75 → $1.50",
+      "ml": "CRM cost per user",
+      "n": "Team Expansion",
+      "w": "Non-profit · ~50 countries",
+      "p": "Staff avoided their old open-source CRM and kept their own spreadsheets. After comparing options including Salesforce, they unified CRM and contact center in Alaio and also cut telephony costs by 30%.",
+      "u": "https://www.bitrix24.com/testimonials/doug-lucas.php"
+     },
+     {
+      "m": "5×",
+      "ml": "more clients, same team",
+      "n": "Survival Skills",
+      "w": "Training center · Vietnam",
+      "p": "No one knew which document was the latest or where a client’s phone number was. With CRM automation, analytics and calendar integration, the same team now serves five times as many clients.",
+      "u": "https://www.bitrix24.com/testimonials/thai-binh-ho.php"
+     },
+     {
+      "m": "1 inbox",
+      "ml": "for every lead channel",
+      "n": "IMTS Institute",
+      "w": "Education · India · 350+ staff",
+      "p": "Inquiries from ads, social lead forms, the website, WhatsApp and calls now land in one Contact Center, cutting lost leads and speeding up responses.",
+      "u": "https://www.bitrix24.com/testimonials/kishor-kumar.php"
+     },
+     {
+      "m": "Idea → app",
+      "ml": "quickly, without a dev project",
+      "n": "FullView Solutions",
+      "w": "Services company · Vibecode app",
+      "p": "Built a quick time-capture app on Vibecode so staff log time without opening each task, while reports stay in native Alaio task tracking.",
+      "u": "https://www.bitrix24.com/testimonials/philip-pretorius.php"
+     }
+    ]
+   },
+   {
+    "h": "Where your revenue comes from",
+    "w": "full",
+    "items": [
+     {
+      "t": "Subscriptions and licenses you resell at the official price",
+      "k": true
+     },
+     {
+      "t": "Services: implementation, setup, training, automation, custom apps",
+      "k": true
+     },
+     "Renewals: clients renew every year, and you keep the relationship",
+     "Growth: as the client grows they need more users, higher plans and new tools"
+    ],
+    "callout": {
+     "k": "info",
+     "t": "Think recurring, not one-off",
+     "x": "A client you implement well today is a renewal, an upgrade and a new project in the next twelve months."
+    }
+   },
+   {
+    "h": "Our deal",
+    "w": "full",
+    "deal": {
+     "alaio": [
+      "A competitive product, with AI and vibecode",
+      "Training and sales enablement",
+      "Marketing and lead generation",
+      "Technical support and after-sales care",
+      "Brand, community and expertise"
+     ],
+     "partner": [
+      "Access to the local market",
+      "Active selling and a growing client base",
+      "Implementation and ongoing account care",
+      "Your own expertise and outreach",
+      "Feedback that shapes the product"
+     ]
+    },
+    "principle": "Alaio provides the system. You deliver the execution. Partners who treat this as their own business, not as a side listing, are the ones who grow."
+   },
+   {
+    "h": "Partners who started where you are",
+    "w": "full",
+    "stories": [
+     {
+      "img": "a_aska",
+      "n": "Askarasoft",
+      "w": "Indonesia · Gold · since 2017",
+      "p": "Started with a landing page and social media, no paid ads, and relied on free trials to win over clients who didn’t know the brand yet. They now run webinars, LinkedIn and YouTube tutorials.",
+      "l": "Grew revenue <em>tenfold</em>. Start small, prove value with trials."
+     },
+     {
+      "img": "a_reyada",
+      "n": "Reyada",
+      "w": "Egypt and MEA · since 2018",
+      "p": "A sales consulting firm that first recommended Alaio to its own clients, then took over implementation and support. Went from Bronze to Silver to Gold, and their very first client is still with them.",
+      "l": "<em>110+ projects</em> in 12+ countries. Sell into the clients you already have."
+     },
+     {
+      "img": "a_hugo",
+      "n": "Bit24 · Hugo Miranda",
+      "w": "Spain and LatAm · since 2020",
+      "p": "Hugo was a Alaio user before becoming a partner. Bit24 grew through educational webinars and small, phased implementation packages so clients could start without a big upfront risk.",
+      "l": "One of the <em>highest retention</em> rates worldwide. Specialize and package your services."
+     }
+    ]
+   },
+   {
+    "h": "Meet your team",
+    "w": "full",
+    "team": true,
+    "text": [
+     "These are the people behind your partner journey. Your regional manager is your first contact for anything the FAQ doesn’t answer."
+    ]
+   },
+   {
+    "h": "Your journey from today",
+    "w": "full",
+    "items": [
+     {
+      "t": "You’re already Bronze: the status comes with your acceptance into the program",
+      "k": true
+     },
+     {
+      "t": "Finishing this course unlocks your 20% partner discount",
+      "k": true
+     },
+     "Your two home bases: the Partner Profile (account, store, clients, NFR) and the Partner Portal (community, tasks and your manager)",
+     "Course 2 (Partner Growth) is your next step, and it’s required to reach Silver"
+    ]
+   }
+  ],
+  "resources": [
+   {
+    "t": "What partners say about the program",
+    "u": "https://partners.bitrix24.com/promo/feedback.php",
+    "d": "Reviews from partners around the world.",
+    "k": "Page",
+    "i": "i_star"
+   },
+   {
+    "t": "Alaio Partner Directory",
+    "u": "https://www.bitrix24.com/partners/",
+    "d": "See how partners present themselves to clients. Silver and Gold partners are listed here.",
+    "k": "Page",
+    "i": "i_brief"
+   },
+   {
+    "t": "Partner Program Rules",
+    "u": "https://partners.bitrix24.com/private/partner-policy.pdf",
+    "d": "The official rules of the program. You’ll go through the key parts in Lesson 3.",
+    "k": "PDF",
+    "i": "i_book"
+   },
+   {
+    "t": "Your Partner Profile",
+    "u": "https://partners.bitrix24.com/private/",
+    "d": "Your account: company data, Partner ID, status, NFR, store and clients.",
+    "k": "Profile",
+    "i": "i_folder"
+   },
+   {
+    "t": "Customer success stories",
+    "u": "https://www.bitrix24.com/testimonials/",
+    "d": "Filter by industry, company size or tool to find a story that fits your prospect.",
+    "k": "Page",
+    "i": "i_check"
+   }
+  ],
+  "checks": [
+   "I understand what each side brings to the partnership.",
+   "I know where to find customer success stories for my pitch.",
+   "I know who my regional manager is.",
+   "I know my partner discount unlocks when I finish this course."
+  ]
+ },
+ {
+  "id": 2,
+  "short": "What you sell",
+  "title": "What you sell: the product and its value",
+  "min": 11,
+  "img": "p_woman",
+  "objective": "Give you a simple, confident pitch, plus the newest conversation you can open with clients: AI apps built with Alaio Vibecode.",
+  "sections": [
+   {
+    "h": "The pitch in one sentence",
+    "w": "full",
+    "text": [
+     "<strong>“One platform that replaces the five to seven tools your team uses today, at one fixed price for the whole company.”</strong>",
+     "Clients don’t buy features, they buy a fix for a problem. How to discover that problem and show the solution is the first module of the Partner Growth Course."
+    ]
+   },
+   {
+    "h": "Two plan lines: Essentials and Vibe+",
+    "w": "full",
+    "plans": true,
+    "text": [
+     "Every cloud plan comes in two versions. <strong>Essentials</strong> is the familiar all-in-one toolset at a flat price. <strong>Vibe+</strong> is the same plan with Alaio Vibecode and much more AI on top. Both lines use the same user limits: Basic up to 5 users, Standard up to 50, Professional up to 100, Enterprise from 250. There is also a Free plan to get started."
+    ],
+    "after": "<div class=\"vfeat\"><div><b>Every Vibe+ plan adds</b>Vibecode App Builder, unlimited Market apps and REST API</div><div><b>From Standard Vibe+</b>Unlimited AI, AI voice to task, AI chat assistant and AI meeting follow-up</div><div><b>From Professional Vibe+</b>AI repeated sales and AI automation agents</div></div>",
+    "callout": {
+     "k": "info",
+     "t": "When to suggest Vibe+",
+     "x": "When the client needs a custom app, a report or an integration the standard tools don’t cover, or wants to work with AI every day. If they need AI automation agents, quote Professional Vibe+."
+    }
+   },
+   {
+    "h": "Try it: the savings calculator",
+    "w": "full",
+    "calc": true,
+    "text": [
+     "This is the same comparison clients see on the official <a class=\"ext\" href=\"https://www.bitrix24.com/prices/\" target=\"_blank\" rel=\"noopener\">pricing page</a>. Pick the tools a company pays for today, set the team size, and see what one Alaio plan costs instead."
+    ],
+    "callout": {
+     "k": "tip",
+     "t": "Use it live in your demos",
+     "x": "Ask the prospect which tools they pay for and how many people use them, then fill it in together. The yearly savings number is often what closes the first meeting."
+    }
+   },
+   {
+    "h": "What’s inside",
+    "w": "half",
+    "items": [
+     "<a class=\"ext\" href=\"https://www.bitrix24.com/tools/crm/\" target=\"_blank\" rel=\"noopener\">CRM</a>: leads, deals, pipelines, contact center, sales automation and analytics",
+     "<a class=\"ext\" href=\"https://www.bitrix24.com/tools/tasks_and_projects/\" target=\"_blank\" rel=\"noopener\">Tasks and projects</a>: Kanban, Gantt, workgroups, work reports",
+     "<a class=\"ext\" href=\"https://www.bitrix24.com/tools/communications/\" target=\"_blank\" rel=\"noopener\">Collaboration</a>: chat, video calls, calendars, drive and online documents",
+     "Sites and stores, HR tools, e-signature and workflow automation",
+     "CoPilot, the built-in AI assistant across the platform",
+     "See every tool on the <a class=\"ext\" href=\"https://www.bitrix24.com/tools/\" target=\"_blank\" rel=\"noopener\">Tools page</a> and ready-made packages by industry on <a class=\"ext\" href=\"https://www.bitrix24.com/solutions/\" target=\"_blank\" rel=\"noopener\">Solutions</a>"
+    ]
+   },
+   {
+    "h": "Arguments that sell",
+    "w": "half",
+    "items": [
+     {
+      "t": "Priced per company, not per user: each plan has a fixed price and a user limit",
+      "k": true
+     },
+     "A Free plan with unlimited users: the client’s way in, and your upgrade opportunity",
+     "A 15-day trial of the higher-tier features, so clients can test before they commit",
+     "Full mobile app, including CRM and automation, for teams in the field",
+     "Cloud to start fast, or On-premise for full control of data and code"
+    ]
+   },
+   {
+    "h": "Alaio Vibecode: the new conversation",
+    "w": "full",
+    "text": [
+     "Alaio Vibecode lets anyone build apps, chatbots and AI agents for Alaio by describing what they need in plain language. The apps run inside Alaio and appear where people work: the main menu, a deal card, a task or the messenger.",
+     "For example: a price calculator that opens from the deal card and saves the result. Vibecode comes with the Vibe+ plans, and building these solutions for clients is a service you’ll learn to scope and price in the Partner Growth Course."
+    ],
+    "items": [
+     "Every new Alaio account gets 10 welcome Vibe credits to try it out. Start with your NFR",
+     {
+      "t": "How we position AI + vibecode in the partner pitch",
+      "v": true,
+      "note": "messaging from product marketing"
+     }
+    ]
+   },
+   {
+    "h": "Cloud or On-premise?",
+    "w": "half",
+    "items": [
+     {
+      "t": "Cloud: quick to start, lower cost, every tool and integration, plan-based features",
+      "k": true
+     },
+     "On-premise: unlimited customization and API, own servers, more control over security",
+     "On-premise fits clients with sensitive data or rules that require local servers (one of Askarasoft’s big wins in Indonesia)",
+     "Go deeper: the <a class=\"ext\" href=\"https://www.bitrix24.com/self-hosted/\" target=\"_blank\" rel=\"noopener\">On-premise page</a> and the Helpdesk article <a class=\"ext\" href=\"https://helpdesk.bitrix24.com.br/open/23259570/\" target=\"_blank\" rel=\"noopener\">Cloud vs On-premise</a> <span class=\"stage-pill pill-warn\">EN link</span>"
+    ]
+   },
+   {
+    "h": "Who to sell to",
+    "w": "half",
+    "items": [
+     {
+      "t": "Start with companies that already feel the pain of scattered tools",
+      "k": true
+     },
+     "Real scenarios by role and industry on the <a class=\"ext\" href=\"https://www.bitrix24.com/uses/\" target=\"_blank\" rel=\"noopener\">Use cases</a> page",
+     "Defining your ideal client is covered in the Partner Growth Course"
+    ]
+   }
+  ],
+  "resources": [
+   {
+    "t": "Plans and pricing",
+    "u": "https://www.bitrix24.com/prices/",
+    "d": "Official prices and the plan comparison. Always quote from here.",
+    "k": "Page",
+    "i": "i_diamond"
+   },
+   {
+    "t": "Use cases",
+    "u": "https://www.bitrix24.com/uses/",
+    "d": "Practical examples of how Alaio solves real business problems.",
+    "k": "Page",
+    "i": "i_brief"
+   },
+   {
+    "t": "Solutions by industry",
+    "u": "https://www.bitrix24.com/solutions/",
+    "d": "Ready-made angles for the industries you sell to.",
+    "k": "Page",
+    "i": "i_folder"
+   },
+   {
+    "t": "Alaio Vibecode: getting started",
+    "u": "https://helpdesk.bitrix24.com/open/25980703/",
+    "d": "What Vibecode is, how to sign in, security and Vibe credits.",
+    "k": "Helpdesk",
+    "i": "i_book"
+   },
+   {
+    "t": "What tasks Vibecode can solve",
+    "u": "https://helpdesk.bitrix24.com/open/25981887/",
+    "d": "When to use Vibecode and when standard tools are enough.",
+    "k": "Helpdesk",
+    "i": "i_book"
+   },
+   {
+    "t": "Getting a custom Vibecode solution from a partner",
+    "u": "https://helpdesk.bitrix24.com/open/25982183/",
+    "d": "The client’s side of the story: what they can ask you to build.",
+    "k": "Helpdesk",
+    "i": "i_brief"
+   },
+   {
+    "t": "Alaio Vibecode platform",
+    "u": "https://vibecode.bitrix24.com",
+    "d": "Sign in with your NFR account and try a ready-made solution.",
+    "k": "Tool",
+    "i": "i_plane"
+   },
+   {
+    "t": "Alaio On-premise",
+    "u": "https://www.bitrix24.com/self-hosted/",
+    "d": "Editions and benefits of the self-hosted version.",
+    "k": "Page",
+    "i": "i_diamond"
+   }
+  ],
+  "checks": [
+   "I can explain in a few sentences why the platform replaces several tools.",
+   "I understand the two plan lines, Essentials and Vibe+, and what Vibecode adds."
+  ]
+ },
+ {
+  "id": 3,
+  "short": "How you earn",
+  "title": "How you earn and the rules of the game",
+  "min": 13,
+  "img": "p_suit",
+  "objective": "Make the business model clear, along with the rules that can cost you the partnership if broken. This is the course’s compliance lesson.",
+  "sections": [
+   {
+    "h": "The one-tier model",
+    "w": "full",
+    "text": [
+     "There is no middle layer and no affiliate link. You buy directly from Alaio at your partner price, resell to the client at the official price, and keep the difference. On top of that, every service you sell is 100% yours."
+    ],
+    "fig": "oneTier",
+    "callout": {
+     "k": "info",
+     "t": "Example",
+     "x": "Illustrative numbers: a plan listed at $1,000 a year. With a 20% discount you pay $800 and keep $200. Add a $1,500 implementation package and that client is worth $1,700 in year one, plus the renewal."
+    }
+   },
+   {
+    "h": "Levels and benefits",
+    "w": "full",
+    "fig": "ladder",
+    "text": [
+     "Each level has its own benefits and its own requirements to move up or to keep it. Requirements change over time, so always check the current version in the FAQ: <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/15024704/\" target=\"_blank\" rel=\"noopener\">Bronze</a> <span class=\"stage-pill pill-warn\">EN link</span> · <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/14235159/\" target=\"_blank\" rel=\"noopener\">Silver</a> <span class=\"stage-pill pill-warn\">EN link</span> · <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/14235161/\" target=\"_blank\" rel=\"noopener\">Gold</a> <span class=\"stage-pill pill-warn\">EN link</span>"
+    ],
+    "items": [
+     "A free NFR subscription to run your own business on the platform and demo it to clients. Read the <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/14235097/\" target=\"_blank\" rel=\"noopener\">NFR usage rules</a> <span class=\"stage-pill pill-warn\">EN link</span> before you start",
+     {
+      "t": "Kickstart Bonus: credit you can use on your first purchases in the Partner Store. See <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/15117694/\" target=\"_blank\" rel=\"noopener\">how to use it</a> <span class=\"stage-pill pill-warn\">EN link</span>",
+      "k": true
+     },
+     "Partner Points: part of how your activity and status are tracked. See <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/25385278/\" target=\"_blank\" rel=\"noopener\">how Partner Points work</a> <span class=\"stage-pill pill-warn\">EN link</span>",
+     "Free Vendor Leads through the Partner App (Lesson 4)",
+     "Ready-to-use <a class=\"ext\" href=\"https://partners.bitrix24.com/private/resources.php\" target=\"_blank\" rel=\"noopener\">marketing resources</a>: presentations, white papers, logos and campaign assets"
+    ]
+   },
+   {
+    "h": "Linked client, protected commission",
+    "w": "half",
+    "text": [
+     "There is <strong>no affiliate program</strong>. If a client buys directly on the website, you get no commission, even if you brought them in. The full rule: <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/17329660/\" target=\"_blank\" rel=\"noopener\">Direct purchases</a> <span class=\"stage-pill pill-warn\">EN link</span>"
+    ],
+    "items": [
+     {
+      "t": "Buy for your clients through the Partner Store: the client is linked to your Partner ID automatically",
+      "k": true
+     },
+     "Or have new clients sign up with your referral link",
+     "Linked clients see your contacts on their purchase page, and their renewals come back to you"
+    ],
+    "callout": {
+     "k": "warn",
+     "t": "Common mistake",
+     "x": "“My client bought it himself, can I get my commission?” No. Make sure every client buys through you."
+    }
+   },
+   {
+    "h": "Rules you can’t break",
+    "w": "half",
+    "items": [
+     {
+      "t": "Never sell below the official price. Discounts to clients need approval. Read the <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/14235069/\" target=\"_blank\" rel=\"noopener\">price restrictions</a> <span class=\"stage-pill pill-warn\">EN link</span> and how your <a class=\"ext\" href=\"https://partners.bitrix24.com/faq/open/3297013/\" target=\"_blank\" rel=\"noopener\">discount combines with promotions</a>",
+      "k": true
+     },
+     "No white-labeling: the product is always Alaio",
+     "No bundling the license with other solutions",
+     "Don’t present yourself as a branch office or as official Alaio support",
+     "Register every purchase to the end client, never to your own company"
+    ]
+   },
+   {
+    "h": "Brand and marketing",
+    "w": "half",
+    "items": [
+     {
+      "t": "No “Alaio”, “Bitrix” or “Alaio” in your domains or social media handles",
+      "k": true
+     },
+     "No bidding on “alaio”, “bitrix” or “bitrix24” in Google Ads or other paid search",
+     "Your logo can’t be smaller than the Alaio wordmark next to it",
+     "Send promotional materials for approval before you publish them",
+     "Use the official logos and brand kit, never edited versions"
+    ]
+   },
+   {
+    "h": "Territories and sanctions",
+    "w": "half",
+    "items": [
+     "You can sell worldwide, except to countries on the restricted lists in your agreement. Full list: <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/14235067/\" target=\"_blank\" rel=\"noopener\">Countries and territories</a> <span class=\"stage-pill pill-warn\">EN link</span>",
+     {
+      "t": "Check the client’s location and legal status before every sale",
+      "k": true
+     },
+     "If a country doesn’t appear at checkout, it may not be available",
+     "Selling to a restricted territory leads to termination"
+    ]
+   },
+   {
+    "h": "Ethics and consequences",
+    "w": "full",
+    "items": [
+     "Never offer competing solutions to leads that come from Alaio",
+     "Compete with other partners on service, not on price. Don’t poach their clients or staff",
+     "No mass email or SMS without consent, and only licensed software",
+     "Never disparage competitors"
+    ],
+    "callout": {
+     "k": "warn",
+     "t": "What happens if rules are broken",
+     "x": "Depending on the case: a downgrade of your status, loss of benefits, or termination of the partnership."
+    }
+   }
+  ],
+  "resources": [
+   {
+    "t": "Partner Program Rules",
+    "u": "https://partners.bitrix24.com/private/partner-policy.pdf",
+    "d": "Statuses, the Partner Store and discounts, trademark use, the Partner App and sales ethics.",
+    "k": "PDF",
+    "i": "i_book"
+   },
+   {
+    "t": "Price restrictions",
+    "u": "https://partners.bitrix24.com.br/faq/open/14235069/",
+    "d": "What you can and can’t do with prices and discounts.",
+    "k": "FAQ",
+    "i": "i_diamond",
+    "br": true
+   },
+   {
+    "t": "Direct purchases",
+    "u": "https://partners.bitrix24.com.br/faq/open/17329660/",
+    "d": "Why a client who buys on their own doesn’t earn you commission.",
+    "k": "FAQ",
+    "i": "i_check",
+    "br": true
+   },
+   {
+    "t": "Partner discount and promotions",
+    "u": "https://partners.bitrix24.com/faq/open/3297013/",
+    "d": "How your partner discount combines with current promotions.",
+    "k": "FAQ",
+    "i": ""
+   },
+   {
+    "t": "Kickstart Bonus",
+    "u": "https://partners.bitrix24.com.br/faq/open/15117694/",
+    "d": "How to use your starting credit in the Partner Store.",
+    "k": "FAQ",
+    "i": "i_star",
+    "br": true
+   },
+   {
+    "t": "Marketing resources",
+    "u": "https://partners.bitrix24.com/private/resources.php",
+    "d": "Presentations, white papers and branding assets, ready to use.",
+    "k": "Profile",
+    "i": "i_folder"
+   },
+   {
+    "t": "Press and Media Kit",
+    "u": "https://www.bitrix24.com/about/brand-guidelines.php",
+    "d": "Official logos, brandbook and how to use the logo correctly.",
+    "k": "Page",
+    "i": "i_diamond"
+   },
+   {
+    "t": "Purchase through a local reseller",
+    "u": "https://helpdesk.bitrix24.com/open/17397072/",
+    "d": "What clients read about buying from a partner: same price, extra services.",
+    "k": "Helpdesk",
+    "i": "i_brief"
+   }
+  ],
+  "checks": [
+   "I’m aware I can’t sell below the official price.",
+   "I’m aware I get no commission if the client buys directly.",
+   "I’m aware of the trademark, marketing and territory rules."
+  ]
+ },
+ {
+  "id": 4,
+  "short": "Selling in practice",
+  "title": "Selling in practice: Partner Store, licenses and leads",
+  "min": 13,
+  "img": "p_headset",
+  "objective": "Make you technically ready to close your first sale on your own, without having to ping your manager.",
+  "sections": [
+   {
+    "h": "Before your first purchase",
+    "w": "full",
+    "text": [
+     "Two things must be in place before the Partner Store works for you: <strong>your company documents are uploaded and verified</strong>, and <strong>you’ve finished this course</strong>. The first unlocks your access to Alaio products; the second unlocks your discount."
+    ],
+    "callout": {
+     "k": "tip",
+     "t": "Do it today",
+     "x": "Upload your documents on the <a class=\"ext\" href=\"https://partners.bitrix24.com/private/verify\" target=\"_blank\" rel=\"noopener\">verification page</a>. Verification takes time, so don’t leave it for the day a client is ready to pay."
+    },
+    "items": [
+     {
+      "t": "Is document verification required for the discount in every region?",
+      "v": true,
+      "note": "confirm with regional managers"
+     }
+    ]
+   },
+   {
+    "h": "Your first Cloud sale, step by step",
+    "w": "full",
+    "steps": [
+     [
+      "Make sure the client has their own account",
+      "If they don’t, help them create it. Never create it in your own name or with your email. See <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/20248744/\" target=\"_blank\" rel=\"noopener\">registering new accounts</a> <span class=\"stage-pill pill-warn\">EN link</span>."
+     ],
+     [
+      "Agree on the plan and send a proposal",
+      "Always at the official price from the pricing page. Check which <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/14235061/\" target=\"_blank\" rel=\"noopener\">products are available for sale</a> <span class=\"stage-pill pill-warn\">EN link</span>."
+     ],
+     [
+      "Sign a contract and get paid",
+      "A written agreement before any paid work. Collect the client’s payment before you buy."
+     ],
+     [
+      "Open the Partner Store",
+      "Choose the Cloud section and add the plan and billing period to the cart. Full guide: <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/14235093/\" target=\"_blank\" rel=\"noopener\">purchasing Alaio products</a> <span class=\"stage-pill pill-warn\">EN link</span>."
+     ],
+     [
+      "Go all the way to checkout",
+      "Enter the client’s account URL. Your discount appears here, not in the cart."
+     ],
+     [
+      "Pay and confirm activation",
+      "The plan activates on the client’s account. Ask them to invite you as a partner, never for their password."
+     ],
+     [
+      "Log it in your CRM",
+      "Record the deal and the license expiry date."
+     ]
+    ],
+    "items": [
+     {
+      "t": "Ready-made contract template for partners",
+      "v": true,
+      "note": "add link from the services package material"
+     }
+    ]
+   },
+   {
+    "h": "Where’s my discount? Cart vs checkout",
+    "w": "full",
+    "fig": "cartCheckout",
+    "figCap": "Illustrative values. Your actual discount depends on your partner level.",
+    "callout": {
+     "k": "tip",
+     "t": "The number one question managers get",
+     "x": "“The store is broken, I can’t see my discount.” It isn’t broken: the cart always shows the official price. Click through to checkout."
+    }
+   },
+   {
+    "h": "“I still can’t see my discount”",
+    "w": "half",
+    "items": [
+     "Confirm you’re on the checkout page, not the cart",
+     {
+      "t": "Check that your company documents are uploaded and verified",
+      "k": true
+     },
+     "Make sure you’re logged in with your partner account",
+     "Remember the discount unlocks only after you finish this course",
+     {
+      "t": "Other common reasons the discount isn’t applied",
+      "v": true,
+      "note": "list from João"
+     },
+     {
+      "t": "How to check that a license is correct",
+      "v": true,
+      "note": "step-by-step from João"
+     }
+    ]
+   },
+   {
+    "h": "On-premise sales",
+    "w": "half",
+    "items": [
+     "Buy in the On-premise section of the Partner Store; the key arrives by email",
+     {
+      "t": "Register the key to the end client within 7 days on the license keys page",
+      "k": true
+     },
+     "The currency depends on where the client’s company is located",
+     "Clients with sensitive data or local server requirements are the typical fit"
+    ]
+   },
+   {
+    "h": "Key policies",
+    "w": "half",
+    "items": [
+     {
+      "t": "There are no refunds. Double-check the plan, period and account before paying",
+      "k": true,
+      "v": true,
+      "note": "confirm wording"
+     },
+     "Renewals: no earlier than 1 month before the plan expires",
+     "Upgrades: anytime, with the price prorated. See <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/15434044/\" target=\"_blank\" rel=\"noopener\">subscription upgrades</a> <span class=\"stage-pill pill-warn\">EN link</span>",
+     "Downgrades: only after the current plan expires",
+     "Cloud currency follows the region of the client’s account, so check it before you quote",
+     "Buying for your own company is different from buying for a client. See <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/24760512/\" target=\"_blank\" rel=\"noopener\">purchases for own use</a> <span class=\"stage-pill pill-warn\">EN link</span>"
+    ]
+   },
+   {
+    "h": "After the sale",
+    "w": "half",
+    "items": [
+     "Ask to be invited to the client’s account with the partner status, never ask for login details",
+     "Offer partner support: the client’s admin activates it with a code you provide",
+     "Track your base in the <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/14235081/\" target=\"_blank\" rel=\"noopener\">client list</a> <span class=\"stage-pill pill-warn\">EN link</span> and learn how to <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/14235085/\" target=\"_blank\" rel=\"noopener\">monitor clients</a> <span class=\"stage-pill pill-warn\">EN link</span>",
+     "Onboarding, renewals and growing each client are covered in the Partner Growth Course"
+    ]
+   },
+   {
+    "h": "Vendor Leads from the Partner App",
+    "w": "full",
+    "text": [
+     "The Partner App delivers <strong>Vendor Leads</strong>: requests from businesses looking for a partner, for free. You install it in your NFR, and each request becomes a deal in your CRM. The <a class=\"ext\" href=\"https://partnerportal.bitrix24.com/~vhNPb\" target=\"_blank\" rel=\"noopener\">Partner App guide</a> explains the tool; the <a class=\"ext\" href=\"https://vendor-leads-guide.bitrix24.site/\" target=\"_blank\" rel=\"noopener\">Vendor Leads Guide</a> explains how to work each request from first contact to won or lost."
+    ],
+    "regionNote": {
+     "BR": {
+      "t": "Brazil: when you start receiving Vendor Leads",
+      "x": "In Brazil, Vendor Leads are sent only after you complete the three partner training courses."
+     }
+    },
+    "steps": [
+     [
+      "Accept the request",
+      "This reserves it and shows you the client’s contact. Up to 3 partners can take the same common request, and the client chooses."
+     ],
+     [
+      "Start with a message",
+      "Then use other channels, including the phone, as part of your follow-up plan. Spread your attempts over several days."
+     ],
+     [
+      "Offer and close",
+      "A proposal based on what they need, then a contract before any paid service."
+     ],
+     [
+      "Close the request as won or lost",
+      "Mark it won only for a real sale of a product or paid service. Mark it lost only after at least five meaningful touchpoints, never after the first silence just to free a slot."
+     ]
+    ],
+    "callout": {
+     "k": "info",
+     "t": "Your conversion rate matters",
+     "x": "Successful requests divided by accepted requests decides how many requests you can hold at once. Accept what you can actually work."
+    }
+   },
+   {
+    "h": "Vendor Leads: request types",
+    "w": "half",
+    "items": [
+     {
+      "t": "Common requests: shared with up to 3 partners, the client picks one",
+      "k": true
+     },
+     "Personal requests: the client chose you, for example from the Partner Directory. See <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/15704764/\" target=\"_blank\" rel=\"noopener\">personal requests</a> <span class=\"stage-pill pill-warn\">EN link</span>",
+     "Purchase requests: renewals and upgrades from existing clients. See <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/16145372/\" target=\"_blank\" rel=\"noopener\">purchase requests</a> <span class=\"stage-pill pill-warn\">EN link</span>",
+     "How many you can hold at once: <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/16551740/\" target=\"_blank\" rel=\"noopener\">limits and requests</a> <span class=\"stage-pill pill-warn\">EN link</span>"
+    ]
+   },
+   {
+    "h": "Partner App: when something goes wrong",
+    "w": "half",
+    "items": [
+     "Start here: <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/21573232/\" target=\"_blank\" rel=\"noopener\">installation and general rules</a> <span class=\"stage-pill pill-warn\">EN link</span>",
+     "Request didn’t become a deal? <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/15645950/\" target=\"_blank\" rel=\"noopener\">Lead conversion in CRM</a> <span class=\"stage-pill pill-warn\">EN link</span> and <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/15704502/\" target=\"_blank\" rel=\"noopener\">manual sync</a> <span class=\"stage-pill pill-warn\">EN link</span>",
+     "App won’t load or shows an error: <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/15645792/\" target=\"_blank\" rel=\"noopener\">loading errors</a> <span class=\"stage-pill pill-warn\">EN link</span> and <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/15683474/\" target=\"_blank\" rel=\"noopener\">common errors</a> <span class=\"stage-pill pill-warn\">EN link</span>",
+     "Too many requests to sort: <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/15828320/\" target=\"_blank\" rel=\"noopener\">Partner App filters</a> <span class=\"stage-pill pill-warn\">EN link</span>"
+    ]
+   }
+  ],
+  "resources": [
+   {
+    "t": "Partner Store",
+    "u": "https://store.bitrix24.com/profile/partner_pricing.php",
+    "d": "Where you buy Cloud plans and On-premise licenses for your clients.",
+    "k": "Store",
+    "i": "i_diamond"
+   },
+   {
+    "t": "Purchasing Alaio products",
+    "u": "https://partners.bitrix24.com.br/faq/open/14235093/",
+    "d": "The full purchase flow in the Partner Store, step by step.",
+    "k": "FAQ",
+    "i": "i_book",
+    "br": true
+   },
+   {
+    "t": "Partner App: complete guide",
+    "u": "https://partnerportal.bitrix24.com/~vhNPb",
+    "d": "How to use the Partner App to close more deals.",
+    "k": "Portal",
+    "i": "i_plane"
+   },
+   {
+    "t": "Vendor Leads Guide",
+    "u": "https://vendor-leads-guide.bitrix24.site/",
+    "d": "How to work a request from first contact to won or lost, including follow-up.",
+    "k": "Page",
+    "i": ""
+   },
+   {
+    "t": "Register On-premise license keys",
+    "u": "https://store.bitrix24.com/profile/license-keys.php",
+    "d": "Register every key to the end client within 7 days.",
+    "k": "Store",
+    "i": "i_folder"
+   },
+   {
+    "t": "Company verification",
+    "u": "https://partners.bitrix24.com/private/verify",
+    "d": "Upload your documents to unlock access to Alaio products.",
+    "k": "Profile",
+    "i": "i_check"
+   },
+   {
+    "t": "Activate partner support for a client",
+    "u": "https://helpdesk.bitrix24.com/open/21800562/",
+    "d": "How the client’s admin connects your support with an activation code.",
+    "k": "Helpdesk",
+    "i": "i_check"
+   },
+   {
+    "t": "How clients buy a subscription",
+    "u": "https://helpdesk.bitrix24.com/open/15100876/",
+    "d": "The direct-purchase flow, so you know what clients see on their side.",
+    "k": "Helpdesk",
+    "i": "i_book"
+   },
+   {
+    "t": "Plans and pricing",
+    "u": "https://www.bitrix24.com/prices/",
+    "d": "The official prices you quote from.",
+    "k": "Page",
+    "i": "i_brief"
+   }
+  ],
+  "checks": [
+   "I know the discount shows at checkout, not in the cart.",
+   "I know my company documents must be verified before I can buy.",
+   "I know purchases must be registered to the end client’s account.",
+   "I’m aware there are no refunds.",
+   "I know how to work Vendor Leads and when to close them."
+  ]
+ },
+ {
+  "id": 5,
+  "short": "First steps",
+  "title": "Your first steps: week one and your first 90 days",
+  "min": 9,
+  "img": "p_point",
+  "objective": "Turn the course into action: you leave knowing exactly what to do this week, and where to go when you get stuck.",
+  "sections": [
+   {
+    "h": "Week-one checklist",
+    "w": "full",
+    "steps": [
+     [
+      "Upload your company documents",
+      "On the <a class=\"ext\" href=\"https://partners.bitrix24.com/private/verify\" target=\"_blank\" rel=\"noopener\">verification page</a>. This unlocks your access to Alaio products, so it comes first."
+     ],
+     [
+      "Update your Partner Profile",
+      "Company name, contacts, description, logo, Partner ID and team members in your <a class=\"ext\" href=\"https://partners.bitrix24.com/private/\" target=\"_blank\" rel=\"noopener\">Partner Profile</a>."
+     ],
+     [
+      "Complete your Partner Portal profile",
+      "Use the template below so managers and other partners know who you are."
+     ],
+     [
+      "Activate your NFR subscription",
+      "Read the <a class=\"ext\" href=\"https://partners.bitrix24.com.br/faq/open/14235097/\" target=\"_blank\" rel=\"noopener\">usage rules</a> <span class=\"stage-pill pill-warn\">EN link</span>, then confirm the activation in your <a class=\"ext\" href=\"https://partners.bitrix24.com/private/nfr/\" target=\"_blank\" rel=\"noopener\">Partner Dashboard</a>."
+     ],
+     [
+      "Install the Partner App",
+      "Get ready to receive Vendor Leads and set up a client pipeline in your CRM."
+     ],
+     [
+      "Join the official channels",
+      "Newsletter and community, so you never miss a rule or price change."
+     ],
+     [
+      "List the services you can deliver today",
+      "Setup, training, support: what your team can do now. You’ll price and package them in the Partner Growth Course."
+     ],
+     [
+      "List your first 10 prospects",
+      "Current and potential clients, company size, the plan they might need and your next step. Review the list with your regional manager, who can help you approach them."
+     ]
+    ]
+   },
+   {
+    "h": "Partner Portal profile template",
+    "w": "half",
+    "tmpl": [
+     [
+      "First name",
+      "Your first name"
+     ],
+     [
+      "Last name",
+      "Your last name"
+     ],
+     [
+      "Position",
+      "Role - Company (e.g. Marketing Manager - Acme)"
+     ],
+     [
+      "Website",
+      "Your company website"
+     ],
+     [
+      "Partner ID",
+      "Your unique ID, so we can identify your company"
+     ]
+    ]
+   },
+   {
+    "h": "FAQ or Helpdesk?",
+    "w": "half",
+    "items": [
+     {
+      "t": "The <a class=\"ext\" href=\"https://partners.bitrix24.com/faq/index.php\" target=\"_blank\" rel=\"noopener\">Partner FAQ</a> is about the program: store, statuses, rules, Partner App. Partners only",
+      "k": true
+     },
+     {
+      "t": "The <a class=\"ext\" href=\"https://helpdesk.bitrix24.com\" target=\"_blank\" rel=\"noopener\">Helpdesk</a> is about the product: how tools work, settings and troubleshooting",
+      "k": true
+     },
+     "Rule of thumb: “how do I buy, sell or earn?” goes to the FAQ; “how does this feature work?” goes to the Helpdesk"
+    ]
+   },
+   {
+    "h": "Your first 90 days",
+    "w": "full",
+    "plan": [
+     {
+      "d": "Days 1–30",
+      "t": "Get set up",
+      "p": "Finish this course and get your accounts ready.",
+      "l": [
+       "Documents verified",
+       "NFR active and Partner App installed",
+       "First 10 prospects listed and reviewed with your manager"
+      ]
+     },
+     {
+      "d": "Days 31–60",
+      "t": "Get going",
+      "p": "Start the Partner Growth Course and talk to clients.",
+      "l": [
+       "Partner Growth Course in progress",
+       "First Vendor Leads accepted",
+       "First conversations with prospects"
+      ]
+     },
+     {
+      "d": "Days 61–90",
+      "t": "First sale",
+      "p": "Close your first deal through the Partner Store.",
+      "l": [
+       "First purchase at checkout, with your discount",
+       "License registered to the client",
+       "Client invited you as a partner"
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Where to get help",
+    "w": "full",
+    "fig": "help",
+    "items": [
+     {
+      "t": "Partner FAQ and Helpdesk first: most answers are already there, with search",
+      "k": true
+     },
+     "Support chat inside your NFR for technical questions: one question per chat, and don’t open the same issue in two channels",
+     "Email <a class=\"ext\" href=\"mailto:partners@bitrix24.com\" target=\"_blank\" rel=\"noopener\">partners@bitrix24.com</a> with a clear subject and the client’s account URL or license key",
+     "Your manager for negotiations, opportunities and out-of-the-ordinary cases",
+     {
+      "t": "AI assistant (Zephyr) in the Partner Portal",
+      "v": true,
+      "note": "if rolled out beyond Brazil"
+     }
+    ]
+   },
+   {
+    "h": "Mentors and ATP partners",
+    "w": "full",
+    "mentors": true,
+    "text": [
+     "Experienced partners share tutorials, webinars and cases, and some act as Authorized Training Providers (ATP) and mentors you can hire for guidance, best practices and a faster path to growth. It’s optional, and it’s a business decision between you and them."
+    ]
+   },
+   {
+    "h": "Stay in the loop",
+    "w": "full",
+    "items": [
+     "Rules, prices and promotions change. Follow at least two official channels",
+     "Check the “New” section of the Partner FAQ every week",
+     "Use the Partner Portal to talk to other partners and your manager"
+    ]
+   },
+   {
+    "h": "What’s next: the Alaio Partner Growth Course",
+    "w": "full",
+    "text": [
+     "Fast Start gets you ready to sell. The <strong>Partner Growth Course</strong> teaches you how to grow. It follows the full client journey, from the first call to renewal, through the story of Maya from Northbridge Digital and her client Daniel, the owner of Atlas Build. It is required to reach Silver."
+    ],
+    "gc": [
+     [
+      "1",
+      "Sales",
+      "From first call to decision",
+      "Discovery, demo, proposal, objections and negotiation",
+      "Sales playbook"
+     ],
+     [
+      "2",
+      "Marketing",
+      "Get found and trusted",
+      "Ideal client, positioning, being visible, content and co-marketing with Alaio",
+      "One-page marketing plan"
+     ],
+     [
+      "3",
+      "Customer Success",
+      "Long-term partnership",
+      "Onboarding, adoption, retention, renewals and referrals",
+      "Client success plan"
+     ],
+     [
+      "4",
+      "Service",
+      "More value, more revenue",
+      "Your service catalog, pricing, packages, contracts and support",
+      "Service catalog with prices"
+     ]
+    ],
+    "items": [
+     {
+      "t": "Every module ends with an AI-based test: a knowledge check, a role-play with an AI client and a review of your own work",
+      "k": true
+     },
+     "A final practice puts it all together into your Partner Growth Playbook and a 90-day plan, and earns you the certificate",
+     "Between and after the courses, the <a class=\"ext\" href=\"https://partner-playbook-series.bitrix24.site/\" target=\"_blank\" rel=\"noopener\">Partner Playbook Series</a> gives you playbooks, guides and toolkits on the business side of being a partner",
+     "Short lessons with the same format every time, an AI assist box and a practical task for your real clients",
+     {
+      "t": "Launch date of the Partner Growth Course",
+      "v": true,
+      "note": "planned for early 2027, after the rebrand"
+     }
+    ]
+   }
+  ],
+  "resources": [
+   {
+    "t": "Company verification",
+    "u": "https://partners.bitrix24.com/private/verify",
+    "d": "Step one: upload your documents.",
+    "k": "Profile",
+    "i": "i_check"
+   },
+   {
+    "t": "Your Partner Profile",
+    "u": "https://partners.bitrix24.com/private/",
+    "d": "Company data, Partner ID, status, NFR, store and clients.",
+    "k": "Profile",
+    "i": "i_folder"
+   },
+   {
+    "t": "NFR usage rules",
+    "u": "https://partners.bitrix24.com.br/faq/open/14235097/",
+    "d": "What you can and can’t do with your free subscription.",
+    "k": "FAQ",
+    "i": "i_book",
+    "br": true
+   },
+   {
+    "t": "Partner Playbook Series",
+    "u": "https://partner-playbook-series.bitrix24.site/",
+    "d": "Playbooks and guides on the business side of being a partner.",
+    "k": "Page",
+    "i": ""
+   },
+   {
+    "t": "Partner Portal",
+    "u": "https://partnerportal.bitrix24.com",
+    "d": "The partner community and your direct line to the team.",
+    "k": "Portal",
+    "i": "i_plane"
+   },
+   {
+    "t": "Partner FAQ",
+    "u": "https://partners.bitrix24.com/faq/index.php",
+    "d": "Start with “First steps” and check “New” every week.",
+    "k": "FAQ",
+    "i": "i_folder"
+   },
+   {
+    "t": "Alaio Helpdesk",
+    "u": "https://helpdesk.bitrix24.com",
+    "d": "Product how-tos, videos and documentation for you and your clients.",
+    "k": "Helpdesk",
+    "i": "i_book"
+   },
+   {
+    "t": "Partner team email",
+    "u": "mailto:partners@bitrix24.com",
+    "d": "For account and order questions. Include the client URL or key.",
+    "k": "Email",
+    "i": "i_check"
+   }
+  ],
+  "checks": [
+   "My company documents are uploaded (or I’ll do it today).",
+   "I know the difference between the Partner FAQ and the Helpdesk.",
+   "I know where to find help before reaching out to my manager.",
+   "I have my plan for week one."
+  ]
+ }
+]
