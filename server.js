@@ -2,8 +2,9 @@ import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
+import fs from 'node:fs/promises';
 import { LANGS, pickLang } from './lib/langs.js';
-import { loadLessons, loadUiData, loadShared } from './lib/content.js';
+import { loadLessons, loadUiData, loadShared, loadStrings } from './lib/content.js';
 import { createFileStore } from './lib/store.js';
 import * as course from './lib/course.js';
 import { signToken, verifyToken, verifyPortalUser } from './lib/auth.js';
@@ -75,8 +76,9 @@ export function createApp(opts = {}) {
     }
   };
 
+  app.get('/api/config', (_q, r) => r.json({ authMode }));
   app.get('/api/languages', (_q, r) => r.json(LANGS));
-  app.get('/api/ui/:lang', (req, res) => res.json({ lang: pickLang(req.params.lang), ...loadUiData(pickLang(req.params.lang)), shared: loadShared() }));
+  app.get('/api/ui/:lang', (req, res) => res.json({ lang: pickLang(req.params.lang), ...loadUiData(pickLang(req.params.lang)), strings: loadStrings(pickLang(req.params.lang)), shared: loadShared() }));
   app.get('/api/me', needUser, (req, res) => res.json(req.user));
   app.get('/api/course', needUser, async (req, res) => {
     const lang = pickLang(req.query.lang);
@@ -93,7 +95,12 @@ export function createApp(opts = {}) {
 
   app.use(express.static(path.join(here, 'public'), { maxAge: '1h' }));
   // Bitrix24 opens embedded apps with a POST to the handler URL.
-  app.post('/', express.urlencoded({ extended: false, limit: '32kb' }), (_q, r) => r.sendFile(path.join(here, 'public', 'index.html')));
+  app.post('/', express.urlencoded({ extended: false, limit: '32kb' }), async (req, res) => {
+    const boot = { domain: String(req.body?.DOMAIN || req.query.DOMAIN || ''), authId: String(req.body?.AUTH_ID || req.query.AUTH_ID || '') };
+    const html = await fs.readFile(path.join(here, 'public', 'index.html'), 'utf8');
+    const json = JSON.stringify(boot).replace(/</g, '\\u003c');
+    res.type('html').send(html.replace('<!--BOOT-->', `<script>window.__BOOT=${json}</script>`));
+  });
   return app;
 }
 

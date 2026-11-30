@@ -1,0 +1,65 @@
+/* Alaio Fast Start: shell and new components (content styles live in content.css). */
+:root{--font:'Inter','Noto Sans','Noto Sans Arabic','Noto Sans SC','Noto Sans JP',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --font-display:'Google Sans Flex','Inter','Noto Sans','Noto Sans Arabic','Noto Sans SC','Noto Sans JP',-apple-system,'Segoe UI',Roboto,sans-serif}
+html{scroll-behavior:smooth}
+.skip{position:absolute;inset-inline-start:8px;top:8px;transform:translateY(-300%);z-index:100;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:var(--radius-md);font-weight:600}
+.skip:focus{transform:none}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{display:block;height:26px;width:auto}
+.logo-sub{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--text-2);padding-left:10px;border-left:1px solid var(--border)}
+.stats{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.langsel{background:var(--card-2);color:var(--text-1);border:1px solid var(--border);border-radius:var(--radius-pill);padding:6px 28px 6px 12px;font:600 12.5px var(--font);cursor:pointer;max-width:150px}
+.langsel option{color:#251E49}
+.userbox{display:flex;align-items:center;gap:10px;min-width:0}
+.userbox .avatar{width:36px;height:36px;object-fit:cover;border:2px solid rgba(255,255,255,.35);background:var(--lavender)}
+.userbox .ut{display:flex;flex-direction:column;line-height:1.2;min-width:0;max-width:200px}
+.userbox .un{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.userbox .uc{font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.level{background:rgba(166,119,252,.2);border-color:rgba(166,119,252,.45);color:#fff}
+.node.locked{cursor:not-allowed;opacity:.65}
+.node.locked .dot{background:transparent;border-style:dashed;color:var(--text-3)}
+.node.pop-in .dot{animation:nodepop .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes nodepop{0%{transform:scale(.6)}60%{transform:scale(1.25);box-shadow:0 0 0 10px rgba(255,217,114,.25)}100%{transform:scale(1)}}
+.rail-fill{background-size:900px 100%;animation:shimmer 6s linear infinite}
+@keyframes shimmer{to{background-position:900px 0}}
+.lesson-row.locked{opacity:.6;cursor:not-allowed}
+.lesson-row.locked .dot{background:transparent;border:1.5px dashed var(--text-3);color:var(--text-3)}
+.lesson-row .lockhint{display:block;font-size:12px;color:var(--text-3);margin-top:2px}
+.boot,.gate{min-height:60vh;display:grid;place-items:center;text-align:center;padding:32px 24px}
+.gate h1{font-family:var(--font-display);font-size:26px;margin:0 0 10px}
+.gate p{color:var(--text-2);max-width:46ch;margin:0 auto}
+.spinner{width:34px;height:34px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1,h2,h3,.page-title,.section-title{font-family:var(--font-display)}
+/* check dialog */
+.qactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.qactions .btn{flex:1 1 180px;justify-content:center}
+.btn.warnish{background:transparent;border:1.5px solid var(--pink);color:var(--pink)}
+.btn.warnish:hover{background:rgba(255,138,243,.12)}
+.explain{margin-top:16px;padding:14px 16px;border-radius:var(--radius-lg);background:rgba(166,119,252,.14);border:1px solid rgba(166,119,252,.35)}
+.explain h4{margin:0 0 6px;font-size:14px;display:flex;align-items:center;gap:8px;font-family:var(--font-display)}
+.explain p{margin:0;color:var(--text-2);font-size:14px;line-height:1.55;white-space:pre-wrap}
+.qd.review{background:var(--pink)}
+/* assistant */
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:var(--radius-pill);padding:12px 18px;font:600 14px var(--font);color:var(--accent-ink);background:var(--brand-gradient);box-shadow:0 8px 28px rgba(116,56,227,.5)}
+.fab:hover{transform:translateY(-2px)}
+.apanel{position:fixed;right:20px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:41;width:min(380px,calc(100vw - 32px));max-height:min(540px,70vh);display:flex;flex-direction:column;background:var(--overlay);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
+.apanel[hidden]{display:none}
+.ahead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);font-weight:600;font-family:var(--font-display)}
+.ahead button{background:none;border:0;color:var(--text-2);font-size:22px;cursor:pointer;line-height:1}
+.amsgs{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.amsg{padding:10px 12px;border-radius:12px;max-width:88%;white-space:pre-wrap;line-height:1.5}
+.amsg.me{align-self:flex-end;background:var(--violet)}
+.amsg.ai{align-self:flex-start;background:var(--card-2);color:var(--text-2)}
+.aform{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}
+.aform input{flex:1;min-width:0;background:var(--bg-1);border:1px solid var(--border);border-radius:var(--radius-pill);color:var(--text-1);padding:10px 14px;font:14px var(--font)}
+/* confetti */
+.confetti{position:fixed;left:0;top:0;width:100%;height:0;z-index:60;pointer-events:none}
+.confetti i{position:absolute;width:9px;height:14px;border-radius:2px;opacity:0;animation:fall 1.3s ease-out forwards}
+@keyframes fall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+@media (prefers-reduced-motion:reduce){.rail-fill,.node.pop-in .dot,.confetti i,.spinner{animation:none}html{scroll-behavior:auto}}
+/* RTL (Arabic) */
+[dir=rtl] .logo-sub{padding-left:0;border-left:0;padding-right:10px;border-right:1px solid var(--border)}
+[dir=rtl] .fab,[dir=rtl] .apanel{right:auto;left:20px}
+[dir=rtl] ul.points li .stage-pill{margin-left:0;margin-right:6px}
+@media (max-width:720px){.stats{gap:8px;min-width:0}.chip.level{display:none}.brand-row{gap:8px}.userbox .ut{display:none}.logo-sub{display:none}.langsel{max-width:112px}.fab span{display:none}.fab{padding:14px}}
