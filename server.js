@@ -2,19 +2,18 @@ import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
-import fs from 'node:fs/promises';
 import { LANGS, pickLang } from './lib/langs.js';
 import { loadLessons, loadUiData, loadShared, loadStrings } from './lib/content.js';
 import { createFileStore } from './lib/store.js';
 import * as course from './lib/course.js';
-import { signToken, verifyToken, verifyPortalUser } from './lib/auth.js';
+import { signToken, verifyToken, gatewayUser } from './lib/auth.js';
 
 export function createApp(opts = {}) {
   const env = { ...process.env, ...opts };
-  const authMode = env.AUTH_MODE || 'bitrix';
+  const authMode = env.AUTH_MODE || 'gateway';
   const secret = env.SESSION_SECRET || (authMode === 'dev' ? 'dev-secret' : crypto.randomBytes(32).toString('hex'));
   if (authMode !== 'dev' && !env.SESSION_SECRET) console.warn('SESSION_SECRET not set: sessions reset on restart');
-  const allowedPortals = (env.ALLOWED_PORTALS || 'partnerportal.bitrix24.com').split(',').map(s => s.trim().toLowerCase());
+  const allowedPortalIds = (env.ALLOWED_PORTAL_IDS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
   const store = opts.store || createFileStore(env.DATA_DIR || './data');
   const here = path.dirname(fileURLToPath(import.meta.url));
   const frameAncestors = env.FRAME_ANCESTORS || "'self' https://*.bitrix24.com https://*.bitrix24.com.br https://*.bitrix24.es https://*.bitrix24.eu";
@@ -37,8 +36,7 @@ export function createApp(opts = {}) {
       if (authMode === 'dev') {
         user = { portal: 'dev', id: '1', name: 'Dev Partner', photo: null, company: 'Demo Partner Co', level: 'Bronze', lang: null };
       } else {
-        user = await (opts.verifyPortalUser || verifyPortalUser)(
-          { domain: req.body?.domain, authId: req.body?.authId }, { allowedPortals });
+        user = gatewayUser(req.headers, { allowedPortalIds });
       }
       res.json({ token: signToken(user, secret), user });
     } catch (e) { res.status(e.status || 401).json({ error: e.message }); }
@@ -94,13 +92,7 @@ export function createApp(opts = {}) {
   app.post('/api/assistant', needUser, (_q, res) => res.status(503).json({ error: 'assistant_not_configured' }));
 
   app.use(express.static(path.join(here, 'public'), { maxAge: '1h' }));
-  // Bitrix24 opens embedded apps with a POST to the handler URL.
-  app.post('/', express.urlencoded({ extended: false, limit: '32kb' }), async (req, res) => {
-    const boot = { domain: String(req.body?.DOMAIN || req.query.DOMAIN || ''), authId: String(req.body?.AUTH_ID || req.query.AUTH_ID || '') };
-    const html = await fs.readFile(path.join(here, 'public', 'index.html'), 'utf8');
-    const json = JSON.stringify(boot).replace(/</g, '\\u003c');
-    res.type('html').send(html.replace('<!--BOOT-->', `<script>window.__BOOT=${json}</script>`));
-  });
+  app.post('/', (_q, r) => r.sendFile(path.join(here, 'public', 'index.html')));
   return app;
 }
 

@@ -21,10 +21,16 @@ test('api: auth required, locked lesson hides body, sequence enforced', async ()
     assert.equal(bad.status, 200);
   } finally { server.close(); }
 });
-test('api: bitrix mode rejects unknown portal', async () => {
-  const server = createApp({ AUTH_MODE: 'bitrix', DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'afs-')) }).listen(0);
+test('api: gateway mode trusts only complete, numeric, allowed identities', async () => {
+  const server = createApp({ AUTH_MODE: 'gateway', ALLOWED_PORTAL_IDS: 'p-1', DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'afs-')) }).listen(0);
+  const url = `http://127.0.0.1:${server.address().port}/auth/session`;
+  const post = h => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: '{}' });
   try {
-    const r = await fetch(`http://127.0.0.1:${server.address().port}/auth/session`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ domain: 'evil.example.com', authId: 'x' }) });
-    assert.equal(r.status, 403);
+    assert.equal((await post({})).status, 401);
+    assert.equal((await post({ 'x-vibe-user-id': 'share:abc', 'x-vibe-portal-id': 'p-1' })).status, 403);
+    assert.equal((await post({ 'x-vibe-user-id': '42', 'x-vibe-portal-id': 'other' })).status, 403);
+    const ok = await post({ 'x-vibe-user-id': '42', 'x-vibe-portal-id': 'P-1', 'x-vibe-user-name-encoded': 'J%C3%BCrgen%20M%C3%BCller' });
+    assert.equal(ok.status, 200);
+    assert.equal((await ok.json()).user.name, 'Jürgen Müller');
   } finally { server.close(); }
 });

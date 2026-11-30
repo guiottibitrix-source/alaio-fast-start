@@ -32,12 +32,9 @@ async function api(path, { method = 'GET', body } = {}) {
   return data;
 }
 async function login() {
-  const cfg = await (await fetch('/api/config')).json();
-  const q = new URLSearchParams(location.search);
-  const boot = window.__BOOT?.authId ? window.__BOOT : { domain: q.get('DOMAIN') || '', authId: q.get('AUTH_ID') || '' };
-  if (cfg.authMode !== 'dev' && !(boot.domain && boot.authId)) throw Object.assign(new Error('no_portal'), { code: 'no_portal' });
-  const r = await fetch('/auth/session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cfg.authMode === 'dev' ? {} : boot) });
-  if (!r.ok) throw Object.assign(new Error('login_failed'), { code: 'login_failed' });
+  // The platform Gateway identifies the visitor and adds the headers; the server turns them into a session token.
+  const r = await fetch('/auth/session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+  if (!r.ok) throw Object.assign(new Error('login_failed'), { code: r.status === 401 || r.status === 403 ? 'no_portal' : 'login_failed' });
   const { token, user } = await r.json();
   S.token = token; S.user = user;
 }

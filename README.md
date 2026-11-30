@@ -12,9 +12,9 @@ npm test
 ## Variáveis de ambiente
 | Variável | Para quê |
 |---|---|
-| `AUTH_MODE` | `bitrix` (padrão, produção) ou `dev` (usuário fictício, nunca em produção) |
+| `AUTH_MODE` | `gateway` (padrão, produção: o Gateway do VibeCode identifica a pessoa e envia cabeçalhos `X-Vibe-*`) ou `dev` (usuário fictício, nunca em produção) |
 | `SESSION_SECRET` | Segredo para assinar as sessões (obrigatório em produção) |
-| `ALLOWED_PORTALS` | Domínios de portal aceitos no login (padrão `partnerportal.bitrix24.com`) |
+| `ALLOWED_PORTAL_IDS` | (opcional) IDs do portal aceitos, separados por vírgula; vazio = a política de acesso do servidor decide |
 | `DATA_DIR` | Pasta do progresso dos usuários (padrão `./data`) |
 | `FRAME_ANCESTORS` | Origens que podem incorporar o app em iframe |
 | `PORT` | Porta HTTP |
@@ -27,8 +27,11 @@ Segredos ficam só no ambiente, nunca no git.
 - `public/` app (JS puro, sem build), `public/assets/brand` logos, `public/assets/fonts` Inter
 - `tools/extract-draft.mjs` extraiu o conteúdo do rascunho V12 (uso único)
 
+## Publicação
+Servidor `fast-start` (VibeCode, Black Hole). Deploy via `POST /v1/infra/servers/:id/deploy` com `dataDirs: ["/opt/data"]` e `DATA_DIR=/opt/data` para o progresso sobreviver a novos deploys; em redeploys usar `preserveEnv: true` para manter `SESSION_SECRET`. Acesso hoje: `OWNER_ONLY`.
+
 ## Pendências
-- Login real no partner portal (aguarda confirmação do handshake de OAuth/placement)
+- Foto, empresa e nível do parceiro: o Gateway envia só id, nome e papel; o resto vem da API a ser fornecida
 - API de empresa e nível de parceiro
 - Assistente de IA e explicações do checklist (FAQ + Helpdesk): `POST /api/assistant` responde 503 até ser configurado
 - Traduções: hoje só `en` e `pt-BR` têm textos de interface; lições só em `en`
