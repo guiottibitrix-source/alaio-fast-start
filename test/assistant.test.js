@@ -60,3 +60,11 @@ test('API: assistant validates input, requires auth, is rate limited; FAQ sync i
     assert.equal((await fetch(base() + '/api/faq/sync', { method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: '{}' })).status, 403);
   } finally { server.close(); }
 });
+
+test('API: /api/version is public and never cached', async () => {
+  const server = createApp({ AUTH_MODE: 'dev', DATA_DIR: tmp() }).listen(0);
+  try {
+    const r = await fetch(`http://127.0.0.1:${server.address().port}/api/version`);
+    assert.equal(r.status, 200); assert.equal(r.headers.get('cache-control'), 'no-store'); assert.ok('commit' in await r.json());
+  } finally { server.close(); }
+});

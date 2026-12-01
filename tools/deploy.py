@@ -4,9 +4,12 @@ Needs: VIBE_API_KEY (deploy + AI), FAQ_SOURCE_APP_ID, FAQ_SOURCE_KEY. Usage: pyt
 import base64, json, os, secrets, subprocess, sys, tempfile, urllib.request
 SID = '396156f8-e8a9-4d2d-b829-adc0ab4b9864'
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import datetime
+rev = subprocess.run(['git', 'describe', '--always', '--dirty'], cwd=root, capture_output=True, text=True).stdout.strip() or 'unknown'
+open(os.path.join(root, 'BUILD'), 'w').write(json.dumps({'commit': rev, 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}))
 tgz = tempfile.mktemp(suffix='.tgz')
 subprocess.run(['tar', 'czf', tgz, '--exclude=node_modules', '--exclude=data', '--exclude=.env*', '--exclude=.git', '--exclude=test', '--exclude=tools', '--exclude=design',
-                'package.json', 'package-lock.json', 'server.js', 'lib', 'content', 'public'], cwd=root, check=True)
+                'package.json', 'package-lock.json', 'server.js', 'BUILD', 'lib', 'content', 'public'], cwd=root, check=True)
 env = {'AUTH_MODE': 'gateway', 'SESSION_SECRET': secrets.token_hex(32), 'DATA_DIR': '/opt/data', 'NODE_ENV': 'production',
        'AI_API_KEY': os.environ['VIBE_API_KEY'], 'FAQ_SOURCE_APP_ID': os.environ['FAQ_SOURCE_APP_ID'], 'FAQ_SOURCE_KEY': os.environ['FAQ_SOURCE_KEY']}
 body = {'source': {'content': base64.b64encode(open(tgz, 'rb').read()).decode()}, 'runtime': 'node24', 'install': 'npm ci --omit=dev',

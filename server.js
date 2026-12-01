@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { LANGS, pickLang } from './lib/langs.js';
 import { loadLessons, loadUiData, loadShared, loadStrings } from './lib/content.js';
 import { createFileStore } from './lib/store.js';
@@ -42,7 +43,9 @@ export function createApp(opts = {}) {
     res.set('Referrer-Policy', 'no-referrer');
     next();
   });
+  let build = { commit: 'dev', at: '' }; try { build = JSON.parse(readFileSync(path.join(here, 'BUILD'), 'utf8')); } catch {}
   app.get('/healthz', (_q, r) => r.json({ ok: true }));
+  app.get('/api/version', (_q, r) => { r.set('Cache-Control', 'no-store'); r.json(build); });
 
   // --- session ---
   app.post('/auth/session', async (req, res) => {

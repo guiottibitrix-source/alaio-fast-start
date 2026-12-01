@@ -419,6 +419,7 @@ async function start() {
     await loadLang(saved || nav);
     try { await login(); } catch (e) { $('#top').hidden = true; return gate(t('openFromPortal'), t(e.code === 'no_portal' ? 'openFromPortalBody' : 'sessionExpired')); }
     if (!saved && S.user.lang && S.user.lang !== S.lang) await loadLang(S.user.lang);
+    fetch('/api/version', { cache: 'no-store' }).then(r => r.json()).then(v => { $('#build').textContent = `${t('appName')} · ${v.commit}${v.at ? ' · ' + v.at : ''}`; }).catch(() => {});
     await loadCourse(); $('#top').hidden = false; mountAssistant(); render(false);
   } catch (e) { console.error(e); $('#boot')?.remove(); gate('Alaio Fast Start', t('loadError')); }
 }
