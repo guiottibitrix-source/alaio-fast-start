@@ -126,6 +126,11 @@ Banners: pessoas reais, emoções naturais, fundo liso ou padrão, retrato grand
   - **Uso no app:** o nível de parceiro no topo (hoje o chip "Bronze") pode virar este selo quando a API de nível chegar.
 - **`reference/examples/event-badge-lanyard` e `event-badges-people`:** crachá de evento (Partner Summit 2027). Fundo branco com manchas de degradê desfocadas nos cantos e pontilhado; logo "alaio Partners" no topo; nome em duas linhas (primeiro nome em Midnight Ink, sobrenome em Creative Violet); etiquetas em pílula com degradê ("#Speaker", "Gold partner"); cordão em violeta. Fotos de pessoas segurando os crachás.
 
+### Lote 10 (salvo em `badges/`): mais selos
+- **`partner-level-platinum.png`:** o nível **Platinum** (bloco lavanda/prata). Níveis do programa: Bronze, Silver, Gold, **Platinum**.
+- **`authorized-training-provider.png`:** selo "Authorized Training Provider" (pílula com bloco em degradê violeta) para parceiros autorizados a treinar.
+- **`square-bronze|silver|gold.png`:** versão **quadrada** dos selos: cartão branco de cantos arredondados com **borda na cor do nível** (cobre, prata, dourado), o sinal do alaio em degradê grande, nome do nível em Midnight Ink e "Alaio Partner" em tom menor. Servem para avatar/perfil e espaços pequenos.
+
 ## Páginas ainda marcadas "em breve" no brandbook
 Geral, Copywriting, Motion design.
 
