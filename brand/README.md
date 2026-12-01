@@ -131,6 +131,10 @@ Banners: pessoas reais, emoções naturais, fundo liso ou padrão, retrato grand
 - **`authorized-training-provider.png`:** selo "Authorized Training Provider" (pílula com bloco em degradê violeta) para parceiros autorizados a treinar.
 - **`square-bronze|silver|gold.png`:** versão **quadrada** dos selos: cartão branco de cantos arredondados com **borda na cor do nível** (cobre, prata, dourado), o sinal do alaio em degradê grande, nome do nível em Midnight Ink e "Alaio Partner" em tom menor. Servem para avatar/perfil e espaços pequenos.
 
+### Lote 11 (salvo em `badges/`): selos quadrados completos e ícones
+- **`square-platinum.png`** e **`square-training-provider.png`:** completam o conjunto quadrado (Bronze, Silver, Gold, Platinum e Training Provider). O Platinum tem borda lavanda; o Training Provider tem borda violeta e o texto "Authorized Training Provider".
+- **`icon-bronze|silver|gold.png`:** versão **só ícone** (sem texto): cartão branco de borda na cor do nível com o sinal do alaio. Servem para espaços minúsculos (avatar, lista, ao lado do nome).
+
 ## Páginas ainda marcadas "em breve" no brandbook
 Geral, Copywriting, Motion design.
 
