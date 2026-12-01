@@ -120,3 +120,14 @@ html[data-theme="light"] .btn.primary:hover{background:#5F2CC0}
 html[data-theme="light"] .hero-card .btn.primary{background:#FFD972;color:#251E49}
 html[data-theme="light"] .hero-card .btn.primary:hover{background:#FFE48F}
 html[data-theme="light"] a.ext{color:#7438E3}
+
+/* assistant answers: sources and helpdesk links */
+.asrc{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.asrc b{font:700 11px var(--font);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.alink{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:rgba(116,56,227,.12);color:var(--accent);font-size:13px;font-weight:600;line-height:1.35}
+.alink:hover{background:rgba(116,56,227,.2)}.alink svg{flex:none;margin-top:2px}
+.dock{--accent:#7438E3}.dex .alink{color:#7438E3}
+.amsg.ai{white-space:pre-wrap}
+.afaq{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid var(--border);font-size:12px;color:var(--text-3)}
+.afaq button{background:var(--card-2);color:var(--text-1);border:1px solid var(--border);border-radius:99px;padding:5px 12px;font:600 12px var(--font)}
+.afaq button:disabled{opacity:.5}

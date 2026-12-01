@@ -7,6 +7,9 @@ import { loadLessons, loadUiData, loadShared, loadStrings } from './lib/content.
 import { createFileStore } from './lib/store.js';
 import * as course from './lib/course.js';
 import { signToken, verifyToken, gatewayUser } from './lib/auth.js';
+import { createFaq } from './lib/faq.js';
+import { createAi } from './lib/ai.js';
+import { createAssistant } from './lib/assistant.js';
 
 export function createApp(opts = {}) {
   const env = { ...process.env, ...opts };
@@ -17,6 +20,18 @@ export function createApp(opts = {}) {
   const store = opts.store || createFileStore(env.DATA_DIR || './data');
   const here = path.dirname(fileURLToPath(import.meta.url));
   const frameAncestors = env.FRAME_ANCESTORS || "'self' https://*.bitrix24.com https://*.bitrix24.com.br https://*.bitrix24.es https://*.bitrix24.eu";
+
+  // FAQ base + AI assistant (keys come from the environment and never reach the browser)
+  const dataDir = env.DATA_DIR || './data';
+  const ai = opts.ai || createAi({ key: env.AI_API_KEY, model: env.AI_MODEL || 'bitrix/bitrixgpt-5.5' });
+  const faq = opts.faq || createFaq({ dir: path.join(dataDir, 'faq'), key: env.FAQ_SOURCE_KEY, appId: env.FAQ_SOURCE_APP_ID, embed: ai.configured ? t => ai.embed(t) : null });
+  const assistant = opts.assistant || createAssistant({ faq, ai, getLesson: (id, lang) => loadLessons(pickLang(lang)).find(l => l.id === id) });
+  const hits = new Map();   // per-user rate limit for the assistant (it costs AI credits)
+  const limited = key => { const now = Date.now(), a = (hits.get(key) || []).filter(t => now - t < 60000); a.push(now); hits.set(key, a); return a.length > 12; };
+  if (!opts.faq && faq.configured()) {
+    const refresh = async () => { try { if (await faq.hasData() === false || await faq.stale(24)) await faq.sync(); } catch (e) { console.warn('FAQ refresh failed:', e.code || e.message); } };
+    setTimeout(refresh, 4000).unref?.(); setInterval(refresh, 6 * 3600e3).unref?.();
+  }
 
   const app = express();
   app.disable('x-powered-by');
@@ -34,7 +49,7 @@ export function createApp(opts = {}) {
     try {
       let user;
       if (authMode === 'dev') {
-        user = { portal: 'dev', id: '1', name: 'Dev Partner', photo: null, company: 'Demo Partner Co', level: 'Bronze', lang: null };
+        user = { portal: 'dev', id: '1', name: 'Dev Partner', role: 'ADMIN', photo: null, company: 'Demo Partner Co', level: 'Bronze', lang: null };
       } else {
         user = gatewayUser(req.headers, { allowedPortalIds });
       }
@@ -88,8 +103,27 @@ export function createApp(opts = {}) {
     course.completeLesson(s, lessons, +req.params.id)));
   app.post('/api/confirm', needUser, mutate((s, lessons) => course.confirmFinal(s, lessons)));
 
-  // AI assistant: wired once the Bitrix24 AI / FAQ / Helpdesk credentials are provided.
-  app.post('/api/assistant', needUser, (_q, res) => res.status(503).json({ error: 'assistant_not_configured' }));
+  // AI assistant: FAQ retrieval + AI summary, links to the full articles, Helpdesk suggestions.
+  app.post('/api/assistant', needUser, async (req, res) => {
+    const b = req.body || {}, mode = b.mode === 'explain' ? 'explain' : 'ask';
+    const message = typeof b.message === 'string' ? b.message.trim().slice(0, 500) : '', point = typeof b.point === 'string' ? b.point.trim().slice(0, 500) : '';
+    if (mode === 'ask' && !message) return res.status(400).json({ error: 'empty_message' });
+    if (mode === 'explain' && !point) return res.status(400).json({ error: 'empty_point' });
+    if (!assistant.ready()) return res.status(503).json({ error: 'assistant_not_configured' });
+    if (limited(req.key)) return res.status(429).json({ error: 'rate_limited' });
+    const history = Array.isArray(b.history) ? b.history.slice(-6).filter(h => h && (h.role === 'user' || h.role === 'assistant') && typeof h.content === 'string') : [];
+    const lessonId = Number.isInteger(b.lessonId) ? b.lessonId : null;
+    try { res.json(await assistant.answer({ lang: pickLang(b.lang), mode, message, point, lessonId, history })); }
+    catch (e) { console.warn('assistant failed:', e.code || e.message); res.status(502).json({ error: 'assistant_failed' }); }
+  });
+  app.get('/api/faq/status', needUser, async (_q, res) => res.json({ ...(await faq.status()), assistant: assistant.ready() }));
+  app.post('/api/faq/sync', needUser, async (req, res) => {          // changes data for everyone: portal administrators only
+    if (req.user.role !== 'ADMIN') return res.status(403).json({ error: 'admin_only' });
+    if (!faq.configured()) return res.status(503).json({ error: 'faq_not_configured' });
+    const st = await faq.status(); if (st.syncing) return res.status(202).json({ started: false, syncing: true });
+    faq.sync({ force: req.body?.force === true }).catch(e => console.warn('FAQ sync failed:', e.code || e.message));
+    res.status(202).json({ started: true });
+  });
 
   app.use(express.static(path.join(here, 'public'), { maxAge: '1h' }));
   app.post('/', (_q, r) => r.sendFile(path.join(here, 'public', 'index.html')));

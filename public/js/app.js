@@ -251,6 +251,17 @@ function reviewView() {
   <div class="lbody one"><div class="lcol"><div class="card stack"><h3>${t('revRules')}</h3><ol class="rules">${S.ui.RULES.map(r => `<li>${r}</li>`).join('')}</ol></div>${action}</div></div>`;
 }
 
+/* ---------- assistant answers: summary + links to the full articles + Helpdesk ---------- */
+const safeUrl = u => (/^https:\/\//.test(String(u)) ? String(u) : '#');
+const alink = (u, label) => `<a class="alink" href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${svg('ext', 'currentColor', 13)}<span>${esc(label)}</span></a>`;
+function sourcesHTML(r) {
+  let h = '';
+  if (r.sources?.length) h += `<div class="asrc"><b>${t('asstReadFull')}</b>${r.sources.map(x => alink(x.url, x.title + (x.lang && x.lang !== S.lang.toLowerCase() ? ` (${t('asstEn')})` : ''))).join('')}</div>`;
+  if (r.helpdesk) h += `<div class="asrc"><b>${t('asstHelpdesk')}</b>${(r.helpdesk.results || []).map(x => alink(x.url, x.title)).join('')}${alink(r.helpdesk.home, t('asstHelpdeskHome'))}</div>`;
+  return h;
+}
+const askFailText = err => err?.status === 429 ? t('asstRate') : err?.status === 503 ? t('asstUnavailable') : t('asstFailed');
+
 /* ---------- checklist dock: one point at a time, or ask for an explanation ---------- */
 function dockHTML(l) {
   const pts = l.checkTexts, n = pts.length, done = l.status === 'done', st = i => l.checks[i];
@@ -262,7 +273,7 @@ function dockHTML(l) {
   if (idx < 0) return head + `<h4>${t('dockAll')}</h4><p class="dsub">${t('dockAllSub')}</p><button class="dbtn y wide" data-dcomplete>${svg('bolt', 'currentColor', 16)} ${t('qFinish', { xp: XP_LESSON })}</button>`;
   const ex = S.dockEx && S.dockEx.i === idx ? S.dockEx : null;
   const body = ex
-    ? `<div class="dex"><b>${svg('bulb', '#7438E3', 16)} ${t('exTitle')}</b><p>${ex.loading ? t('exLoading') : esc(ex.text)}</p></div><div class="dbtns"><button class="dbtn y" data-dok="${idx}"${ex.loading ? ' disabled' : ''}>${t('exNow')}</button></div>`
+    ? `<div class="dex"><b>${svg('bulb', '#7438E3', 16)} ${t('exTitle')}</b><p>${ex.loading ? t('exLoading') : esc(ex.text)}</p>${ex.loading ? '' : sourcesHTML(ex)}</div><div class="dbtns"><button class="dbtn y" data-dok="${idx}"${ex.loading ? ' disabled' : ''}>${t('exNow')}</button></div>`
     : `<div class="dbtns"><button class="dbtn y" data-dok="${idx}">${svg('check', 'currentColor', 16)} ${t('qOk')}</button><button class="dbtn n" data-dunclear="${idx}">${t('qUnclear')}</button></div>`;
   return head + `<div class="dpt">${t('dockPoint', { i: idx + 1, n })}</div><h4>${pts[idx]}</h4>${body}<div class="dxp"><span>${t('dockXp', { n })}</span><b>+${XP_LESSON} XP</b></div>`;
 }
@@ -273,9 +284,10 @@ async function setCheck(id, i, status) { S.course = await api(`/api/lessons/${id
 async function dockOk(i) { const l = curLesson(); await setCheck(l.id, i, 'ok'); S.dockIdx = null; S.dockEx = null; rerender(); }
 async function dockUnclear(i) {
   const l = curLesson(); await setCheck(l.id, i, 'review'); S.dockEx = { i, loading: true, text: '' }; rerender();
-  let text;
-  try { const r = await api('/api/assistant', { method: 'POST', body: { mode: 'explain', lang: S.lang, lessonId: l.id, point: l.checkTexts[i].replace(/<[^>]*>/g, '') } }); text = r.answer || t('exFallback'); } catch { text = t('exFallback'); }
-  if (S.dockEx && S.dockEx.i === i) { S.dockEx = { i, loading: false, text }; refreshDock(); }
+  let ex;
+  try { const r = await api('/api/assistant', { method: 'POST', body: { mode: 'explain', lang: S.lang, lessonId: l.id, point: l.checkTexts[i].replace(/<[^>]*>/g, '') } }); ex = { i, loading: false, text: r.answer || t('exFallback'), sources: r.sources, helpdesk: null }; }
+  catch (err) { ex = { i, loading: false, text: err?.status === 429 ? t('asstRate') : t('exFallback') }; }
+  if (S.dockEx && S.dockEx.i === i) { S.dockEx = ex; refreshDock(); }
 }
 async function dockComplete() {
   const l = curLesson(), id = l.id; S.course = await api(`/api/lessons/${id}/complete?lang=${encodeURIComponent(S.lang)}`, { method: 'POST' });
@@ -285,17 +297,33 @@ async function dockComplete() {
 const dockAct = async fn => { try { await fn(); } catch (err) { toast(esc(t('loadError'))); console.error(err); } };
 function gotoLessons() { const go = () => $('#lessons')?.scrollIntoView({ behavior: 'smooth' }); if (currentRoute() === 'home') go(); else { location.hash = 'home'; setTimeout(go, 120); } }
 
-/* ---------- AI assistant (UI ready; backend answers once configured) ---------- */
+/* ---------- AI assistant: answers from the Partner FAQ ---------- */
 function mountAssistant() {
+  S.chat = [];
   $('#asst-root').innerHTML = `<button class="fab" id="fab" aria-label="${esc(t('asstOpen'))}">${svg('spark', 'currentColor', 18)}<span>${t('asstTitle')}</span></button>
   <section class="apanel" id="apanel" hidden aria-label="${esc(t('asstTitle'))}"><div class="ahead"><span>${t('asstTitle')}</span><button id="aclose" aria-label="${esc(t('asstClose'))}">×</button></div>
-  <div class="amsgs" id="amsgs"><div class="amsg ai">${t('asstHint')}</div></div><form class="aform" id="aform"><input id="ain" autocomplete="off" placeholder="${esc(t('asstPlaceholder'))}" aria-label="${esc(t('asstPlaceholder'))}"><button class="btn primary" type="submit">${t('asstSend')}</button></form></section>`;
+  <div class="amsgs" id="amsgs"><div class="amsg ai">${esc(t('asstHint'))}</div></div>
+  ${S.user.role === 'ADMIN' ? '<div class="afaq" id="afaq"></div>' : ''}
+  <form class="aform" id="aform"><input id="ain" autocomplete="off" maxlength="500" placeholder="${esc(t('asstPlaceholder'))}" aria-label="${esc(t('asstPlaceholder'))}"><button class="btn primary" type="submit">${t('asstSend')}</button></form></section>`;
+}
+let faqPoll;
+async function refreshFaqStatus() {
+  const box = $('#afaq'); if (!box) return;
+  try {
+    const st = await api('/api/faq/status'), total = Object.values(st.langs).reduce((a, x) => a + (x?.total || 0), 0);
+    box.innerHTML = `<span>${st.syncing ? t('asstUpdating') : total ? esc(t('asstFaq', { n: total })) : t('asstFaqNone')}</span>${st.configured ? `<button type="button" id="faqsync"${st.syncing ? ' disabled' : ''}>${t('asstUpdate')}</button>` : ''}`;
+    clearTimeout(faqPoll); if (st.syncing) faqPoll = setTimeout(refreshFaqStatus, 4000);
+  } catch { box.textContent = ''; }
 }
 async function askAssistant(text) {
   const box = $('#amsgs'), add = (c, x) => { const d = document.createElement('div'); d.className = 'amsg ' + c; d.textContent = x; box.appendChild(d); box.scrollTop = box.scrollHeight; return d; };
   add('me', text); const wait = add('ai', t('exLoading')); const r0 = currentRoute(); const lid = r0.startsWith('lesson-') ? +r0.slice(7) : null;
-  try { const r = await api('/api/assistant', { method: 'POST', body: { mode: 'ask', message: text, lang: S.lang, lessonId: lid } }); wait.textContent = r.answer || t('asstUnavailable'); }
-  catch { wait.textContent = t('asstUnavailable'); }
+  try {
+    const r = await api('/api/assistant', { method: 'POST', body: { mode: 'ask', message: text, lang: S.lang, lessonId: lid, history: S.chat.slice(-6) } });
+    wait.textContent = r.answer || t('asstFailed'); const src = sourcesHTML(r); if (src) wait.insertAdjacentHTML('beforeend', src);
+    S.chat.push({ role: 'user', content: text }, { role: 'assistant', content: r.answer || '' }); S.chat = S.chat.slice(-8);
+  } catch (err) { wait.textContent = askFailText(err); }
+  box.scrollTop = box.scrollHeight;
 }
 
 /* ---------- router ---------- */
@@ -333,7 +361,8 @@ document.addEventListener('click', async e => {
   if (el.closest('[data-dcomplete]')) return dockAct(dockComplete);
   if (el.closest('[data-nav="lessons"]')) { e.preventDefault(); return gotoLessons(); }
   const go = el.closest('[data-go]'); if (go) { location.hash = go.dataset.go; return; }
-  if (el.closest('#fab')) { const p = $('#apanel'); p.hidden = !p.hidden; if (!p.hidden) $('#ain').focus(); return; }
+  if (el.closest('#fab')) { const p = $('#apanel'); p.hidden = !p.hidden; if (!p.hidden) { $('#ain').focus(); refreshFaqStatus(); } return; }
+  if (el.id === 'faqsync') { try { await api('/api/faq/sync', { method: 'POST', body: {} }); } catch {} return refreshFaqStatus(); }
   if (el.closest('#aclose')) { $('#apanel').hidden = true; return; }
   if (el.id === 'confirm') {
     try { S.course = await api('/api/confirm?lang=' + encodeURIComponent(S.lang), { method: 'POST' }); render(false); confetti(); toast(`${svg('trophy', 'var(--warning)', 16)} ${esc(t('rewardToast', { xp: XP_FINAL }))}`); } catch (err) { toast(esc(t('loadError'))); }
