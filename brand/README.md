@@ -99,6 +99,13 @@ Banners: pessoas reais, emoções naturais, fundo liso ou padrão, retrato grand
 - **`partner-cards-find`:** vertical. Quatro cartões inclinados com foto, fundo de cor da marca (violeta, azul, amarelo, rosa), nome e cidade com bandeira, e título "Find a partner in your language". Logo embaixo.
 - Regras que se repetem: em fundo escuro o logo "alaio Partners" vai **sem cápsula**; segunda linha do título pode ser amarela; formas redondas (círculo com "+") para convidar; fotos de pessoas reais, sorrindo, com cores da marca na roupa e fundo liso de cor da marca; pontilhado do sinal em Midnight Ink.
 
+### Lote 5 (vistas na conversa; **arquivos originais não chegaram ao ambiente**, reenviar para salvar em `reference/examples/`)
+- **Partner Journey Map:** fundo Soft Cloud; título em Midnight Ink; pílula Midnight Ink "Five steps to success" com um **botão "+" que se funde à pílula** (forma conectada). Pessoa caminhando sobre **cinco degraus trapezoidais** nas cores das ferramentas (laranja, coral, rosa, roxo, azul): o percurso em 5 etapas. Logo "alaio Partners" sem cápsula em fundo claro. Combina com as 5 lições do app.
+- **Become a part of the business community:** fundo Creative Violet com **formas de canto recortado** em violeta claro nas bordas; texto branco; foto de grupo recortada com roupas coloridas; logo "alaio Partners" em **cápsula branca** sobre o violeta.
+- **Partner Program:** variante escura do "Team Workspace": logo "alaio" (colorido) acima, título "Partner" branco e "Program" em degradê roxo-rosa, avatares com cursores.
+- **Cartão de curso (`from zero to hero`):** moldura Midnight Ink com cartão branco interno de cantos arredondados; título em tinta; logo "alaio" embaixo à esquerda e **botão redondo violeta claro com seta** embaixo à direita. Formato ideal para um cartão de curso/lição.
+- **Cartão de depoimento:** cartão Midnight Ink com moldura branca; aspas grandes brancas, frase em branco, autor com foto redonda, nome e cargo embaixo.
+
 ## Páginas ainda marcadas "em breve" no brandbook
 Geral, Copywriting, Motion design.
 
