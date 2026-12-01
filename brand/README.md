@@ -106,6 +106,11 @@ Banners: pessoas reais, emoções naturais, fundo liso ou padrão, retrato grand
 - **Cartão de curso (`from zero to hero`):** moldura Midnight Ink com cartão branco interno de cantos arredondados; título em tinta; logo "alaio" embaixo à esquerda e **botão redondo violeta claro com seta** embaixo à direita. Formato ideal para um cartão de curso/lição.
 - **Cartão de depoimento:** cartão Midnight Ink com moldura branca; aspas grandes brancas, frase em branco, autor com foto redonda, nome e cargo embaixo.
 
+### Lote 6: "Success stories" e palestrante (vistas na conversa; **originais não chegaram ao ambiente**, reenviar para salvar)
+- **Cartões verticais "Partners · Success stories":** fundo Midnight Ink com pontilhado. No topo, **pílula larga** com o logo "Partners" (branco) à esquerda e a categoria "Success stories" à direita; a pílula muda de cor por peça (violeta, azul, amarelo, coral), com texto branco ou escuro conforme o contraste. Título branco em duas linhas. Abaixo, **duas fotos** de cantos arredondados (fundo violeta degradê ou cenário real) com nome em branco e cargo em tom menor.
+- **Cartão de palestrante:** logo "Partners" em cápsula branca no topo esquerdo; **foto circular grande** sobre círculo violeta no canto direito; etiquetas em pílula rosa (Speaker, CEO) com texto escuro; nome muito grande em branco, cargo em tom menor; **logo da empresa do convidado** em cartão branco no canto inferior direito.
+- Uso possível no app: o cartão de "equipe/gerente" e as histórias de sucesso das lições seguem este modelo (foto arredondada, nome grande, cargo pequeno, etiquetas em pílula).
+
 ## Páginas ainda marcadas "em breve" no brandbook
 Geral, Copywriting, Motion design.
 
