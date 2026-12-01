@@ -111,6 +111,11 @@ Banners: pessoas reais, emoções naturais, fundo liso ou padrão, retrato grand
 - **Cartão de palestrante:** logo "Partners" em cápsula branca no topo esquerdo; **foto circular grande** sobre círculo violeta no canto direito; etiquetas em pílula rosa (Speaker, CEO) com texto escuro; nome muito grande em branco, cargo em tom menor; **logo da empresa do convidado** em cartão branco no canto inferior direito.
 - Uso possível no app: o cartão de "equipe/gerente" e as histórias de sucesso das lições seguem este modelo (foto arredondada, nome grande, cargo pequeno, etiquetas em pílula).
 
+### Lote 7 (salvo em `reference/examples/`): cartões de palestrante e de pessoa
+- **`speaker-card-blue|yellow|coral`:** o mesmo cartão em três cores de fundo (azul CRM `#5869EE`, amarelo, coral). O fundo muda e o círculo da foto, as etiquetas e o logo trocam junto: azul com círculo laranja e etiquetas amarelas; amarelo com círculo rosa e etiquetas rosa; coral com círculo violeta e etiquetas violeta. Texto: branco sobre azul e coral, **Midnight Ink sobre amarelo**. Logo "Partners" em cápsula (branca em azul/coral, Midnight Ink em amarelo). Pontilhado do sinal no fundo.
+- **`person-photo-card-joao|isaque`:** foto de pessoa real em tela cheia com degradê da cor da marca subindo de baixo; logo "alaio" em **cápsula Midnight Ink** no canto superior direito; embaixo, pílula com **seta + nome** (violeta ou azul) e pílula branca com o cargo. Os nomes reais da equipe (João Guiotti, Isaque Ferreira) aparecem aqui como exemplo; **boa referência para o cartão de "Seu gerente" no app**.
+- Regra: a cor de fundo escolhida define as cores de apoio, sempre dentro da paleta das ferramentas, com contraste checado.
+
 ## Páginas ainda marcadas "em breve" no brandbook
 Geral, Copywriting, Motion design.
 
