@@ -47,7 +47,7 @@ x0=374.75+GAP
 tp,adv=outline('Fast Start',ASC,x0,BASE)
 W=x0+adv+MARGIN
 open('logo/alaio-fast-start-horizontal-light.svg','w').write(svg(W,defs_d,paths_d,tp,'#7438E3','alaio Fast Start'))
-open('logo/alaio-fast-start-horizontal-dark.svg','w').write(svg(W,defs_w,paths_w,tp,'#FFD972','alaio Fast Start'))
+open('logo/alaio-fast-start-horizontal-dark.svg','w').write(svg(W,defs_w,paths_w,tp,'#A677FC','alaio Fast Start'))
 
 # 2) short lockup: sign + "Fast Start" (no "alaio" wordmark), text centred on the sign
 mark_l=paths_d[:2]; mark_w=paths_w[:2]

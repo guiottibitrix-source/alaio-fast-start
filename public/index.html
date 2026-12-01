@@ -6,7 +6,7 @@
 <title>Alaio Fast Start</title>
 <link rel="icon" href="/_gw/icon">
 <script>/* apply the theme before first paint: saved choice, else light by day / dark at night or when the browser prefers dark */
-(function(){var m='auto';try{m=localStorage.getItem('afs-theme')||'auto'}catch(e){}
+(function(){var m='light';try{m=localStorage.getItem('afs-theme')||'light'}catch(e){}
 var hr=new Date().getHours(),night=hr>=19||hr<6,pd=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
 document.documentElement.dataset.theme=(m==='dark'||(m==='auto'&&(pd||night)))?'dark':'light'})()</script>
 <link rel="stylesheet" href="/assets/fonts/inter.css">
@@ -14,16 +14,15 @@ document.documentElement.dataset.theme=(m==='dark'||(m==='auto'&&(pd||night)))?'
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@500;600&display=swap">
 <link rel="stylesheet" href="/css/content.css">
 <link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/c.css">
 </head>
 <body>
 <a class="skip" href="#view" id="skip">Skip to content</a>
 <header class="top" id="top" hidden>
   <div class="top-inner">
-    <div class="brand-row">
-      <a class="logo" href="#home" id="logo"><img src="/assets/brand/logo-horizontal-gradient-white.svg" alt="alaio" height="26"><span class="logo-sub" id="logoSub">Fast Start</span></a>
-      <div class="stats" id="stats"></div>
-    </div>
-    <nav class="track" id="track"></nav>
+    <a class="logo" href="#home" id="logo"><img id="logoimg" src="/assets/brand/fast-start-light.svg" alt="alaio Fast Start"></a>
+    <nav class="menu" id="menu"></nav>
+    <div class="stats" id="stats"></div>
   </div>
 </header>
 <main id="view"><div class="boot" id="boot"><div class="spinner"></div></div></main>

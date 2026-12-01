@@ -35,7 +35,7 @@ Servidor `fast-start` (VibeCode, Black Hole). Deploy via `POST /v1/infra/servers
 - API de empresa e nível de parceiro
 - Assistente de IA e explicações do checklist (FAQ + Helpdesk): `POST /api/assistant` responde 503 até ser configurado
 - Traduções: hoje só `en` e `pt-BR` têm textos de interface; lições só em `en`
-- Tema: padrão automático (escuro se o navegador pedir escuro ou entre 19h e 6h no fuso do navegador, senão claro); botão no topo alterna Automático/Claro/Escuro e lembra a escolha
+- Tema: padrão claro; o botão no topo alterna Automático (escuro se o navegador pedir escuro ou entre 19h e 6h no fuso do navegador) / Claro / Escuro e lembra a escolha
 - Links do FAQ ainda em português: ver `content/pending-links.md`
 - Fontes: Google Sans Flex e Noto Sans carregam do Google Fonts; Inter `latin-ext` ainda não está local
 - Logo "alaio Partners" (SVG)

@@ -9,11 +9,11 @@ const t = (k, v) => { let s = S.strings[k] ?? k; if (v) for (const [a, b] of Obj
 
 /* ---------- theme: auto (browser preference or night time, by the browser's timezone) / light / dark ---------- */
 const THEMES = ['auto', 'light', 'dark'];
-const themeMode = () => { const m = LS.get('afs-theme'); return THEMES.includes(m) ? m : 'auto'; };
+const themeMode = () => { const m = LS.get('afs-theme'); return THEMES.includes(m) ? m : 'light'; };
 const resolveTheme = m => { if (m !== 'auto') return m; const h = new Date().getHours(); return (matchMedia('(prefers-color-scheme: dark)').matches || h >= 19 || h < 6) ? 'dark' : 'light'; };
 function applyTheme() {
   const th = resolveTheme(themeMode()); document.documentElement.dataset.theme = th;
-  const logo = $('#logo img'); if (logo) logo.src = th === 'dark' ? '/assets/brand/logo-horizontal-gradient-white.svg' : '/assets/brand/logo-horizontal-gradient-dark.svg';
+  const logo = $('#logoimg'); if (logo) logo.src = th === 'dark' ? '/assets/brand/fast-start-dark.svg' : '/assets/brand/fast-start-light.svg';
   const b = $('#themebtn'); if (b) { const lbl = t('theme' + { auto: 'Auto', light: 'Light', dark: 'Dark' }[themeMode()]); b.title = b.ariaLabel = t('themeLabel') + ': ' + lbl; b.innerHTML = themeIcon(themeMode()); }
 }
 const themeIcon = m => ({
@@ -44,7 +44,7 @@ const FONT_LINKS = { ar: 'Noto+Sans+Arabic:wght@400;500;600', zh: 'Noto+Sans+SC:
 const REGION_BY_LANG = { 'pt-BR': 'BR', es: 'LATAM' };
 async function loadLang(lang) {
   const ui = await api('/api/ui/' + encodeURIComponent(lang));
-  S.lang = ui.lang; S.strings = ui.strings; S.shared = ui.shared;
+  S.lang = ui.lang; S.strings = ui.strings; S.shared = ui.shared; S.shared.ICON.arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
   S.ui = { TEAM: ui.TEAM || [], MENTORS: ui.MENTORS || [], REGIONS: ui.REGIONS || {}, RULES: ui.RULES || [] };
   document.documentElement.lang = S.lang;
   document.documentElement.dir = S.langs[S.lang]?.rtl ? 'rtl' : 'ltr';
@@ -54,8 +54,8 @@ async function loadLang(lang) {
   }
   LS.set('afs-lang', S.lang);
   const rg = LS.get('afs-region'); S.region = rg && S.ui.REGIONS[rg] ? rg : (REGION_BY_LANG[S.lang] || 'EN');
-  $('#skip').textContent = t('skip'); $('#logo').setAttribute('aria-label', t('brandAria')); $('#logoSub').textContent = t('fastStart');
-  $('#track').setAttribute('aria-label', t('navCourse')); document.title = t('appName');
+  $('#skip').textContent = t('skip'); $('#logo').setAttribute('aria-label', t('brandAria'));
+  document.title = t('appName');
 }
 const loadCourse = async () => { S.course = await api('/api/course?lang=' + encodeURIComponent(S.lang)); };
 
@@ -88,31 +88,16 @@ function confetti() {
 
 /* ---------- header ---------- */
 function renderHeader(route) {
-  const total = lessons().length, N = total + 1;
   const xpNow = doneCount() * XP_LESSON + (S.course.confirmed ? XP_FINAL : 0), xpMax = S.course.xpMax;
-  const pct = Math.round(xpNow / xpMax * 100);
   const u = S.user, ph = safePhoto(u.photo);
   const langOpts = Object.entries(S.langs).map(([k, v]) => `<option value="${esc(k)}"${k === S.lang ? ' selected' : ''}>${esc(v.name)}</option>`).join('');
-  $('#stats').innerHTML = `<span class="chip pct">${pct}% ${t('complete')}</span><span class="chip">${svg('bolt', 'var(--accent)', 14)}<strong>${xpNow}</strong> / ${xpMax} XP</span>
+  $('#stats').innerHTML = `<span class="chip">${svg('bolt', 'var(--accent)', 14)}<strong>${xpNow}</strong> / ${xpMax} XP</span>
     <button class="themebtn" id="themebtn" type="button"></button><select class="langsel" id="lang" aria-label="${esc(t('langLabel'))}">${langOpts}</select>
     <div class="userbox">${ph ? `<img class="avatar" src="${esc(ph)}" alt="" referrerpolicy="no-referrer">` : `<div class="avatar" aria-hidden="true">${esc(initials(u.name))}</div>`}
       <div class="ut"><span class="un">${esc(u.name)}</span><span class="uc">${esc(u.company || '')}</span></div>${u.level ? `<span class="chip level" title="${esc(t('partnerLevel'))}">${esc(u.level)}</span>` : ''}</div>`;
-  const node = (href, cls, inner, label, aria, locked) => `<a class="node ${cls}${locked ? ' locked' : ''}" ${locked ? 'aria-disabled="true" data-locked="1"' : `href="#${href}"`} aria-label="${esc(aria)}"${cls.includes('current') ? ' aria-current="page"' : ''}><span class="dot">${inner}</span><span class="node-label">${esc(label)}</span></a>`;
-  let h = `<div class="rail"><div class="rail-fill" id="fill"></div></div>`;
-  h += node('home', 'done' + (route === 'home' ? ' current' : ''), svg('home', 'currentColor', 16), t('navStart'), t('courseHome'));
-  lessons().forEach(l => {
-    const st = l.status, locked = st === 'locked';
-    const cls = (st === 'in_progress' ? 'partial' : st === 'todo' ? '' : st) + (route === 'lesson-' + l.id ? ' current' : '') + (S.prevDone && st === 'done' && !S.prevDone.has(l.id) ? ' pop-in' : '');
-    h += node('lesson-' + l.id, cls, st === 'done' ? svg('check', 'currentColor', 16) : locked ? lockSvg(14) : l.id, l.short, t('qLesson', { id: l.id, short: l.short }), locked);
-  });
-  const rl = !allDone();
-  h += node('review', 'trophy' + (S.course.confirmed ? ' won done' : '') + (route === 'review' ? ' current' : ''), rl ? lockSvg(15) : svg('trophy', 'currentColor', 17), S.course.confirmed ? t('navReviewDone') : t('navReview'), t('finalTitle'), rl);
+  const mi = (k, label, on, locked, href) => `<a class="mi${on ? ' on' : ''}${locked ? ' locked' : ''}" data-nav="${k}" ${locked ? 'data-locked="1" aria-disabled="true"' : `href="${href}"`}${on ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
+  $('#menu').innerHTML = mi('home', t('navHome'), route === 'home', false, '#home') + mi('lessons', t('navLessons'), route.startsWith('lesson-'), false, '#home') + mi('final', t('navFinal'), route === 'review', !allDone(), '#review');
   applyTheme();
-  const track = $('#track'); track.style.gridTemplateColumns = `repeat(${N + 1},1fr)`; track.innerHTML = h;
-  const rail = $('.rail', track); rail.style.left = `calc(100%/${(N + 1) * 2})`; rail.style.right = rail.style.left;
-  const idx = S.course.confirmed ? N : Math.min(N, doneCount() + 1), w = (idx / N * 100) + '%', fill = $('#fill');
-  fill.style.width = S.railW; requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = w; })); S.railW = w;
-  S.prevDone = new Set(lessons().filter(l => l.status === 'done').map(l => l.id));
 }
 
 /* ---------- content sections (ported from the draft) ---------- */
@@ -207,31 +192,52 @@ function updateCalc() {
 const refreshCalc = () => { const c = $('#calc'); if (c) c.outerHTML = calcHTML(); const p = $('#plans'); if (p) p.outerHTML = plansHTML(); updateCalc(); };
 
 /* ---------- views ---------- */
+const TOOLS = [['#5869EE', '#FFFFFF'], ['#A677FC', '#251E49'], ['#EE5EA0', '#251E49'], ['#FF7073', '#251E49'], ['#FF9900', '#251E49']];
+const FINAL_TOOL = ['#FFC800', '#251E49'];
+const toolOf = id => TOOLS[(id - 1) % TOOLS.length];
+const pad2 = n => String(n).padStart(2, '0');
+const tcStyle = ([c, f]) => `--tc:${c};--tcf:${f}`;
+function segHTML() {
+  const nx = nextLesson();
+  return `<div class="seg" role="img" aria-label="${esc(t('leftOf', { done: doneCount(), total: lessons().length }))}">${lessons().map(l => {
+    const cls = l.status === 'done' ? 'd' + (S.prevDone && !S.prevDone.has(l.id) ? ' pop' : '') : (nx && nx.id === l.id ? 'c' : '');
+    return `<i class="${cls}"></i>`; }).join('')}</div>`;
+}
 function home() {
-  const total = lessons().reduce((a, l) => a + l.min, 0), nx = nextLesson(), done = doneCount();
-  const cta = S.course.confirmed ? `<a class="btn primary" href="#review">${svg('trophy', 'currentColor', 16)} ${t('seeReward')}</a>`
-    : nx ? `<a class="btn primary" href="#lesson-${nx.id}">${done ? t('continue', { n: nx.id }) : t('start', { n: nx.id })}</a>` : `<a class="btn primary" href="#review">${t('goReview')}</a>`;
-  const row = l => {
-    const lk = l.status === 'locked';
-    return `<div class="lesson-row ${l.status}" ${lk ? 'aria-disabled="true"' : `data-go="lesson-${l.id}" role="link" tabindex="0"`}><span class="dot">${l.status === 'done' ? svg('check', 'currentColor', 16) : lk ? lockSvg(15) : l.id}</span><div><div class="t">${l.title}</div><div class="d">${l.objective.split(/[:.]/)[0]}.${lk ? `<span class="lockhint">${t('lockedHint', { n: l.id - 1 })}</span>` : ''}</div></div><div class="r">${statusPill(l.status)}<span>${l.min} ${t('min')} · +${XP_LESSON} XP</span></div></div>`;
+  const ls = lessons(), done = doneCount(), nx = nextLesson(), n = ls.length;
+  const left = ls.filter(l => l.status !== 'done').reduce((a, l) => a + l.min, 0) + (S.course.confirmed ? 0 : 2);
+  const spot = nx ? { href: '#lesson-' + nx.id, num: pad2(nx.id), title: nx.title, tag: `${nx.min} ${t('min')} · +${XP_LESSON} XP`, tool: toolOf(nx.id) }
+    : { href: '#review', num: '20%', title: t('finalTitle'), tag: `2 ${t('min')} · +${XP_FINAL} XP`, tool: FINAL_TOOL };
+  const cta = S.course.confirmed ? `<a class="cta" href="#review">${svg('trophy', 'currentColor', 18)} ${t('seeReward')}</a>`
+    : nx ? `<a class="cta" href="#lesson-${nx.id}">${svg('bolt', 'currentColor', 18)} ${done ? t('continue', { n: nx.id }) : t('start', { n: nx.id })}</a>` : `<a class="cta" href="#review">${t('goReview')}</a>`;
+  const card = l => {
+    const [c, f] = toolOf(l.id), lk = l.status === 'locked', cur = nx && nx.id === l.id;
+    const bd = l.status === 'done' ? svg('check', 'currentColor', 16) : lk ? lockSvg(15) : '';
+    const st = l.status === 'done' ? t('stDone') : lk ? t('stLocked') : l.status === 'in_progress' ? t('stProgress') : t('stTodo');
+    const inner = `${bd ? `<span class="bd">${bd}</span>` : ''}<div class="big">${pad2(l.id)}</div><div><b>${l.short}</b><small><span>${l.min} ${t('min')}</span><span>${st}</span></small></div>`;
+    return lk ? `<div class="lc lk" aria-disabled="true" title="${esc(t('lockedHint', { n: l.id - 1 }))}" style="${tcStyle([c, f])}">${inner}</div>`
+      : `<a class="lc${cur ? ' cur' : ''}" href="#lesson-${l.id}" style="${tcStyle([c, f])}">${inner}</a>`;
   };
   const fl = !allDone();
-  return `<div class="hero-card"><div class="txt"><span class="stage-pill pill-info">${esc(t('welcome', { name: S.user.name.split(' ')[0] }))}</span><h1 class="page-title">${t('appName')}</h1><p class="subtitle">${t('homeSub')}</p><div class="hero-actions">${cta}</div></div><img src="${img('p_home')}" alt=""></div>
-  <div class="grid cols-4">${kpi('book', 'var(--accent)', lessons().length, t('kpiLessons'))}${kpi('clock', 'var(--info)', total + ' ' + t('min'), t('kpiTime'))}${kpi('pct', 'var(--secondary-accent)', '20%', t('kpiDiscount'))}${kpi('medal', 'var(--warning)', esc(S.user.level || 'Bronze'), t('kpiStatus'))}</div>
-  <h2 class="section-title">${t('outline')}</h2><div class="outline">${lessons().map(row).join('')}
-  <div class="lesson-row ${S.course.confirmed ? 'done' : fl ? 'locked' : ''}" ${fl ? 'aria-disabled="true"' : 'data-go="review" role="link" tabindex="0"'}><span class="dot">${fl ? lockSvg(15) : svg('trophy', 'currentColor', 17)}</span><div><div class="t">${t('finalTitle')}</div><div class="d">${t('finalDesc')}</div></div><div class="r">${S.course.confirmed ? `<span class="stage-pill pill-accent">${t('stUnlocked')}</span>` : `<span class="stage-pill pill-muted">${t('stLocked')}</span>`}<span>2 ${t('min')} · +${XP_FINAL} XP</span></div></div></div>
-  <h2 class="section-title">${t('journeyTitle')}</h2><div class="journey">
-  <div class="stage current"><div class="days">${t('j1d')}</div><div class="t">${t('j1t')}</div><p>${t('j1p')}</p><span class="stage-pill pill-accent">${t('j1s')}</span></div>
-  <div class="stage"><div class="days">${t('j2d')}</div><div class="t">${t('j2t')}</div><p>${t('j2p')}</p><span class="stage-pill pill-muted">${t('j2s')}</span></div>
-  <div class="stage"><div class="days">${t('j3d')}</div><div class="t">${t('j3t')}</div><p>${t('j3p')}</p><span class="stage-pill pill-muted">${t('j3s')}</span></div></div>`;
+  const finalCard = `${fl ? '<div class="lc lk fin" aria-disabled="true"' : '<a class="lc fin" href="#review"'} style="${tcStyle(FINAL_TOOL)}"><span class="bd">${S.course.confirmed ? svg('check', 'currentColor', 16) : fl ? lockSvg(15) : ''}</span><div class="big">${svg('trophy', 'currentColor', 64)}</div><div><b>${t('finalCard')}</b><small><span>2 ${t('min')}</span><span>${S.course.confirmed ? t('unlockWord') : t('finalCardSub')}</span></small></div>${fl ? '</div>' : '</a>'}`;
+  const BI = ['users', 'spark', 'alert', 'bag', 'medal'];
+  const badges = ls.map((l, i) => `<div class="badge ${l.status === 'done' ? 'on' : 'off'}"><i>${l.status === 'done' ? svg(BI[i % 5], 'currentColor', 28) : lockSvg(26)}</i><b>${t('b' + ((i % 5) + 1))}</b>${t('badgeLesson', { n: l.id })}</div>`).join('');
+  return `<section class="c-hero"><div class="c-hero-l"><small>${t('appName')}</small><h1>${t('heroA')} <em>${t('heroB')}</em></h1><p>${t('heroSub')}</p>${cta}
+      ${segHTML()}<div class="segl"><span>${t('leftOf', { done, total: n })}</span><span>${t('minLeft', { n: left })}</span></div></div>
+    <a class="spot" href="${spot.href}" style="${tcStyle(spot.tool)}"><span class="tg">${svg('clock', 'currentColor', 14)} ${spot.tag}</span><div class="num" aria-hidden="true">${spot.num}</div><h2>${spot.title}</h2><div class="srow"><span class="go">${svg('arrow', 'currentColor', 22)}</span><span>${done || !nx ? t('resume') : t('startHere')}</span></div></a></section>
+  <section class="c-sec" id="lessons"><h3>${t('outline')} <small>${t('outlineSub')}</small></h3><div class="cards">${ls.map(card).join('')}${finalCard}</div></section>
+  <section class="c-sec two"><div class="panel"><h3>${t('badges')} <small>${t('badgesOf', { a: done, b: n })}</small></h3><div class="badges">${badges}</div></div>
+  <div class="panel"><h3>${t('journeyTitle')}</h3><div class="tl">
+    <div class="st now"><small>${t('j1d')}</small><b>${t('j1t')}</b><p>${t('j1p')}</p></div>
+    <div class="st"><small>${t('j2d')}</small><b>${t('j2t')}</b><p>${t('j2p')}</p></div>
+    <div class="st"><small>${t('j3d')}</small><b>${t('j3t')}</b><p>${t('j3p')}</p></div></div></div></section>`;
 }
 function lessonView(l) {
-  const n = lessons().length, done = l.status === 'done', nChecks = l.checkTexts.length;
+  const n = lessons().length, done = l.status === 'done';
   const prev = l.id > 1 ? `<a class="btn ghost" href="#lesson-${l.id - 1}">${t('prevLesson')}</a>` : `<a class="btn ghost" href="#home">${t('courseHome')}</a>`;
-  return `<div class="hero-card"><div class="txt"><div class="meta"><span class="stage-pill pill-info">${t('lessonOf', { n: l.id, total: n })}</span><span class="stage-pill pill-muted">${l.min} ${t('min')}</span>${statusPill(l.status)}</div><h1 class="page-title">${l.title}</h1><p class="objective">${l.objective}</p></div><img src="${img(l.img)}" alt=""></div>
-  <div class="grid cols-2">${l.sections.map(sectionHTML).join('')}</div>${resourcesHTML(l)}
-  <div class="card lesson-end"><div class="le-txt"><h3>${done ? t('lessonDone') : t('readyFinish')}</h3><p class="caption">${done ? t('confirmedCap', { n: nChecks }) : t('confirmCap', { n: nChecks, xp: XP_LESSON })}</p></div>
-  <div class="actions" style="margin-top:0">${prev}<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${done ? `<button class="btn ghost" data-quiz="${l.id}" data-summary="1">${t('btnReviewConf')}</button><a class="btn primary" href="${l.id < n ? '#lesson-' + (l.id + 1) : '#review'}">${l.id < n ? t('nextLesson') : t('goReview')}</a>` : `<button class="btn primary" data-quiz="${l.id}">${svg('check', 'currentColor', 16)} ${t('btnComplete')}</button>`}</span></div></div>`;
+  const next = done ? `<a class="btn primary" href="${l.id < n ? '#lesson-' + (l.id + 1) : '#review'}">${l.id < n ? t('nextLesson') : t('goReview')}</a>` : '';
+  return `<section class="lband" style="${tcStyle(toolOf(l.id))}"><div class="lb-in"><div class="lb-main"><div class="chips2"><span class="gchip">${t('lessonOf', { n: l.id, total: n })} · ${l.min} ${t('min')}</span>${statusPill(l.status)}</div><h1>${l.title}</h1><p>${l.objective}</p>${segHTML()}</div><div class="lb-num" aria-hidden="true">${pad2(l.id)}</div></div></section>
+  <div class="lbody"><div class="lcol">${l.sections.map(sectionHTML).join('')}${resourcesHTML(l)}<div class="lnav">${prev}${next}</div></div><aside class="dock" id="dock" aria-live="polite">${dockHTML(l)}</aside></div>`;
 }
 function reviewView() {
   const missing = lessons().filter(l => l.status !== 'done'), n = lessons().length;
@@ -241,64 +247,43 @@ function reviewView() {
   else action = `<div class="card stack quest"><div class="quest-head"><h3>${t('revFinal')}</h3><span class="chip">${svg('bolt', 'var(--accent)', 14)}<strong>+${XP_FINAL}</strong> XP</span></div><p class="caption" style="margin-top:0">${t('revDecl')}</p>
     <label class="check${S.finalOk ? ' on' : ''}"><input type="checkbox" id="finalck"${S.finalOk ? ' checked' : ''}><span>${t('revCheck')}</span></label>
     <div class="actions"><a class="btn ghost" href="#lesson-${n}">${t('prevLesson')}</a><button class="btn primary" id="confirm"${S.finalOk ? '' : ' disabled'}>${t('revBtn')}</button></div></div>`;
-  return `<div class="hero-card"><div class="txt"><div class="meta"><span class="stage-pill pill-info">${t('finalTitle')}</span><span class="stage-pill pill-muted">2 ${t('min')}</span></div><h1 class="page-title">${t('revTitle')}</h1><p class="objective">${t('revObj')}</p></div><span class="bbadge big">${svg('trophy', '#fff', 72)}</span></div>
-  <div class="card stack"><h3>${t('revRules')}</h3><ol class="rules">${S.ui.RULES.map(r => `<li>${r}</li>`).join('')}</ol></div>${action}`;
+  return `<section class="lband" style="${tcStyle(FINAL_TOOL)}"><div class="lb-in"><div class="lb-main"><div class="chips2"><span class="gchip">${t('finalTitle')} · 2 ${t('min')}</span></div><h1>${t('revTitle')}</h1><p>${t('revObj')}</p></div><div class="lb-num" aria-hidden="true">${svg('trophy', 'currentColor', 150)}</div></div></section>
+  <div class="lbody one"><div class="lcol"><div class="card stack"><h3>${t('revRules')}</h3><ol class="rules">${S.ui.RULES.map(r => `<li>${r}</li>`).join('')}</ol></div>${action}</div></div>`;
 }
 
-/* ---------- check dialog: confirm each point, or ask for an explanation ---------- */
-function openQuiz(id, summary) {
-  const l = lessonById(id); const first = l.checkTexts.findIndex((_, i) => l.checks[i] !== 'ok');
-  S.q = { id, step: summary || first < 0 ? 'sum' : first, ret: document.activeElement, ex: null };
-  renderQuiz();
+/* ---------- checklist dock: one point at a time, or ask for an explanation ---------- */
+function dockHTML(l) {
+  const pts = l.checkTexts, n = pts.length, done = l.status === 'done', st = i => l.checks[i];
+  const first = pts.findIndex((_, i) => st(i) !== 'ok');
+  const idx = !done && S.dockIdx != null && S.dockIdx >= 0 && S.dockIdx < n ? S.dockIdx : first;
+  const dots = `<div class="dots">${pts.map((_, i) => `<button class="dt ${st(i) === 'ok' ? 'd' : st(i) === 'review' ? 'r' : ''}${i === idx ? ' c' : ''}" data-ddot="${i}" aria-label="${esc(t('dockPoint', { i: i + 1, n }))}"></button>`).join('')}</div>`;
+  const head = `<small>${t('dockTitle')}</small>${dots}`;
+  if (done) return head + `<h4>${t('dockDoneT')}</h4><ul class="dsum">${pts.map(c => `<li>${svg('check', '#7438E3', 14)}<span>${c}</span></li>`).join('')}</ul>`;
+  if (idx < 0) return head + `<h4>${t('dockAll')}</h4><p class="dsub">${t('dockAllSub')}</p><button class="dbtn y wide" data-dcomplete>${svg('bolt', 'currentColor', 16)} ${t('qFinish', { xp: XP_LESSON })}</button>`;
+  const ex = S.dockEx && S.dockEx.i === idx ? S.dockEx : null;
+  const body = ex
+    ? `<div class="dex"><b>${svg('bulb', '#7438E3', 16)} ${t('exTitle')}</b><p>${ex.loading ? t('exLoading') : esc(ex.text)}</p></div><div class="dbtns"><button class="dbtn y" data-dok="${idx}"${ex.loading ? ' disabled' : ''}>${t('exNow')}</button></div>`
+    : `<div class="dbtns"><button class="dbtn y" data-dok="${idx}">${svg('check', 'currentColor', 16)} ${t('qOk')}</button><button class="dbtn n" data-dunclear="${idx}">${t('qUnclear')}</button></div>`;
+  return head + `<div class="dpt">${t('dockPoint', { i: idx + 1, n })}</div><h4>${pts[idx]}</h4>${body}<div class="dxp"><span>${t('dockXp', { n })}</span><b>+${XP_LESSON} XP</b></div>`;
 }
-function closeQuiz() { const m = $('#qmodal'); if (m) m.remove(); document.body.style.overflow = ''; const r = S.q?.ret; S.q = null; if (r?.focus) r.focus(); }
-function renderQuiz() {
-  const q = S.q, l = lessonById(q.id), n = l.checkTexts.length; let m = $('#qmodal');
-  if (!m) { m = document.createElement('div'); m.id = 'qmodal'; m.className = 'qback'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'qtitle'); document.body.appendChild(m); document.body.style.overflow = 'hidden'; }
-  let body;
-  if (q.step === 'sum') {
-    const done = l.status === 'done';
-    body = `<div class="qhead"><span class="stage-pill pill-accent">${t('qSummary', { id: l.id })}</span><button class="qx" data-qclose aria-label="${esc(t('qClose'))}">×</button></div>
-    <h2 id="qtitle" class="qtitle" style="margin-bottom:8px">${t('qSumTitle')}</h2><p class="caption" style="margin:0 0 14px">${t('qSumCap', { short: l.short })}</p>
-    <ul class="qsum">${l.checkTexts.map(c => `<li>${svg('check', 'var(--accent-ink)', 14)}<span>${c}</span></li>`).join('')}</ul>
-    <div class="qfoot">${done ? `<button class="btn ghost" data-qclose>${t('qSumClose')}</button>` : `<button class="btn primary" data-qfinish>${svg('bolt', 'currentColor', 16)} ${t('qFinish', { xp: XP_LESSON })}</button>`}</div>`;
-  } else {
-    const i = q.step, ex = q.ex;
-    const dots = l.checkTexts.map((_, k) => `<span class="qd${l.checks[k] === 'ok' ? ' on' : ''}${l.checks[k] === 'review' ? ' review' : ''}${q.step === k ? ' cur' : ''}"></span>`).join('');
-    body = `<div class="qhead"><span class="stage-pill pill-info">${t('qStep', { i: i + 1, n })}</span><button class="qx" data-qclose aria-label="${esc(t('qClose'))}">×</button></div>
-    <div class="qdots" aria-hidden="true">${dots}</div><p class="qlabel">${t('qLesson', { id: l.id, short: l.short })}</p><h2 id="qtitle" class="qtitle qstate">${l.checkTexts[i]}</h2>
-    ${ex ? `<div class="explain"><h4>${svg('bulb', 'var(--accent)', 16)} ${t('exTitle')}</h4><p>${ex.loading ? t('exLoading') : esc(ex.text)}</p></div>
-      <div class="qactions"><button class="btn primary" data-qok="${i}"${ex.loading ? ' disabled' : ''}>${t('exNow')}</button><button class="btn ghost" data-qclose>${t('exOpen')}</button></div>`
-      : `<div class="qactions"><button class="btn primary" data-qok="${i}">${svg('check', 'currentColor', 16)} ${t('qOk')}</button><button class="btn warnish" data-qunclear="${i}">${t('qUnclear')}</button></div>
-      <div class="qfoot">${i > 0 ? `<button class="btn ghost" data-qback>${t('qBack')}</button>` : '<span></span>'}</div>`}`;
-  }
-  m.innerHTML = `<div class="qcard pop">${body}</div>`;
-  const f = m.querySelector('[data-qok]:not([disabled]),[data-qfinish],[data-qclose]'); if (f) f.focus();
+const curLesson = () => { const r = currentRoute(); return r.startsWith('lesson-') ? lessonById(+r.slice(7)) : null; };
+const refreshDock = () => { const l = curLesson(), d = $('#dock'); if (l && d) d.innerHTML = dockHTML(l); };
+const rerender = () => { const y = scrollY; render(false); scrollTo(0, y); };
+async function setCheck(id, i, status) { S.course = await api(`/api/lessons/${id}/checks/${i}?lang=${encodeURIComponent(S.lang)}`, { method: 'PUT', body: { status } }); }
+async function dockOk(i) { const l = curLesson(); await setCheck(l.id, i, 'ok'); S.dockIdx = null; S.dockEx = null; rerender(); }
+async function dockUnclear(i) {
+  const l = curLesson(); await setCheck(l.id, i, 'review'); S.dockEx = { i, loading: true, text: '' }; rerender();
+  let text;
+  try { const r = await api('/api/assistant', { method: 'POST', body: { mode: 'explain', lang: S.lang, lessonId: l.id, point: l.checkTexts[i].replace(/<[^>]*>/g, '') } }); text = r.answer || t('exFallback'); } catch { text = t('exFallback'); }
+  if (S.dockEx && S.dockEx.i === i) { S.dockEx = { i, loading: false, text }; refreshDock(); }
 }
-async function setCheck(id, i, status) {
-  S.course = await api(`/api/lessons/${id}/checks/${i}?lang=${encodeURIComponent(S.lang)}`, { method: 'PUT', body: { status } });
-  renderHeader(currentRoute());
-}
-async function quizOk(i) {
-  const q = S.q, l0 = lessonById(q.id); await setCheck(q.id, i, 'ok'); q.ex = null;
-  const l = lessonById(q.id), nx = l.checkTexts.findIndex((_, j) => j > i && l.checks[j] !== 'ok');
-  q.step = nx >= 0 ? nx : (l.checkTexts.every((_, j) => l.checks[j] === 'ok') ? 'sum' : l.checkTexts.findIndex((_, j) => l.checks[j] !== 'ok'));
-  void l0; renderQuiz();
-}
-async function quizUnclear(i) {
-  const q = S.q, l = lessonById(q.id); await setCheck(q.id, i, 'review');
-  q.ex = { loading: true, text: '' }; renderQuiz();
-  try {
-    const r = await api('/api/assistant', { method: 'POST', body: { mode: 'explain', lang: S.lang, lessonId: l.id, point: l.checkTexts[i].replace(/<[^>]*>/g, '') } });
-    q.ex = { loading: false, text: r.answer || t('exFallback') };
-  } catch { q.ex = { loading: false, text: t('exFallback') }; }
-  if (S.q === q) renderQuiz();
-}
-async function quizFinish() {
-  const id = S.q.id; try { S.course = await api(`/api/lessons/${id}/complete?lang=${encodeURIComponent(S.lang)}`, { method: 'POST' }); } catch (e) { toast(esc(String(e.message))); return; }
-  closeQuiz(); confetti(); toast(`${svg('bolt', 'var(--accent)', 16)} ${esc(t('lessonToast', { id, xp: XP_LESSON }))}`);
+async function dockComplete() {
+  const l = curLesson(), id = l.id; S.course = await api(`/api/lessons/${id}/complete?lang=${encodeURIComponent(S.lang)}`, { method: 'POST' });
+  confetti(); toast(`${svg('bolt', 'var(--accent)', 16)} ${esc(t('lessonToast', { id, xp: XP_LESSON }))}`);
   location.hash = id < lessons().length ? 'lesson-' + (id + 1) : 'review'; render(true);
 }
+const dockAct = async fn => { try { await fn(); } catch (err) { toast(esc(t('loadError'))); console.error(err); } };
+function gotoLessons() { const go = () => $('#lessons')?.scrollIntoView({ behavior: 'smooth' }); if (currentRoute() === 'home') go(); else { location.hash = 'home'; setTimeout(go, 120); } }
 
 /* ---------- AI assistant (UI ready; backend answers once configured) ---------- */
 function mountAssistant() {
@@ -322,8 +307,10 @@ function render(scroll) {
   let r = currentRoute(); const go = (nr) => { r = nr; history.replaceState(null, '', '#' + nr); };
   if (r.startsWith('lesson-') && lessonById(+r.slice(7)).status === 'locked') { go('home'); toast(esc(t('lockedToast'))); }
   if (r === 'review' && !allDone()) { go('home'); toast(esc(t('lockedToast'))); }
+  if (S.lastRoute !== r) { S.dockIdx = null; S.dockEx = null; S.lastRoute = r; }
   renderHeader(r);
   $('#view').innerHTML = r === 'home' ? home() : r === 'review' ? reviewView() : lessonView(lessonById(+r.slice(7)));
+  S.prevDone = new Set(lessons().filter(l => l.status === 'done').map(l => l.id));
   updateCalc(); if (scroll) window.scrollTo(0, 0);
 }
 
@@ -340,17 +327,11 @@ document.addEventListener('click', async e => {
     const i = +d.app; S.calc.on.has(i) ? S.calc.on.delete(i) : S.calc.on.add(i); ca.classList.toggle('on'); ca.setAttribute('aria-pressed', S.calc.on.has(i)); return updateCalc(); }
   if (el.closest('#themebtn')) { const m = THEMES[(THEMES.indexOf(themeMode()) + 1) % 3]; LS.set('afs-theme', m); applyTheme(); const nm = t('theme' + { auto: 'Auto', light: 'Light', dark: 'Dark' }[m]); return toast(esc(t('themeToast', { mode: m === 'auto' ? nm.split(' (')[0] + ' · ' + t('theme' + (resolveTheme('auto') === 'dark' ? 'Dark' : 'Light')) : nm }))); }
   const lk = el.closest('[data-locked]'); if (lk) { e.preventDefault(); return toast(esc(t('lockedToast'))); }
-  const q = el.closest('[data-quiz]'); if (q) return openQuiz(+q.dataset.quiz, !!q.dataset.summary);
-  if (S.q) {
-    try {
-      if (el.id === 'qmodal' || el.closest('[data-qclose]')) return closeQuiz();
-      if (el.closest('[data-qback]')) { S.q.step = Math.max(0, S.q.step - 1); S.q.ex = null; return renderQuiz(); }
-      const ok = el.closest('[data-qok]'); if (ok) return await quizOk(+ok.dataset.qok);
-      const un = el.closest('[data-qunclear]'); if (un) return await quizUnclear(+un.dataset.qunclear);
-      if (el.closest('[data-qfinish]')) return await quizFinish();
-    } catch (err) { toast(esc(t('loadError'))); console.error(err); }
-    return;
-  }
+  const dok = el.closest('[data-dok]'); if (dok) return dockAct(() => dockOk(+dok.dataset.dok));
+  const dun = el.closest('[data-dunclear]'); if (dun) return dockAct(() => dockUnclear(+dun.dataset.dunclear));
+  const ddot = el.closest('[data-ddot]'); if (ddot) { S.dockIdx = +ddot.dataset.ddot; S.dockEx = null; return refreshDock(); }
+  if (el.closest('[data-dcomplete]')) return dockAct(dockComplete);
+  if (el.closest('[data-nav="lessons"]')) { e.preventDefault(); return gotoLessons(); }
   const go = el.closest('[data-go]'); if (go) { location.hash = go.dataset.go; return; }
   if (el.closest('#fab')) { const p = $('#apanel'); p.hidden = !p.hidden; if (!p.hidden) $('#ain').focus(); return; }
   if (el.closest('#aclose')) { $('#apanel').hidden = true; return; }
@@ -359,15 +340,6 @@ document.addEventListener('click', async e => {
   }
 });
 document.addEventListener('submit', e => { if (e.target.id === 'aform') { e.preventDefault(); const i = $('#ain'), v = i.value.trim(); if (v) { i.value = ''; askAssistant(v); } } });
-document.addEventListener('keydown', e => {
-  if (S.q) {
-    if (e.key === 'Escape') closeQuiz();
-    if (e.key === 'Tab') { const f = [...document.querySelectorAll('#qmodal button:not([disabled]),#qmodal input')]; if (!f.length) return; const a = f[0], z = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
-    return;
-  }
-  const r = e.target.closest?.('.lesson-row[data-go]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.hash = r.dataset.go; }
-});
 document.addEventListener('change', async e => {
   const id = e.target.id;
   if (id === 'region') { S.region = e.target.value; LS.set('afs-region', S.region); const y = scrollY; render(false); scrollTo(0, y); }
