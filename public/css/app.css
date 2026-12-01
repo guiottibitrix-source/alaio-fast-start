@@ -135,7 +135,7 @@ html[data-theme="light"] a.ext{color:#7438E3}
 /* ===== assistant v2: bigger window, avatars, white text on our side, rich text ===== */
 .fab{background:linear-gradient(90deg,#7438E3,#A677FC);color:#fff;box-shadow:0 8px 28px rgba(116,56,227,.45)}
 html[data-theme="light"] .fab{color:#fff}
-.apanel{width:min(580px,calc(100vw - 32px));height:min(760px,calc(100vh - 170px));max-height:none}
+.apanel{width:400px;height:560px;max-width:calc(100vw - 24px);max-height:calc(100vh - 100px);min-width:320px;min-height:380px}
 .ahead{padding:14px 18px}.atitle{display:flex;align-items:center;gap:10px}.atitle b{font:600 16px var(--font-display)}
 .amsgs{padding:18px;gap:14px}
 .arow{display:flex;gap:10px;align-items:flex-start}.arow.me{justify-content:flex-end}
@@ -158,4 +158,16 @@ html[data-theme="dark"] .amsg.ai{background:rgba(255,255,255,.1);color:#fff}
 .aform .btn{height:44px}
 .dex .rt p{color:rgba(37,30,73,.88)}.dex .rt{font-size:13.5px;line-height:1.6}
 [dir=rtl] .arow.me{justify-content:flex-start}
-@media (max-width:720px){.apanel{right:8px;left:8px;width:auto;height:calc(100vh - 150px)}.fab span{display:inline}}
+@media (max-width:720px){.apanel{right:8px}.fab span{display:inline}}
+
+/* resize handles (top, side, corner) */
+.rz{position:absolute;z-index:5;background:transparent}
+.rz-n{top:-4px;left:18px;right:0;height:10px;cursor:ns-resize}
+.rz-w{left:-4px;top:18px;bottom:0;width:10px;cursor:ew-resize}
+.rz-nw{left:-4px;top:-4px;width:22px;height:22px;cursor:nwse-resize}
+[dir=rtl] .rz-w{left:auto;right:-4px}[dir=rtl] .rz-nw{left:auto;right:-4px;cursor:nesw-resize}[dir=rtl] .rz-n{left:0;right:18px}
+.apanel .rz-nw::after{content:"";position:absolute;left:6px;top:6px;width:10px;height:10px;border-top:2px solid var(--text-3);border-left:2px solid var(--text-3);border-top-left-radius:4px;opacity:.45}
+.apanel{touch-action:none}.apanel .amsgs,.apanel textarea{touch-action:auto}
+/* the question box never shows a scrollbar */
+.aform textarea{overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;max-height:200px}
+.aform textarea::-webkit-scrollbar{display:none;width:0;height:0}

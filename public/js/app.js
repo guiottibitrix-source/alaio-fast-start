@@ -321,11 +321,32 @@ const meAv = () => { const ph = safePhoto(S.user.photo); return `<span class="aa
 function mountAssistant() {
   S.chat = [];
   $('#asst-root').innerHTML = `<button class="fab" id="fab" aria-label="${esc(t('asstOpen'))}">${svg('spark', 'currentColor', 18)}<span>${t('asstTitle')}</span></button>
-  <section class="apanel" id="apanel" hidden aria-label="${esc(t('asstTitle'))}"><div class="ahead"><span class="atitle">${botAv()}<b>${t('asstTitle')}</b></span><button id="aclose" aria-label="${esc(t('asstClose'))}">×</button></div>
+  <section class="apanel" id="apanel" hidden aria-label="${esc(t('asstTitle'))}"><i class="rz rz-n" data-rz="n"></i><i class="rz rz-w" data-rz="w"></i><i class="rz rz-nw" data-rz="nw"></i><div class="ahead"><span class="atitle">${botAv()}<b>${t('asstTitle')}</b></span><button id="aclose" aria-label="${esc(t('asstClose'))}">×</button></div>
   <div class="amsgs" id="amsgs"><div class="arow ai">${botAv()}<div class="amsg ai rt"><p>${esc(t('asstHint'))}</p></div></div></div>
   <form class="aform" id="aform"><textarea id="ain" rows="1" maxlength="500" placeholder="${esc(t('asstPlaceholder'))}" aria-label="${esc(t('asstPlaceholder'))}"></textarea><button class="btn primary" type="submit">${t('asstSend')}</button></form></section>`;
 }
-const growInput = el => { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 160) + 'px'; };
+/* resizable window: drag the top, the side or the corner; the size is remembered */
+const SZ_KEY = 'afs-asst-size';
+function applyPanelSize() {
+  const p = $('#apanel'); if (!p) return; let z = {}; try { z = JSON.parse(LS.get(SZ_KEY) || '{}'); } catch {}
+  const w = Math.min(Math.max(+z.w || 400, 320), innerWidth - 24), h = Math.min(Math.max(+z.h || 560, 380), innerHeight - 100);
+  p.style.width = w + 'px'; p.style.height = h + 'px';
+}
+function startResize(e) {
+  const h = e.target.closest('[data-rz]'); if (!h) return; e.preventDefault();
+  const p = $('#apanel'), r = p.getBoundingClientRect(), mode = h.dataset.rz, rtl = document.documentElement.dir === 'rtl';
+  const x0 = e.clientX, y0 = e.clientY, w0 = r.width, h0 = r.height, maxW = innerWidth - 24, maxH = innerHeight - 100;
+  const move = ev => {
+    const dx = rtl ? ev.clientX - x0 : x0 - ev.clientX, dy = y0 - ev.clientY;
+    if (mode.includes('w')) p.style.width = Math.min(Math.max(w0 + dx, 320), maxW) + 'px';
+    if (mode.includes('n')) p.style.height = Math.min(Math.max(h0 + dy, 380), maxH) + 'px';
+  };
+  const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); LS.set(SZ_KEY, JSON.stringify({ w: p.offsetWidth, h: p.offsetHeight })); };
+  addEventListener('pointermove', move); addEventListener('pointerup', up);
+}
+document.addEventListener('pointerdown', startResize);
+addEventListener('resize', () => applyPanelSize());
+const growInput = el => { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 200) + 'px'; };
 async function askAssistant(text) {
   const box = $('#amsgs');
   const add = (who, html) => { const row = document.createElement('div'); row.className = 'arow ' + who; row.innerHTML = (who === 'ai' ? botAv() : '') + `<div class="amsg ${who} rt">${html}</div>` + (who === 'me' ? meAv() : ''); box.appendChild(row); box.scrollTop = box.scrollHeight; return row.querySelector('.amsg'); };
@@ -373,7 +394,7 @@ document.addEventListener('click', async e => {
   if (el.closest('[data-dcomplete]')) return dockAct(dockComplete);
   if (el.closest('[data-nav="lessons"]')) { e.preventDefault(); return gotoLessons(); }
   const go = el.closest('[data-go]'); if (go) { location.hash = go.dataset.go; return; }
-  if (el.closest('#fab')) { const p = $('#apanel'); p.hidden = !p.hidden; if (!p.hidden) $('#ain').focus(); return; }
+  if (el.closest('#fab')) { const p = $('#apanel'); p.hidden = !p.hidden; if (!p.hidden) { applyPanelSize(); $('#ain').focus(); } return; }
   if (el.closest('#aclose')) { $('#apanel').hidden = true; return; }
   if (el.id === 'confirm') {
     try { S.course = await api('/api/confirm?lang=' + encodeURIComponent(S.lang), { method: 'POST' }); render(false); confetti(); toast(`${svg('trophy', 'var(--warning)', 16)} ${esc(t('rewardToast', { xp: XP_FINAL }))}`); } catch (err) { toast(esc(t('loadError'))); }
