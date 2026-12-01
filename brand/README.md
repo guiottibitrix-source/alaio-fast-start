@@ -116,6 +116,11 @@ Banners: pessoas reais, emoções naturais, fundo liso ou padrão, retrato grand
 - **`person-photo-card-joao|isaque`:** foto de pessoa real em tela cheia com degradê da cor da marca subindo de baixo; logo "alaio" em **cápsula Midnight Ink** no canto superior direito; embaixo, pílula com **seta + nome** (violeta ou azul) e pílula branca com o cargo. Os nomes reais da equipe (João Guiotti, Isaque Ferreira) aparecem aqui como exemplo; **boa referência para o cartão de "Seu gerente" no app**.
 - Regra: a cor de fundo escolhida define as cores de apoio, sempre dentro da paleta das ferramentas, com contraste checado.
 
+### Lote 8 (salvo em `reference/examples/`): vídeo e evento
+- **`video-caption-*` (4 variações):** quadros de vídeo vertical com pessoa real. A **legenda** é uma pílula de cantos arredondados no terço inferior, em Google Sans Flex: lavanda com texto Midnight Ink, Midnight Ink com texto branco, Creative Violet com texto branco e Honey Yellow com texto Midnight Ink. Fundos de foto: cenário real ou degradê da marca (violeta, rosa, azul). A cor da legenda combina com o clima da foto e respeita o contraste.
+- **`event-stage-partner-summit`:** o branding num palco. O telão é **claro** (branco com manchas de degradê desfocadas nas bordas, rosa, azul e amarelo, e pontilhado do sinal). Logo "alaio Partners" sem cápsula no topo; título "#Partner" em Midnight Ink e "Summit 2027" com **degradê de violeta para rosa dentro das letras** (aqui sobre fundo claro, uma exceção ao que vimos em fundo escuro, por ser peça de grande formato); avatares redondos com cursores. Iluminação do palco em violeta e azul.
+- Regra: o degradê dentro do texto aparece em fundo escuro e em telão grande; em interfaces pequenas no tema claro, manter títulos em Midnight Ink com uma palavra em Creative Violet.
+
 ## Páginas ainda marcadas "em breve" no brandbook
 Geral, Copywriting, Motion design.
 
