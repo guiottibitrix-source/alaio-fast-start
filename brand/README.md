@@ -54,7 +54,7 @@ Exemplos: neutro 80/15/5 · marca+ferramentas 60/20/20 · marca 70/30/0. Ao most
 - **Produtos:** "alaio" em tinta + nome do produto na cor da ferramenta (ex.: alaio Tasks). Versões curta (sinal + nome) e ícone do produto.
 - **Alaio Partners:** logo do programa de parceiros (`partner-logo-dark/white`, com borda/cápsula, curto). Usado em páginas do programa, portal, apresentações e eventos.
 - **Co-branding:** dois logos separados por linha vertical; posição fixa (Alaio à esquerda); mesmas proibições; cápsula sobre foto.
-- Arquivos: `logos/`. Faltam: vertical, atom-sign, monocromáticos, partner-logo (SVG).
+- Selos de nível: `badges/`. Arquivos: `logos/`. Faltam: vertical, atom-sign, monocromáticos, partner-logo (SVG).
 
 ### Proposta nossa (NÃO aprovada pelo brandbook)
 `logos/alaio-fast-start-*.svg`: logo "alaio" oficial + "Fast Start" em Google Sans Flex Semibold, altura de capitular igual à letra "l".
@@ -120,6 +120,11 @@ Banners: pessoas reais, emoções naturais, fundo liso ou padrão, retrato grand
 - **`video-caption-*` (4 variações):** quadros de vídeo vertical com pessoa real. A **legenda** é uma pílula de cantos arredondados no terço inferior, em Google Sans Flex: lavanda com texto Midnight Ink, Midnight Ink com texto branco, Creative Violet com texto branco e Honey Yellow com texto Midnight Ink. Fundos de foto: cenário real ou degradê da marca (violeta, rosa, azul). A cor da legenda combina com o clima da foto e respeita o contraste.
 - **`event-stage-partner-summit`:** o branding num palco. O telão é **claro** (branco com manchas de degradê desfocadas nas bordas, rosa, azul e amarelo, e pontilhado do sinal). Logo "alaio Partners" sem cápsula no topo; título "#Partner" em Midnight Ink e "Summit 2027" com **degradê de violeta para rosa dentro das letras** (aqui sobre fundo claro, uma exceção ao que vimos em fundo escuro, por ser peça de grande formato); avatares redondos com cursores. Iluminação do palco em violeta e azul.
 - Regra: o degradê dentro do texto aparece em fundo escuro e em telão grande; em interfaces pequenas no tema claro, manter títulos em Midnight Ink com uma palavra em Creative Violet.
+
+### Lote 9 (salvo): crachás e selos de nível de parceiro
+- **`badges/partner-level-bronze|silver|gold.png`:** selos horizontais do **nível de parceiro**. Pílula de cantos arredondados com o logo "alaio" colorido à esquerda e, à direita, um bloco de cor do nível com o texto "Alaio Partner" e o nome do nível. **Bronze** em tom cobre/laranja claro, **Silver** em cinza prateado, **Gold** em amarelo-dourado. Texto em Midnight Ink. São os níveis do programa (Bronze na entrada, Silver, Gold).
+  - **Uso no app:** o nível de parceiro no topo (hoje o chip "Bronze") pode virar este selo quando a API de nível chegar.
+- **`reference/examples/event-badge-lanyard` e `event-badges-people`:** crachá de evento (Partner Summit 2027). Fundo branco com manchas de degradê desfocadas nos cantos e pontilhado; logo "alaio Partners" no topo; nome em duas linhas (primeiro nome em Midnight Ink, sobrenome em Creative Violet); etiquetas em pílula com degradê ("#Speaker", "Gold partner"); cordão em violeta. Fotos de pessoas segurando os crachás.
 
 ## Páginas ainda marcadas "em breve" no brandbook
 Geral, Copywriting, Motion design.
