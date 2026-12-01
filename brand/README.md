@@ -1,0 +1,90 @@
+# Alaio brandbook: guia rápido do projeto
+
+Fonte da verdade das regras de marca usadas no app **Alaio Fast Start**. Tudo aqui foi lido das páginas do brandbook que o time enviou
+(imagens em `reference/pages/`). Valores marcados com (?) foram lidos de capturas de tela e valem uma conferência com o brandbook original.
+**Todo material novo enviado pelo time deve ser salvo aqui** (arquivos em `logos/`, `fonts/`, `illustrations/`, `patterns/`, `reference/pages/`) e as regras novas acrescentadas neste arquivo.
+
+## Cores principais
+| Nome | HEX | CMYK | Pantone |
+|---|---|---|---|
+| Friendly Purple | `#A677FC` | C50 M60 Y0 K0 | 2655 C |
+| Creative Violet (destaque principal) | `#7438E3` | C80 M88 Y0 K0 | 2725 C |
+| Honey Yellow (complemento) | `#FFD972` | C0 M13 Y60 K0 | 116 C |
+| Midnight Ink (texto/fundo escuro) | `#251E49` | C50 M60 Y0 K70 | |
+| Pure White | `#FFFFFF` | | |
+| Lavender Mist | `#F4EEFF` | C5 M10 Y0 K0 | |
+| Vanilla Glow | `#FFF2CD` | C0 M5 Y20 K0 | |
+| Soft Cloud | `#F4F4F4` | C0 M0 Y0 K5 | |
+| Pink (só no degradê) | `#FF8AF3` | | |
+
+Violeta é o acento principal; o amarelo quente é o complemento.
+
+## Cores das ferramentas (uma por produto)
+CRM `#5869EE` · AI Assistants `#A677FC` · Tasks `#EE5EA0` · Collaboration `#FF7073` · HR & Automation `#FF9900` · E-commerce `#FFC800`.
+Cada uma tem uma paleta de tons (50 a 950). Os tons claros combinam com texto escuro e os escuros com texto claro.
+No app, as 5 lições usam CRM, AI, Tasks, Collaboration e HR; a revisão final usa E-commerce.
+
+## Degradê
+- **Principal:** `#7438E3 → #A677FC → #FF8AF3 → #FFD972` (violeta ao amarelo; é o mesmo do logo).
+- **Monocolor:** Purple Bright `#7438E3 · #AA83F2 · #CCB9F9`; Yellow Bright `#FF9900 · #FFD80D · #FFE941`. Violeta para temas de IA/TI; amarelo para emoção/pessoas.
+- **Complexo:** permitido criar novos, desde que só com cores da marca.
+
+## Texto sobre fundo (contraste)
+- Fundos claros (branco, Soft Cloud, Lavender Mist, Vanilla Glow): texto **Midnight Ink** ou **Creative Violet**. **Proibido** Friendly Purple e amarelo como texto sobre claro.
+- Fundo Midnight Ink: branco, amarelo, roxo.
+- Fundo Friendly Purple: só Midnight Ink. Fundo Creative Violet: branco ou amarelo. Fundo Honey Yellow: Midnight Ink.
+- Combinações de 2 e 3 cores (temas Light, Bright, Dark) e geradores de banner estão na página "Combinações de cores".
+
+## Proporção de cores em banners
+Base 60–80% (branco, lavanda, cloud, vanilla; tinta para tema escuro) · acento/degradê 15–30% · ferramentas 0–20%.
+Exemplos: neutro 80/15/5 · marca+ferramentas 60/20/20 · marca 70/30/0. Ao mostrar as 6 ferramentas, dar o mesmo espaço a todas.
+
+## Tipografia
+- **Google Sans Flex** (Medium 500, Semibold 600): títulos grandes, botões, destaques.
+- **Inter** (Regular 400, Medium 500, Semibold 600): texto corrido, títulos pequenos, links.
+- **Noto Sans**: árabe (Noto Sans Arabic), georgiano, vietnamita (fora do sistema principal).
+- Regras: não usar CAIXA ALTA para destacar; um destaque por vez (negrito **ou** cor **ou** tamanho); no máximo um tom de acento por bloco de texto.
+- Arquivos locais: `fonts/` (Inter latim e cirílico). Faltam: Inter latin-ext (polonês, turco, sérvio), Google Sans Flex, Noto Sans.
+
+## Logo
+- Versões: horizontal com degradê (escura para fundo claro, branca para fundo escuro), vertical, sinal (`atom-sign`), monocromáticas (Midnight Ink e branca, também em cores de produto e sobre degradê).
+- Construção em módulos h1/h2. **Área de proteção = o ponto do símbolo** em volta do logo.
+- Fundo: versão escura em branco/Soft Cloud/Lavender/Vanilla; branca em Midnight Ink. Em foto ou degradê complexo, usar **cápsula** (Midnight Ink com logo branco, ou branca com logo escuro).
+- **Proibido:** girar, recolorir partes, mudar proporções, deformar, trocar símbolo e texto de lugar, mudar a cor da cápsula, usar o logo principal em fundo roxo/azul sem cápsula, sobre foto sem cápsula ou sobre degradê complexo de baixa leitura.
+- **Produtos:** "alaio" em tinta + nome do produto na cor da ferramenta (ex.: alaio Tasks). Versões curta (sinal + nome) e ícone do produto.
+- **Alaio Partners:** logo do programa de parceiros (`partner-logo-dark/white`, com borda/cápsula, curto). Usado em páginas do programa, portal, apresentações e eventos.
+- **Co-branding:** dois logos separados por linha vertical; posição fixa (Alaio à esquerda); mesmas proibições; cápsula sobre foto.
+- Arquivos: `logos/`. Faltam: vertical, atom-sign, monocromáticos, partner-logo (SVG).
+
+### Proposta nossa (NÃO aprovada pelo brandbook)
+`logos/alaio-fast-start-*.svg`: logo "alaio" oficial + "Fast Start" em Google Sans Flex Semibold, altura de capitular igual à letra "l".
+Claro: Fast Start em Creative Violet. Escuro: Friendly Purple. Curto: símbolo + nome. Validar com o time de marca antes de uso externo.
+
+## Ilustração
+Personagem **Aksis (Axis)**: aitiista adulto, forte, atrapalhado e simpático; cabelo escuro cacheado, nariz triangular, queixo anguloso, camisa com colarinho e gravata preta, bolso com degradê.
+Estilo: traço preto de marcador sobre fundo branco, formas planas, sem sombra; **um único acento em degradê** (`#7438E3 → #A677FC → #FF8AF3 → #FFD972`), sem contorno preto no degradê; uma ação, uma emoção, um objeto de destaque.
+`illustrations/axis-face.png`: rosto recortado (baixa resolução, ~60 px de origem) **com sorriso, óculos e sobrancelha suave** (versão amigável feita por nós para o assistente; não existe no brandbook).
+`axis-face-original.png` é o recorte sem edição. `axis_friendly.py` gera a versão amigável.
+
+## Padrões
+Base (sinal repetido em grande escala), pontilhado (sinal na malha de pontos, ótimo em Midnight Ink), dinâmico (sinal com círculos grandes), e padrões por ferramenta. Regras: não distorcer, manter escala e ritmo, só cores da marca, manter orientação, não competir com o conteúdo.
+
+## Conceito visual
+Metáfora do **fluxo**: formas se conectam e se transformam, cores passam suavemente de uma para outra (blobs, "perfuração" do sinal). Cartões com canto arredondado e recorte diagonal (forma do sinal). As ferramentas formam um ecossistema.
+
+## Materiais de marca e telas de produto
+Banners: pessoas reais, emoções naturais, fundo liso ou padrão, retrato grande e poucos detalhes. Telas de produto: mostrar por função, simplificar, integrar à vida real (vista de produto, simplificada, geral, integrada).
+
+## Páginas ainda marcadas "em breve" no brandbook
+Geral, Copywriting, Motion design.
+
+## Como o app usa a marca (decisões do projeto)
+- Tema claro é o padrão; escuro opcional; automático (escuro à noite ou se o navegador pedir). Layout "Spotlight" (opção C).
+- Logo no topo: `logos/alaio-fast-start-horizontal-*.svg` (claro/escuro).
+- Assistente: avatar do Axis amigável; mensagens do usuário em violeta com texto branco.
+- Tratamento formal em alemão (Sie) e polonês (Pan/Pani); informal neutro em espanhol (tú).
+
+## Referências salvas
+- `reference/pages/`: páginas do brandbook (ferramentas, ilustrações, soluções visuais de parceiros, padrões, conceito visual, logo Alaio Partners).
+- `reference/viewer/`: código do visualizador do brandbook (estrutura de páginas em `brandbook.config.js`).
+- Páginas vistas durante a conversa mas **não salvas como arquivo**: cores, tipografia, logo, logo e fundo, variações inadmissíveis, monocromática, gradiente, co-branding, CRM, E-commerce, HR & Automation, AI Assistants, Collaboration, Tasks, Alaio Partners, materiais de marca, telas de produto, combinações de cores. Reenvie se precisar do original.

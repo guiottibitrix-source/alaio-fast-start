@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Автономная папка: открывается двойным кликом по index.html, адреса вида index.html#/brand/logo -->
+<title>Alaio Brandbook</title>
+<link rel="stylesheet" href="assets/fonts/inter.css">
+<link rel="stylesheet" href="brandbook.css">
+</head>
+<body>
+
+<div class="bb">
+  <aside class="bb-sidebar" aria-label="Разделы брендбука">
+    <a class="bb-logo" href="" data-home aria-label="Alaio Brandbook — на главную">
+      <img src="assets/logo-horizontal-gradinet--state-dark.svg" width="400" height="135" alt="alaio">
+    </a>
+    <nav class="bb-nav" id="bb-nav"></nav>
+  </aside>
+
+  <main class="brandbook-viewer" id="bb-viewer">
+    <img id="bb-img" alt="">
+    <!-- Переход к следующей странице: клик или прокрутка вниз в конце страницы -->
+    <a class="bb-next" id="bb-next" hidden>
+      <span class="bb-next__label">Далее</span>
+      <span class="bb-next__title" id="bb-next-title"></span>
+      <svg class="bb-next__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="bb-next__track" aria-hidden="true"><span class="bb-next__fill" id="bb-next-fill"></span></span>
+    </a>
+  </main>
+</div>
+
+<script src="brandbook.config.js"></script>
+<script src="brandbook-calculator.js"></script>
+<script src="brandbook.js"></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+/* Alaio Brandbook — оболочка: sidebar-accordion + просмотр изображения страницы.
+   Цвета — базовая палитра docs/foundations/colors.md, шрифт — Inter (docs/foundations/typography.md). */
+
+:root {
+  --ink: #251E49;                 /* Midnight Ink, text/primary */
+  --ink-muted: rgba(37, 30, 73, .55); /* Midnight Ink 55% — неактивные пункты 3-го уровня и chevron */
+  --accent: #7438E3;              /* Creative Violet — активный пункт */
+  --bullet: #A677FC;              /* Friendly Purple — маркер пунктов 3-го уровня */
+  --line: #F4F4F4;                /* Soft Cloud — разделители */
+  --white: #FFFFFF;
+
+  --sidebar-w: 340px;
+  --pad-x: 20px;
+  --dur: 220ms;
+  --ease: cubic-bezier(.2, 0, 0, 1);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;               /* скроллятся колонки, не страница */
+}
+
+.bb { display: flex; height: 100vh; height: 100dvh; }
+
+/* ---------- Sidebar ---------- */
+
+.bb-sidebar {
+  flex: 0 0 var(--sidebar-w);
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--white);
+  border-right: 1px solid var(--line);
+  padding-bottom: 24px;
+}
+
+/* SVG 400×135 уже содержит охранную зону (25 при знаке 85): ширина 190 → поле ≈12 px.
+   Сдвиг влево на поле выравнивает край знака с текстом меню. */
+.bb-logo { display: block; padding: 10px 0 24px calc(var(--pad-x) - 12px); width: max-content; }
+.bb-logo img { display: block; width: 190px; height: auto; }
+
+.bb-nav { font-size: 16px; line-height: 1.4; }
+
+.bb-list { list-style: none; padding: 0; }
+
+/* Раскрытие — анимация высоты через grid 0fr → 1fr */
+.bb-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur) var(--ease), visibility 0s linear var(--dur);
+  visibility: hidden;
+}
+.bb-collapse > .bb-list { overflow: hidden; min-height: 0; }
+.is-open > .bb-collapse {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows var(--dur) var(--ease), visibility 0s;
+}
+
+/* Общая строка */
+.bb-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0 var(--pad-x);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.bb-row__label { flex: 1 1 auto; min-width: 0; }
+.bb-row:focus-visible, .bb-toggle:focus-visible, .bb-logo:focus-visible {
+  outline: 2px solid var(--bullet);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+/* Уровень 1 — разделы */
+.bb-l1 { border-top: 1px solid var(--line); }
+.bb-l1:last-child { border-bottom: 1px solid var(--line); }
+.bb-l1 > .bb-row { min-height: 52px; font-weight: 600; }
+.bb-l1.is-open > .bb-collapse > .bb-list { padding-bottom: 14px; }
+
+/* Уровень 2 */
+.bb-l2 { display: flex; flex-wrap: wrap; }
+.bb-l2 > .bb-row { flex: 1 1 0; min-height: 28px; padding-left: calc(var(--pad-x) + 16px); font-weight: 500; }
+.bb-l2 > .bb-row.has-toggle { padding-right: 0; }  /* справа — отдельная кнопка chevron */
+.bb-l2 > .bb-collapse { flex: 0 0 100%; }
+
+/* Уровень 3 — с маркером */
+.bb-l3 > .bb-row {
+  min-height: 26px;
+  padding-left: calc(var(--pad-x) + 20px);
+  font-weight: 400;
+  color: var(--ink-muted);
+  transition: color 120ms;
+}
+.bb-l3 > .bb-row::before {
+  content: "";
+  flex: 0 0 6px;
+  height: 6px;
+  margin-right: -4px;
+  border-radius: 50%;
+  background: var(--bullet);
+}
+.bb-l3 > .bb-row:hover { color: var(--ink); }
+
+/* Уровень 3 с подпунктами (например, «Направления» в «Концепции»): справа — кнопка chevron */
+.bb-l3 { display: flex; flex-wrap: wrap; }
+.bb-l3 > .bb-row { flex: 1 1 0; }
+.bb-l3 > .bb-row.has-toggle { padding-right: 0; }
+.bb-l3 > .bb-toggle { min-height: 26px; }
+.bb-l3 > .bb-collapse { flex: 0 0 100%; }
+
+/* Уровень 4 — мельче, с отступом от текста уровня 3 */
+.bb-l4 > .bb-row {
+  min-height: 24px;
+  padding-left: calc(var(--pad-x) + 52px);   /* текст на 18 px правее текста уровня 3 — тот же шаг, что от группы к её пунктам */
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  transition: color 120ms;
+}
+.bb-l4 > .bb-row:hover { color: var(--ink); }
+.bb-l4 > .bb-row.is-active { color: var(--accent); font-weight: 500; }
+
+/* «Скоро»: пункт без страницы; метка .bb-soon — и для badge («в работе») */
+.bb-row.is-soon { cursor: default; color: var(--ink-muted); }
+.bb-row.is-soon .bb-row__label,
+.bb-row.has-badge .bb-row__label { flex: 0 1 auto; }
+.bb-soon {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #F4EEFF;            /* Lavender Mist */
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Активная страница */
+.bb-row.is-active { color: var(--accent); }
+.bb-l2 > .bb-row.is-active { font-weight: 600; }
+.bb-l3 > .bb-row.is-active { color: var(--accent); font-weight: 500; }
+
+/* ---------- Иконки: + / − и chevron ---------- */
+
+.bb-toggle {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 28px;
+  margin-right: calc(var(--pad-x) - 15px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.bb-icon { display: block; width: 14px; height: 14px; flex: 0 0 14px; }
+
+/* + / −: вертикальная черта сжимается */
+.bb-plus { position: relative; color: var(--ink); }
+.bb-plus::before, .bb-plus::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1.5px;
+  margin-top: -.75px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.bb-plus::after { transform: rotate(90deg); transition: transform var(--dur) var(--ease); }
+.is-open > .bb-row .bb-plus::after { transform: rotate(90deg) scaleX(0); }
+
+/* chevron: поворот вверх при раскрытии */
+.bb-chevron { transition: transform var(--dur) var(--ease), color var(--dur); }
+.is-open > .bb-toggle,
+.is-open > .bb-row > .bb-chevron { color: var(--ink); }
+.is-open > .bb-toggle .bb-chevron,
+.is-open > .bb-row > .bb-chevron { transform: rotate(180deg); }
+.bb-row > .bb-chevron { color: var(--ink-muted); }
+
+/* ---------- Просмотр страницы: только изображение ---------- */
+
+.brandbook-viewer {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--white);
+}
+
+.brandbook-viewer > #bb-img {
+  display: block;
+  width: 100%;
+  max-width: 1600px;
+  height: auto;
+  margin: 0 auto;
+}
+.brandbook-viewer { position: relative; }
+
+/* Кликабельная область поверх картинки: невидима, только курсор и фокус с клавиатуры */
+.bb-hotspot { position: absolute; display: block; border-radius: 10px; }
+.bb-hotspot:focus-visible { outline: 2px solid var(--bullet); outline-offset: 2px; }
+
+/* «Далее: …» под картинкой */
+.bb-next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 56px 16px 72px;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: center;
+}
+.bb-next[hidden] { display: none; }
+.bb-next__label { font-size: 14px; line-height: 1.4; color: var(--ink-muted); }
+.bb-next__title { font-size: 22px; font-weight: 500; line-height: 1.2; transition: color 150ms; }
+.bb-next:hover .bb-next__title { color: var(--accent); }
+.bb-next__arrow { width: 24px; height: 24px; margin-top: 6px; color: var(--accent); animation: bb-nudge 1.6s var(--ease) infinite; }
+.bb-next__track { width: 120px; height: 2px; margin-top: 10px; border-radius: 1px; background: var(--line); overflow: hidden; }
+.bb-next__fill { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 120ms linear; }
+.bb-next:focus-visible { outline: 2px solid var(--bullet); outline-offset: -4px; border-radius: 12px; }
+@keyframes bb-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .bb-next__arrow { animation: none; } }
+
+/* Пока картинка не загрузилась или файла нет — пустая белая область, без значка битой картинки */
+.brandbook-viewer > #bb-img:not(.is-loaded) { visibility: hidden; }
+
+/* Узкие экраны: меню компактнее, чтобы заголовки разделов не переносились */
+@media (max-width: 899px) {
+  :root { --sidebar-w: 280px; --pad-x: 16px; }
+  .bb-nav { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+}
+
+/* ---------- Интерактивные блоки поверх картинки (widgets в конфиге) ---------- */
+
+/* Слой занимает место нарисованного блока на картинке и перекрывает его белым фоном;
+   внутри — макет в px Figma, масштабируется вместе с картинкой (transform из brandbook.js) */
+.bb-widget { position: absolute; overflow: hidden; background: var(--white); }
+.bb-widget__stage { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+
+/* «Калькулятор» баннеров — Figma BrandBook, node 3662:11358 */
+.bc {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: 0 40px;
+  font-family: Inter, sans-serif;
+  color: var(--ink);
+}
+.bc-col { display: flex; flex-direction: column; gap: 20px; }
+.bc-col--feature { width: 224px; }   /* под заголовок «1. Выберите инструмент» */
+.bc-col--theme { width: 198px; }
+.bc-col--result { width: 698px; }
+
+.bc-title { margin: 0; padding-left: 27px; font-size: 18px; font-weight: 400; line-height: 22px; white-space: nowrap; }
+
+.bc-list { display: flex; flex-direction: column; gap: 15px; }
+
+.bc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 46px;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  font: 700 16px/normal Inter, sans-serif;
+  letter-spacing: -0.64px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.bc-btn__icon { display: block; width: 30px; height: 30px; flex: 0 0 30px; }
+.bc-btn:focus-visible { outline: 2px solid var(--bullet); outline-offset: 2px; }
+
+.bc-field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 483.68px;
+  border-radius: 20px;
+  background: #F4F4F4;            /* Soft Cloud */
+}
+.bc-banner { position: relative; width: 326px; height: 402px; border-radius: 20px; overflow: hidden; }
+.bc-banner__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.bc-banner__img.is-shown { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-btn, .bc-banner__img { transition: none; }
+}
