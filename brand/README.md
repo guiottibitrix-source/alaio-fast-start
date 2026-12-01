@@ -83,6 +83,14 @@ Banners: pessoas reais, emoções naturais, fundo liso ou padrão, retrato grand
 - **Banner de ferramenta (`crm-tags-banner`):** tags em pílulas brancas que se **fundem** (formas conectadas), sobre degradê da cor da ferramenta que some em branco; nome do produto em Midnight Ink com ponto colorido.
 - Padrões de layout que se repetem: cantos muito arredondados (cartões ~24px, botões em pílula), muito espaço em branco, um acento por peça, ponto final colorido como marca registrada.
 
+### Lote 3 (`reference/examples/`)
+- **`banner-headline-photo-ui-card`:** título em Midnight Ink com **uma palavra em Creative Violet** (a ênfase); subtítulo em tinta com opacidade; ponto violeta solto no canto. Fundo branco com brilhos suaves de lavanda e amarelo. Foto grande com cantos arredondados e um **cartão de interface** (tarefa) sobreposto, mais etiquetas pequenas.
+- **`three-folder-cards`:** três cartões em rosa (Tasks), amarelo e roxo, com **recorte de aba** (forma de pasta, cantos internos arredondados que encaixam um no outro). Numeração "01." em peso leve e título em Google Sans Flex Semibold. Rótulos em pílula Midnight Ink com cursor ("Ok!", "Nice!"). Texto branco sobre rosa e roxo; escuro sobre amarelo. Pontilhado discreto no fundo.
+- **`cta-url-bubble-device`:** chamada para ação em **balão violeta** com cantos arredondados e uma "cauda" com seta circular; título grande em tinta; logo "alaio Partners" (sem cápsula, em fundo claro) no canto; foto dentro de moldura de dispositivo, com botões redondos brancos (microfone, câmera).
+- **`dark-gradient-title-avatars`:** fundo Midnight Ink com pontilhado e brilho de degradê (rosa, violeta, amarelo) nas bordas e na base. Título em duas linhas: "Team" branco e "Workspace" com **gradiente de roxo para rosa claro dentro do texto**. Avatares redondos com borda colorida e **ícones de cursor** flutuando.
+- **`dots-data-viz`:** fundo escuro; número enorme em Friendly Purple e texto branco. Dado mostrado como **bolinhas de tamanhos variados**: roxo = usa, amarelo = não usa; legenda pequena. O pontilhado do fundo usa o sinal em miniatura.
+- Regras que se repetem: cantos grandes e formas de "aba/balão" que se encaixam; gradiente dentro do texto só em fundo escuro; no máximo duas cores de dado; foto com UI sobreposta; cursores e avatares redondos dão a ideia de colaboração.
+
 ## Páginas ainda marcadas "em breve" no brandbook
 Geral, Copywriting, Motion design.
 
