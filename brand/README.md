@@ -75,6 +75,14 @@ Metáfora do **fluxo**: formas se conectam e se transformam, cores passam suavem
 ## Materiais de marca e telas de produto
 Banners: pessoas reais, emoções naturais, fundo liso ou padrão, retrato grande e poucos detalhes. Telas de produto: mostrar por função, simplificar, integrar à vida real (vista de produto, simplificada, geral, integrada).
 
+## Exemplos de aplicação (lote 2: `reference/examples/`)
+- **Site Alaio Partners (hero):** fundo Midnight Ink com globo em linhas finas e brilho de degradê (violeta, rosa, amarelo) nas bordas e na base. Logo "alaio Partners" em **cápsula branca** no topo. Título em Google Sans Flex Medium, branco e centralizado; subtítulo em Inter. Botões em pílula: principal em Lavender Mist com texto Midnight Ink; secundário só com contorno branco. Menu branco com botão "Start for free" em Midnight Ink, cantos arredondados.
+- **Capa de rede social:** degradê suave lavanda, rosa e amarelo com globo; fotos como polaroides inclinadas com legenda; logo em cápsula; título em Midnight Ink. Avatar: círculo com degradê e o sinal em branco.
+- **Slide (`slide-headline-accent-word`):** cartão branco com borda em degradê. Título grande em Midnight Ink com **uma palavra em cor de ferramenta** e um **ponto final colorido** como assinatura. Subtítulo em tinta com opacidade. Autor: foto redonda + círculo com o sinal na cor da ferramenta.
+- **Tiles de números (`stat-tiles`):** blocos de cantos bem arredondados em coral, violeta, amarelo e Midnight Ink. Números enormes em peso leve, rótulo pequeno no topo; texto escuro sobre amarelo e branco sobre os demais.
+- **Banner de ferramenta (`crm-tags-banner`):** tags em pílulas brancas que se **fundem** (formas conectadas), sobre degradê da cor da ferramenta que some em branco; nome do produto em Midnight Ink com ponto colorido.
+- Padrões de layout que se repetem: cantos muito arredondados (cartões ~24px, botões em pílula), muito espaço em branco, um acento por peça, ponto final colorido como marca registrada.
+
 ## Páginas ainda marcadas "em breve" no brandbook
 Geral, Copywriting, Motion design.
 
