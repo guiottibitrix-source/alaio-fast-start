@@ -15,8 +15,13 @@ test('api: auth required, locked lesson hides body, sequence enforced', async ()
     assert.equal(course.lessons[0].status, 'todo');
     assert.equal(course.lessons[1].status, 'locked');
     assert.equal(course.lessons[1].sections, undefined);
+    const op = await fetch(base + '/api/lessons/1/parts/0/open', { method: 'POST', headers: H });
+    assert.equal(op.status, 200); assert.deepEqual((await op.json()).lessons[0].opened, [0]);
+    assert.equal((await fetch(base + '/api/lessons/1/checks/0', { method: 'PUT', headers: H, body: '{"status":"ok"}' })).status, 409);
     const r = await fetch(base + '/api/lessons/2/checks/0', { method: 'PUT', headers: H, body: '{"status":"ok"}' });
     assert.equal(r.status, 409);
+    assert.equal((await fetch(base + '/api/reset', { method: 'POST', headers: H })).status, 200);
+    assert.deepEqual((await (await fetch(base + '/api/course', { headers: H })).json()).lessons[0].opened, []);
     const bad = await fetch(base + '/auth/session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
     assert.equal(bad.status, 200);
   } finally { server.close(); }

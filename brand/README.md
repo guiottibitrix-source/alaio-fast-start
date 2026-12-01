@@ -144,6 +144,13 @@ Geral, Copywriting, Motion design.
 - Assistente: avatar do Axis amigável; mensagens do usuário em violeta com texto branco.
 - Tratamento formal em alemão (Sie) e polonês (Pan/Pani); informal neutro em espanhol (tú).
 
+## Como o app aplica a marca (atualizado)
+- **Cartões de lição:** uma cor de ferramenta por lição (CRM, AI, Tasks, Collaboration, E-commerce). A **revisão final é bronze**: cor `#E39A62` com brilho `#F2C9AA`, **derivada do selo Bronze** (não é cor oficial do brandbook; sugestão nossa, validar com o time de marca).
+- **Topo:** logo Fast Start + selo quadrado do nível do parceiro (`badges/square-*`). Se o nível não vier da API, assume Bronze.
+- **Início:** tiles de números (coral, violeta, amarelo, tinta), cartão do gerente no formato do cartão de palestrante (azul CRM, círculo laranja, pílulas amarelas, pontilhado), degraus trapezoidais do Journey Map para os 90 dias, ponto final colorido nos títulos.
+- **Lições em partes:** cartões de parte com aba (forma de pasta), número leve "01.", foto ou motivo gráfico por parte, badges de nível na parte "Levels and benefits". O check final (fundo Midnight Ink com pontilhado e degradê) só abre depois de todas as partes.
+- Versão no rodapé: `Alaio Fast Start • vN • dd/mm/aaaa` (N = número de commits no momento do deploy).
+
 ## Referências salvas
 - `reference/pages/`: páginas do brandbook (ferramentas, ilustrações, soluções visuais de parceiros, padrões, conceito visual, logo Alaio Partners).
 - `reference/viewer/`: código do visualizador do brandbook (estrutura de páginas em `brandbook.config.js`).

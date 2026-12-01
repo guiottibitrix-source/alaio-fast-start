@@ -6,7 +6,10 @@ SID = '396156f8-e8a9-4d2d-b829-adc0ab4b9864'
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import datetime
 rev = subprocess.run(['git', 'describe', '--always', '--dirty'], cwd=root, capture_output=True, text=True).stdout.strip() or 'unknown'
-open(os.path.join(root, 'BUILD'), 'w').write(json.dumps({'commit': rev, 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}))
+from zoneinfo import ZoneInfo
+count = subprocess.run(['git', 'rev-list', '--count', 'HEAD'], cwd=root, capture_output=True, text=True).stdout.strip() or '0'
+now = datetime.datetime.now(ZoneInfo('America/Sao_Paulo'))
+open(os.path.join(root, 'BUILD'), 'w').write(json.dumps({'commit': rev, 'version': count, 'date': now.strftime('%d/%m/%Y')}))
 tgz = tempfile.mktemp(suffix='.tgz')
 subprocess.run(['tar', 'czf', tgz, '--exclude=node_modules', '--exclude=data', '--exclude=.env*', '--exclude=.git', '--exclude=test', '--exclude=tools', '--exclude=design',
                 'package.json', 'package-lock.json', 'server.js', 'BUILD', 'lib', 'content', 'public'], cwd=root, check=True)

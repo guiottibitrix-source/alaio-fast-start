@@ -3,7 +3,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LS = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 const XP_LESSON = 100, XP_FINAL = 100;
-const S = { lang: 'en', langs: {}, strings: {}, ui: {}, shared: {}, user: null, token: null, course: null, region: 'EN', q: null, finalOk: false, railW: '0%', prevDone: new Set(),
+const S = { partIdx: {}, celebrate: null, lang: 'en', langs: {}, strings: {}, ui: {}, shared: {}, user: null, token: null, course: null, region: 'EN', q: null, finalOk: false, railW: '0%', prevDone: new Set(),
   calc: { market: 'USD', line: 'E', bill: 0, on: new Set([1, 3, 4, 6, 8, 16]), users: 50 } };
 const t = (k, v) => { let s = S.strings[k] ?? k; if (v) for (const [a, b] of Object.entries(v)) s = s.replaceAll('{' + a + '}', b); return s; };
 
@@ -87,6 +87,9 @@ function confetti() {
 }
 
 /* ---------- header ---------- */
+const LEVEL_KEYS = ['bronze', 'silver', 'gold', 'platinum'];
+const levelKey = () => { const l = String(S.user?.level || 'bronze').toLowerCase(); return LEVEL_KEYS.includes(l) ? l : 'bronze'; };
+const badgeImg = (kind = 'partner-level') => `/assets/badges/${kind}-${levelKey()}.png`;
 function renderHeader(route) {
   const xpNow = doneCount() * XP_LESSON + (S.course.confirmed ? XP_FINAL : 0), xpMax = S.course.xpMax;
   const u = S.user, ph = safePhoto(u.photo);
@@ -94,7 +97,9 @@ function renderHeader(route) {
   $('#stats').innerHTML = `<span class="chip">${svg('bolt', 'var(--accent)', 14)}<strong>${xpNow}</strong> / ${xpMax} XP</span>
     <button class="themebtn" id="themebtn" type="button"></button><select class="langsel" id="lang" aria-label="${esc(t('langLabel'))}">${langOpts}</select>
     <div class="userbox">${ph ? `<img class="avatar" src="${esc(ph)}" alt="" referrerpolicy="no-referrer">` : `<div class="avatar" aria-hidden="true">${esc(initials(u.name))}</div>`}
-      <div class="ut"><span class="un">${esc(u.name)}</span><span class="uc">${esc(u.company || '')}</span></div>${u.level ? `<span class="chip level" title="${esc(t('partnerLevel'))}">${esc(u.level)}</span>` : ''}</div>`;
+      <div class="ut"><span class="un">${esc(u.name)}</span><span class="uc">${esc(u.company || '')}</span></div>
+      ${u.role === 'ADMIN' ? `<button class="resetbtn" id="resetbtn" type="button" title="${esc(t('resetBtn'))}" aria-label="${esc(t('resetBtn'))}">${svg('reset', 'currentColor', 15)}</button>` : ''}
+      <img class="lvlbadge" src="${badgeImg('square')}" alt="${esc(t('partnerLevel'))}: ${esc(levelKey())}" title="${esc(t('partnerLevel'))}" height="44"></div>`;
   const mi = (k, label, on, locked, href) => `<a class="mi${on ? ' on' : ''}${locked ? ' locked' : ''}" data-nav="${k}" ${locked ? 'data-locked="1" aria-disabled="true"' : `href="${href}"`}${on ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
   $('#menu').innerHTML = mi('home', t('navHome'), route === 'home', false, '#home') + mi('lessons', t('navLessons'), route.startsWith('lesson-'), false, '#home') + mi('final', t('navFinal'), route === 'review', !allDone(), '#review');
   applyTheme();
@@ -192,20 +197,30 @@ function updateCalc() {
 const refreshCalc = () => { const c = $('#calc'); if (c) c.outerHTML = calcHTML(); const p = $('#plans'); if (p) p.outerHTML = plansHTML(); updateCalc(); };
 
 /* ---------- views ---------- */
-const TOOLS = [['#5869EE', '#FFFFFF'], ['#A677FC', '#251E49'], ['#EE5EA0', '#251E49'], ['#FF7073', '#251E49'], ['#FF9900', '#251E49']];
-const FINAL_TOOL = ['#FFC800', '#251E49'];
+// One brand tool color per lesson: CRM, AI, Tasks, Collaboration, E-commerce. The final review is bronze (derived from the Bronze badge).
+const TOOLS = [['#5869EE', '#FFFFFF'], ['#A677FC', '#251E49'], ['#EE5EA0', '#251E49'], ['#FF7073', '#251E49'], ['#FFC800', '#251E49']];
+const FINAL_TOOL = ['#E39A62', '#251E49'];
 const toolOf = id => TOOLS[(id - 1) % TOOLS.length];
 const pad2 = n => String(n).padStart(2, '0');
 const tcStyle = ([c, f]) => `--tc:${c};--tcf:${f}`;
+const CURSOR = '<svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 7-8 3-3 8z" fill="currentColor"/></svg>';
 function segHTML() {
   const nx = nextLesson();
   return `<div class="seg" role="img" aria-label="${esc(t('leftOf', { done: doneCount(), total: lessons().length }))}">${lessons().map(l => {
     const cls = l.status === 'done' ? 'd' + (S.prevDone && !S.prevDone.has(l.id) ? ' pop' : '') : (nx && nx.id === l.id ? 'c' : '');
     return `<i class="${cls}"></i>`; }).join('')}</div>`;
 }
+function managerCard() {
+  const team = S.ui.TEAM || []; const m = team.find(x => x.regions.includes(S.region)) || team[0]; if (!m) return '';
+  return `<div class="mgrcard"><span class="mgr-logo"><img src="/assets/brand/logo-horizontal-gradient-dark.svg" alt="alaio" height="22"></span>
+    <div class="mgr-photo"><img src="${img(m.img)}" alt=""></div>
+    <div class="mgr-tags"><span>${t('mgrCardT')}</span>${m.reg ? `<span>${esc(m.reg)}</span>` : ''}</div>
+    <div class="mgr-name">${esc(m.n)}</div><div class="mgr-role">${esc(m.r)}</div>${contactsHTML(m)}</div>`;
+}
 function home() {
   const ls = lessons(), done = doneCount(), nx = nextLesson(), n = ls.length;
   const left = ls.filter(l => l.status !== 'done').reduce((a, l) => a + l.min, 0) + (S.course.confirmed ? 0 : 2);
+  const xpNow = done * XP_LESSON + (S.course.confirmed ? XP_FINAL : 0);
   const spot = nx ? { href: '#lesson-' + nx.id, num: pad2(nx.id), title: nx.title, tag: `${nx.min} ${t('min')} · +${XP_LESSON} XP`, tool: toolOf(nx.id) }
     : { href: '#review', num: '20%', title: t('finalTitle'), tag: `2 ${t('min')} · +${XP_FINAL} XP`, tool: FINAL_TOOL };
   const cta = S.course.confirmed ? `<a class="cta" href="#review">${svg('trophy', 'currentColor', 18)} ${t('seeReward')}</a>`
@@ -219,35 +234,68 @@ function home() {
       : `<a class="lc${cur ? ' cur' : ''}" href="#lesson-${l.id}" style="${tcStyle([c, f])}">${inner}</a>`;
   };
   const fl = !allDone();
-  const finalCard = `${fl ? '<div class="lc lk fin" aria-disabled="true"' : '<a class="lc fin" href="#review"'} style="${tcStyle(FINAL_TOOL)}"><span class="bd">${S.course.confirmed ? svg('check', 'currentColor', 16) : fl ? lockSvg(15) : ''}</span><div class="big">${svg('trophy', 'currentColor', 64)}</div><div><b>${t('finalCard')}</b><small><span>2 ${t('min')}</span><span>${S.course.confirmed ? t('unlockWord') : t('finalCardSub')}</span></small></div>${fl ? '</div>' : '</a>'}`;
+  const finalCard = `${fl ? '<div class="lc lk fin" aria-disabled="true"' : '<a class="lc fin" href="#review"'} style="${tcStyle(FINAL_TOOL)}"><span class="bd">${S.course.confirmed ? svg('check', 'currentColor', 16) : fl ? lockSvg(15) : ''}</span><div class="big"><img class="finbadge" src="/assets/badges/icon-bronze.png" alt=""></div><div><b>${t('finalCard')}</b><small><span>2 ${t('min')}</span><span>${S.course.confirmed ? t('unlockWord') : t('finalCardSub')}</span></small></div>${fl ? '</div>' : '</a>'}`;
   const BI = ['users', 'spark', 'alert', 'bag', 'medal'];
   const badges = ls.map((l, i) => `<div class="badge ${l.status === 'done' ? 'on' : 'off'}"><i>${l.status === 'done' ? svg(BI[i % 5], 'currentColor', 28) : lockSvg(26)}</i><b>${t('b' + ((i % 5) + 1))}</b>${t('badgeLesson', { n: l.id })}</div>`).join('');
-  return `<section class="c-hero"><div class="c-hero-l"><small>${t('appName')}</small><h1>${t('heroA')} <em>${t('heroB')}</em></h1><p>${t('heroSub')}</p>${cta}
+  const stage = (cls, k, tool) => `<div class="jstep ${cls}" style="${tcStyle(tool)}"><small>${t(k + 'd')}</small><b>${t(k + 't')}</b><p>${t(k + 'p')}</p>${cls === 'now' ? `<span class="here">${t('j1s')}</span>` : ''}</div>`;
+  return `<section class="c-hero"><div class="c-hero-l"><small>${t('appName')}</small><h1>${t('heroA')} <em>${t('heroB')}</em><i class="pdot"></i></h1><p>${t('heroSub')}</p>${cta}
       ${segHTML()}<div class="segl"><span>${t('leftOf', { done, total: n })}</span><span>${t('minLeft', { n: left })}</span></div></div>
     <a class="spot" href="${spot.href}" style="${tcStyle(spot.tool)}"><span class="tg">${svg('clock', 'currentColor', 14)} ${spot.tag}</span><div class="num" aria-hidden="true">${spot.num}</div><h2>${spot.title}</h2><div class="srow"><span class="go">${svg('arrow', 'currentColor', 22)}</span><span>${done || !nx ? t('resume') : t('startHere')}</span></div></a></section>
+  <section class="tiles" aria-label="${esc(t('statLevel'))}">
+    <div class="tile t-coral"><span class="tl">${t('statLessons')}</span><b>${done}<small>/${n}</small></b></div>
+    <div class="tile t-violet"><span class="tl">${t('statXp')}</span><b>${xpNow}</b></div>
+    <div class="tile t-yellow"><span class="tl">${t('statTime')}</span><b>${left}</b></div>
+    <div class="tile t-ink"><span class="tl">${t('statLevel')}</span><b class="lv"><img src="${badgeImg('square')}" alt="" width="64" height="64"><span>${esc(S.user.level || 'Bronze')}</span></b></div>
+  </section>
   <section class="c-sec" id="lessons"><h3>${t('outline')} <small>${t('outlineSub')}</small></h3><div class="cards">${ls.map(card).join('')}${finalCard}</div></section>
-  <section class="c-sec two"><div class="panel"><h3>${t('badges')} <small>${t('badgesOf', { a: done, b: n })}</small></h3><div class="badges">${badges}</div></div>
-  <div class="panel"><h3>${t('journeyTitle')}</h3><div class="tl">
-    <div class="st now"><small>${t('j1d')}</small><b>${t('j1t')}</b><p>${t('j1p')}</p></div>
-    <div class="st"><small>${t('j2d')}</small><b>${t('j2t')}</b><p>${t('j2p')}</p></div>
-    <div class="st"><small>${t('j3d')}</small><b>${t('j3t')}</b><p>${t('j3p')}</p></div></div></div></section>`;
+  <section class="c-sec two"><div>${managerCard()}</div>
+  <div class="panel jpanel"><h3>${t('journeyTitle')}</h3><div class="jstack">${stage('later', 'j3', [ '#EE5EA0', '#251E49' ])}${stage('mid', 'j2', ['#A677FC', '#251E49'])}${stage('now', 'j1', ['#5869EE', '#FFFFFF'])}</div></div></section>
+  <section class="c-sec"><div class="panel"><h3>${t('badges')} <small>${t('badgesOf', { a: done, b: n })}</small></h3><div class="badges">${badges}</div></div></section>`;
+}
+const partOpened = (l, i) => (l.opened || []).includes(i);
+const allOpened = l => (l.opened || []).length >= l.parts.length;
+function partsNav(l) {
+  const cur = S.partIdx[l.id] ?? 0;
+  return l.parts.map((p, i) => `<button type="button" class="pc${partOpened(l, i) ? ' op' : ''}${i === cur ? ' cur' : ''}" data-part="${i}" aria-current="${i === cur}">
+    <span class="pn">${pad2(i + 1)}.</span><b>${esc(p.t)}</b><span class="pst">${partOpened(l, i) ? svg('check', 'currentColor', 14) : ''}</span></button>`).join('');
+}
+function partSeg(l) {
+  return `<div class="seg pseg" role="img" aria-label="${esc(t('partsOpened', { a: (l.opened || []).length, b: l.parts.length }))}">${l.parts.map((_, i) => `<i class="${partOpened(l, i) ? 'd' : ''}"></i>`).join('')}</div><div class="segl"><span>${t('partsOpened', { a: (l.opened || []).length, b: l.parts.length })}</span></div>`;
+}
+function partVisual(p, l) {
+  const v = p.vis || 'motif';
+  if (v.startsWith('photo:')) return `<img class="pvis photo" src="/assets/parts/${esc(v.slice(6))}.webp" alt="" loading="lazy">`;
+  if (v === 'levels') return `<div class="pvis lv"><b>${t('visLevels')}</b><div>${['bronze', 'silver', 'gold', 'platinum'].map(k => `<img src="/assets/badges/square-${k}.png" alt="${k}" width="76" height="76">`).join('')}</div></div>`;
+  return `<div class="pvis motif" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i>${CURSOR}<span>${pad2((l.parts.indexOf(p)) + 1)}</span></div>`;
+}
+function partBody(l) {
+  const i = Math.min(S.partIdx[l.id] ?? 0, l.parts.length - 1), p = l.parts[i], last = i === l.parts.length - 1;
+  const prev = i > 0 ? `<button class="btn ghost" data-prevpart>${t('prevPart')}</button>` : '<span></span>';
+  const next = last ? `<button class="btn primary" data-tocheck>${svg('check', 'currentColor', 16)} ${t('toCheck')}</button>` : `<button class="btn primary" data-nextpart>${t('nextPart')} ${svg('arrow', 'currentColor', 16)}</button>`;
+  return `<div class="phead" key="${i}"><div class="pht"><span class="pnum">${pad2(i + 1)}.</span><span class="ptag">${t('partOf', { n: i + 1, total: l.parts.length })}</span><h2>${esc(p.t)}<i class="pdot"></i></h2><p>${esc(p.d || '')}</p></div>${partVisual(p, l)}</div>
+  <div class="grid cols-2 psecs">${p.sec.map(k => sectionHTML(l.sections[k])).join('')}</div>${last ? resourcesHTML(l) : ''}
+  <div class="pfoot">${prev}${next}</div>`;
 }
 function lessonView(l) {
-  const n = lessons().length, done = l.status === 'done';
+  const n = lessons().length, tool = toolOf(l.id);
+  S.partIdx[l.id] ??= Math.max(0, l.parts.findIndex((_, i) => !partOpened(l, i)));
   const prev = l.id > 1 ? `<a class="btn ghost" href="#lesson-${l.id - 1}">${t('prevLesson')}</a>` : `<a class="btn ghost" href="#home">${t('courseHome')}</a>`;
-  const next = done ? `<a class="btn primary" href="${l.id < n ? '#lesson-' + (l.id + 1) : '#review'}">${l.id < n ? t('nextLesson') : t('goReview')}</a>` : '';
-  return `<section class="lband" style="${tcStyle(toolOf(l.id))}"><div class="lb-in"><div class="lb-main"><div class="chips2"><span class="gchip">${t('lessonOf', { n: l.id, total: n })} · ${l.min} ${t('min')}</span>${statusPill(l.status)}</div><h1>${l.title}</h1><p>${l.objective}</p>${segHTML()}</div><div class="lb-num" aria-hidden="true">${pad2(l.id)}</div></div></section>
-  <div class="lbody"><div class="lcol">${l.sections.map(sectionHTML).join('')}${resourcesHTML(l)}<div class="lnav">${prev}${next}</div></div><aside class="dock" id="dock" aria-live="polite">${dockHTML(l)}</aside></div>`;
+  return `<section class="lband" style="${tcStyle(tool)}"><div class="lb-in"><div class="lb-main"><div class="chips2"><span class="gchip">${t('lessonOf', { n: l.id, total: n })} · ${l.min} ${t('min')}</span>${statusPill(l.status)}</div><h1>${l.title}</h1><p>${l.objective}</p><div id="pseg">${partSeg(l)}</div></div>
+    <div class="lb-art" aria-hidden="true"><span>${pad2(l.id)}</span><img src="${img(l.img)}" alt=""></div></div></section>
+  <div class="lwrap" style="${tcStyle(tool)}"><nav class="pnav" id="pnav" aria-label="${esc(t('partsNav'))}">${partsNav(l)}</nav>
+  <div class="pbody" id="pbody">${partBody(l)}</div>
+  <section class="finale" id="finale" aria-live="polite">${finaleHTML(l)}</section>
+  <div class="lnav">${prev}</div></div>`;
 }
 function reviewView() {
   const missing = lessons().filter(l => l.status !== 'done'), n = lessons().length;
   let action;
-  if (S.course.confirmed) action = `<div class="card stack unlock pop"><span class="bbadge">${svg('trophy', '#fff', 44)}</span><div class="stat-big">20%</div><h3 style="margin:6px 0 0">${t('unlocked20')}</h3><p>${t('unlockedBody')}</p></div>`;
+  if (S.course.confirmed) action = `<div class="card stack unlock pop bronze"><img class="bigbadge" src="/assets/badges/square-bronze.png" alt="Bronze" width="132" height="132"><div class="stat-big">20%</div><h3 style="margin:6px 0 0">${t('unlocked20')}</h3><p>${t('unlockedBody')}</p></div>`;
   else if (missing.length) action = `<div class="card stack"><h3>${t('revFinal')}</h3><p class="caption">${t('revComplete')}</p><ul class="points">${missing.map(l => `<li><a href="#lesson-${l.id}" style="color:var(--text-1)">${t('qLesson', { id: l.id, short: l.short })}</a></li>`).join('')}</ul></div>`;
   else action = `<div class="card stack quest"><div class="quest-head"><h3>${t('revFinal')}</h3><span class="chip">${svg('bolt', 'var(--accent)', 14)}<strong>+${XP_FINAL}</strong> XP</span></div><p class="caption" style="margin-top:0">${t('revDecl')}</p>
     <label class="check${S.finalOk ? ' on' : ''}"><input type="checkbox" id="finalck"${S.finalOk ? ' checked' : ''}><span>${t('revCheck')}</span></label>
     <div class="actions"><a class="btn ghost" href="#lesson-${n}">${t('prevLesson')}</a><button class="btn primary" id="confirm"${S.finalOk ? '' : ' disabled'}>${t('revBtn')}</button></div></div>`;
-  return `<section class="lband" style="${tcStyle(FINAL_TOOL)}"><div class="lb-in"><div class="lb-main"><div class="chips2"><span class="gchip">${t('finalTitle')} · 2 ${t('min')}</span></div><h1>${t('revTitle')}</h1><p>${t('revObj')}</p></div><div class="lb-num" aria-hidden="true">${svg('trophy', 'currentColor', 150)}</div></div></section>
+  return `<section class="lband bronze" style="${tcStyle(FINAL_TOOL)}"><div class="lb-in"><div class="lb-main"><div class="chips2"><span class="gchip">${t('finalTitle')} · 2 ${t('min')}</span></div><h1>${t('revTitle')}</h1><p>${t('revObj')}</p></div><div class="lb-art badgeart" aria-hidden="true"><img src="/assets/badges/square-bronze.png" alt="" width="190" height="190"></div></div></section>
   <div class="lbody one"><div class="lcol"><div class="card stack"><h3>${t('revRules')}</h3><ol class="rules">${S.ui.RULES.map(r => `<li>${r}</li>`).join('')}</ol></div>${action}</div></div>`;
 }
 
@@ -279,28 +327,60 @@ function sourcesHTML(r) {
 }
 const askFailText = err => err?.status === 429 ? t('asstRate') : err?.status === 503 ? t('asstUnavailable') : t('asstFailed');
 
-/* ---------- checklist dock: one point at a time, or ask for an explanation ---------- */
-function dockHTML(l) {
-  const pts = l.checkTexts, n = pts.length, done = l.status === 'done', st = i => l.checks[i];
+/* ---------- the check: appears at the end of the lesson, one point at a time ---------- */
+function finaleHTML(l) {
+  const pts = l.checkTexts, n = pts.length, done = l.status === 'done', st = i => l.checks[i], np = l.parts.length;
+  const head = `<div class="fin-bg" aria-hidden="true"></div>`;
+  if (!allOpened(l)) {
+    const a = (l.opened || []).length;
+    return head + `<div class="fin-in locked"><span class="fin-lock">${lockSvg(30)}</span><small>${t('dockTitle')}</small><h3>${t('dockTitle')}</h3><p>${t('finLockedD', { n: np })}</p>
+      <div class="fdots">${l.parts.map((_, i) => `<i class="${partOpened(l, i) ? 'd' : ''}"></i>`).join('')}</div><span class="fcount">${t('partsOpened', { a, b: np })}</span></div>`;
+  }
+  const next = l.id < lessons().length ? { n: l.id + 1, label: t('unlockedNext', { n: l.id + 1 }), cta: t('goNext', { n: l.id + 1 }), href: '#lesson-' + (l.id + 1) } : { n: 0, label: t('unlockedFinalT'), cta: t('goReview'), href: '#review' };
+  const celebrate = S.celebrate === l.id;
   const first = pts.findIndex((_, i) => st(i) !== 'ok');
   const idx = !done && S.dockIdx != null && S.dockIdx >= 0 && S.dockIdx < n ? S.dockIdx : first;
-  const dots = `<div class="dots">${pts.map((_, i) => `<button class="dt ${st(i) === 'ok' ? 'd' : st(i) === 'review' ? 'r' : ''}${i === idx ? ' c' : ''}" data-ddot="${i}" aria-label="${esc(t('dockPoint', { i: i + 1, n }))}"></button>`).join('')}</div>`;
-  const head = `<small>${t('dockTitle')}</small>${dots}`;
-  if (done) return head + `<h4>${t('dockDoneT')}</h4><ul class="dsum">${pts.map(c => `<li>${svg('check', '#7438E3', 14)}<span>${c}</span></li>`).join('')}</ul>`;
-  if (idx < 0) return head + `<h4>${t('dockAll')}</h4><p class="dsub">${t('dockAllSub')}</p><button class="dbtn y wide" data-dcomplete>${svg('bolt', 'currentColor', 16)} ${t('qFinish', { xp: XP_LESSON })}</button>`;
+  const dots = `<div class="fdots">${pts.map((_, i) => `<button class="dt ${st(i) === 'ok' ? 'd' : st(i) === 'review' ? 'r' : ''}${i === idx ? ' c' : ''}" data-ddot="${i}" ${done ? 'disabled' : ''} aria-label="${esc(t('dockPoint', { i: i + 1, n }))}"></button>`).join('')}</div>`;
+  if (done || idx < 0) {
+    if (!done) return head + `<div class="fin-in ready"><small>${t('finReadyT')}</small>${dots}<h3>${t('dockAll')}</h3><p>${t('dockAllSub')}</p><button class="dbtn y wide" data-dcomplete>${svg('bolt', 'currentColor', 16)} ${t('qFinish', { xp: XP_LESSON })}</button></div>`;
+    return head + `<div class="fin-in done${celebrate ? ' celebrate' : ''}"><span class="fin-ok"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-17"/></svg></span>
+      <small>${t('dockDoneT')}</small><h3>${next.label}</h3><p>${t('finDoneBody')}</p>
+      <div class="unl"><span class="unl-lock">${svg('bolt', 'currentColor', 16)}</span><b>+${XP_LESSON} XP</b></div>
+      <a class="dbtn y wide" href="${next.href}">${next.cta}${svg('arrow', 'currentColor', 18)}</a>
+      <ul class="dsum">${pts.map(c => `<li>${svg('check', '#FFD972', 14)}<span>${c}</span></li>`).join('')}</ul></div>`;
+  }
   const ex = S.dockEx && S.dockEx.i === idx ? S.dockEx : null;
   const body = ex
-    ? `<div class="dex"><b>${svg('bulb', '#7438E3', 16)} ${t('exTitle')}</b><div class="rt">${ex.loading ? `<p>${t('exLoading')}</p>` : md(ex.text)}</div>${ex.loading ? '' : sourcesHTML(ex)}</div><div class="dbtns"><button class="dbtn y" data-dok="${idx}"${ex.loading ? ' disabled' : ''}>${t('exNow')}</button></div>`
+    ? `<div class="dex"><b>${svg('bulb', '#FFD972', 16)} ${t('exTitle')}</b><div class="rt">${ex.loading ? `<p>${t('exLoading')}</p>` : md(ex.text)}</div>${ex.loading ? '' : sourcesHTML(ex)}</div><div class="dbtns"><button class="dbtn y" data-dok="${idx}"${ex.loading ? ' disabled' : ''}>${t('exNow')}</button></div>`
     : `<div class="dbtns"><button class="dbtn y" data-dok="${idx}">${svg('check', 'currentColor', 16)} ${t('qOk')}</button><button class="dbtn n" data-dunclear="${idx}">${t('qUnclear')}</button></div>`;
-  return head + `<div class="dpt">${t('dockPoint', { i: idx + 1, n })}</div><h4>${pts[idx]}</h4>${body}<div class="dxp"><span>${t('dockXp', { n })}</span><b>+${XP_LESSON} XP</b></div>`;
+  return head + `<div class="fin-in flow"><div class="frow"><small>${t('dockTitle')}</small><span class="fcount">${t('dockPoint', { i: idx + 1, n })}</span></div>${dots}
+    <h4 class="fq" key="${idx}">${pts[idx]}</h4>${body}<div class="dxp"><span>${t('dockXp', { n })}</span><b>+${XP_LESSON} XP</b></div></div>`;
 }
 const curLesson = () => { const r = currentRoute(); return r.startsWith('lesson-') ? lessonById(+r.slice(7)) : null; };
-const refreshDock = () => { const l = curLesson(), d = $('#dock'); if (l && d) d.innerHTML = dockHTML(l); };
+const refreshDock = () => { const l = curLesson(), d = $('#finale'); if (l && d) d.innerHTML = finaleHTML(l); };
+function refreshLessonChrome() {
+  const l = curLesson(); if (!l) return;
+  const a = $('#pnav'), b = $('#pseg'); if (a) a.innerHTML = partsNav(l); if (b) b.innerHTML = partSeg(l); refreshDock();
+}
 const rerender = () => { const y = scrollY; render(false); scrollTo(0, y); };
 async function setCheck(id, i, status) { S.course = await api(`/api/lessons/${id}/checks/${i}?lang=${encodeURIComponent(S.lang)}`, { method: 'PUT', body: { status } }); }
-async function dockOk(i) { const l = curLesson(); await setCheck(l.id, i, 'ok'); S.dockIdx = null; S.dockEx = null; rerender(); }
+async function showPart(i, { scroll = true } = {}) {
+  const l = curLesson(); if (!l) return; S.partIdx[l.id] = Math.max(0, Math.min(i, l.parts.length - 1));
+  const was = allOpened(l);
+  $('#pbody').innerHTML = partBody(l); $('#pnav').innerHTML = partsNav(l);
+  if (scroll) { const t0 = $('#pnav'); if (t0 && t0.getBoundingClientRect().top < 70) scrollTo({ top: t0.getBoundingClientRect().top + scrollY - 90, behavior: 'smooth' }); }
+  if (!partOpened(l, S.partIdx[l.id])) {
+    try {
+      S.course = await api(`/api/lessons/${l.id}/parts/${S.partIdx[l.id]}/open?lang=${encodeURIComponent(S.lang)}`, { method: 'POST' });
+      const l2 = curLesson(); if (!l2) return;
+      refreshLessonChrome();
+      if (!was && allOpened(l2)) { const f = $('#finale'); f?.classList.remove('unlocking'); void f?.offsetWidth; f?.classList.add('unlocking'); }
+    } catch (err) { console.error(err); }
+  }
+}
+async function dockOk(i) { const l = curLesson(); await setCheck(l.id, i, 'ok'); S.dockIdx = null; S.dockEx = null; refreshLessonChrome(); renderHeader(currentRoute()); }
 async function dockUnclear(i) {
-  const l = curLesson(); await setCheck(l.id, i, 'review'); S.dockEx = { i, loading: true, text: '' }; rerender();
+  const l = curLesson(); await setCheck(l.id, i, 'review'); S.dockEx = { i, loading: true, text: '' }; refreshDock();
   let ex;
   try { const r = await api('/api/assistant', { method: 'POST', body: { mode: 'explain', lang: S.lang, lessonId: l.id, point: l.checkTexts[i].replace(/<[^>]*>/g, '') } }); ex = { i, loading: false, text: r.answer || t('exFallback'), sources: r.sources, helpdesk: null }; }
   catch (err) { ex = { i, loading: false, text: err?.status === 429 ? t('asstRate') : t('exFallback') }; }
@@ -308,8 +388,14 @@ async function dockUnclear(i) {
 }
 async function dockComplete() {
   const l = curLesson(), id = l.id; S.course = await api(`/api/lessons/${id}/complete?lang=${encodeURIComponent(S.lang)}`, { method: 'POST' });
-  confetti(); toast(`${svg('bolt', 'var(--accent)', 16)} ${esc(t('lessonToast', { id, xp: XP_LESSON }))}`);
-  location.hash = id < lessons().length ? 'lesson-' + (id + 1) : 'review'; render(true);
+  S.celebrate = id; confetti(); toast(`${svg('bolt', 'var(--accent)', 16)} ${esc(t('lessonToast', { id, xp: XP_LESSON }))}`);
+  renderHeader(currentRoute()); refreshLessonChrome(); $('#finale')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+async function resetProgress() {
+  if (!confirm(t('resetConfirm'))) return;
+  S.course = await api('/api/reset?lang=' + encodeURIComponent(S.lang), { method: 'POST' });
+  S.partIdx = {}; S.dockIdx = null; S.dockEx = null; S.celebrate = null; S.finalOk = false; S.prevDone = new Set();
+  location.hash = 'home'; render(true); toast(esc(t('resetDone')));
 }
 const dockAct = async fn => { try { await fn(); } catch (err) { toast(esc(t('loadError'))); console.error(err); } };
 function gotoLessons() { const go = () => $('#lessons')?.scrollIntoView({ behavior: 'smooth' }); if (currentRoute() === 'home') go(); else { location.hash = 'home'; setTimeout(go, 120); } }
@@ -373,6 +459,7 @@ function render(scroll) {
   $('#view').innerHTML = r === 'home' ? home() : r === 'review' ? reviewView() : lessonView(lessonById(+r.slice(7)));
   S.prevDone = new Set(lessons().filter(l => l.status === 'done').map(l => l.id));
   updateCalc(); if (scroll) window.scrollTo(0, 0);
+  if (r.startsWith('lesson-')) { const l = lessonById(+r.slice(7)); if (!partOpened(l, S.partIdx[l.id] ?? 0)) showPart(S.partIdx[l.id] ?? 0, { scroll: false }); }
 }
 
 /* ---------- events ---------- */
@@ -388,6 +475,11 @@ document.addEventListener('click', async e => {
     const i = +d.app; S.calc.on.has(i) ? S.calc.on.delete(i) : S.calc.on.add(i); ca.classList.toggle('on'); ca.setAttribute('aria-pressed', S.calc.on.has(i)); return updateCalc(); }
   if (el.closest('#themebtn')) { const m = THEMES[(THEMES.indexOf(themeMode()) + 1) % 3]; LS.set('afs-theme', m); applyTheme(); const nm = t('theme' + { auto: 'Auto', light: 'Light', dark: 'Dark' }[m]); return toast(esc(t('themeToast', { mode: m === 'auto' ? nm.split(' (')[0] + ' · ' + t('theme' + (resolveTheme('auto') === 'dark' ? 'Dark' : 'Light')) : nm }))); }
   const lk = el.closest('[data-locked]'); if (lk) { e.preventDefault(); return toast(esc(t('lockedToast'))); }
+  const pc = el.closest('[data-part]'); if (pc) return dockAct(() => showPart(+pc.dataset.part));
+  if (el.closest('[data-nextpart]')) return dockAct(() => showPart((S.partIdx[curLesson().id] ?? 0) + 1));
+  if (el.closest('[data-prevpart]')) return dockAct(() => showPart((S.partIdx[curLesson().id] ?? 0) - 1));
+  if (el.closest('[data-tocheck]')) { $('#finale')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (el.closest('#resetbtn')) return dockAct(resetProgress);
   const dok = el.closest('[data-dok]'); if (dok) return dockAct(() => dockOk(+dok.dataset.dok));
   const dun = el.closest('[data-dunclear]'); if (dun) return dockAct(() => dockUnclear(+dun.dataset.dunclear));
   const ddot = el.closest('[data-ddot]'); if (ddot) { S.dockIdx = +ddot.dataset.ddot; S.dockEx = null; return refreshDock(); }
@@ -419,7 +511,7 @@ async function start() {
     await loadLang(saved || nav);
     try { await login(); } catch (e) { $('#top').hidden = true; return gate(t('openFromPortal'), t(e.code === 'no_portal' ? 'openFromPortalBody' : 'sessionExpired')); }
     if (!saved && S.user.lang && S.user.lang !== S.lang) await loadLang(S.user.lang);
-    fetch('/api/version', { cache: 'no-store' }).then(r => r.json()).then(v => { $('#build').textContent = `${t('appName')} · ${v.commit}${v.at ? ' · ' + v.at : ''}`; }).catch(() => {});
+    fetch('/api/version', { cache: 'no-store' }).then(r => r.json()).then(v => { $('#build').textContent = `Alaio Fast Start • ${/^\d+$/.test(String(v.version)) ? 'v' + v.version : v.version || 'dev'} • ${v.date || ''}`; }).catch(() => {});
     await loadCourse(); $('#top').hidden = false; mountAssistant(); render(false);
   } catch (e) { console.error(e); $('#boot')?.remove(); gate('Alaio Fast Start', t('loadError')); }
 }

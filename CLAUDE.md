@@ -18,5 +18,8 @@ LMS de onboarding para novos parceiros Alaio (Bitrix24), aberto no partner porta
 ## Variáveis de ambiente (nomes; valores só no ambiente)
 `AUTH_MODE`, `SESSION_SECRET`, `DATA_DIR`, `AI_API_KEY` (hoje a chave pessoal do dono; ideal trocar por chave só com `vibe:ai`), `FAQ_SOURCE_APP_ID`, `FAQ_SOURCE_KEY`.
 
+## Lições
+Cada lição é cortada em partes (`parts` em `content/<idioma>/lessons.json`, com `sec` = índices das seções). O progresso guarda as partes abertas; o check só abre com todas abertas (`lib/course.js`). Administrador (`X-Vibe-User-Role=ADMIN`) tem botão para zerar o próprio progresso (`POST /api/reset`).
+
 ## Pendências conhecidas
 Foto/empresa/nível do parceiro (API a receber); links das lições ainda no FAQ em português (`content/pending-links.md`); lições traduzidas; Inter latin-ext, Google Sans Flex e Noto Sans locais; logo "alaio Partners" em SVG; rosto do Axis em alta resolução.

@@ -328,6 +328,62 @@
    "I know where to find customer success stories for my pitch.",
    "I know who my regional manager is.",
    "I know my partner discount unlocks when I finish this course."
+  ],
+  "parts": [
+   {
+    "t": "Why Alaio, why now",
+    "d": "The opportunity, and the new name",
+    "sec": [
+     0,
+     1
+    ],
+    "vis": "photo:community"
+   },
+   {
+    "t": "Alaio in numbers",
+    "d": "Where we are and how we got here",
+    "sec": [
+     2,
+     3,
+     4
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "Who trusts us",
+    "d": "Organizations of every size, and what clients say",
+    "sec": [
+     5,
+     6
+    ],
+    "vis": "photo:people-badges"
+   },
+   {
+    "t": "How you earn, how we work",
+    "d": "Your revenue sources and our deal",
+    "sec": [
+     7,
+     8
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "Partners like you",
+    "d": "Stories from partners who started where you are",
+    "sec": [
+     9
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "Your team and your path",
+    "d": "Who supports you, and your journey from today",
+    "sec": [
+     10,
+     11
+    ],
+    "vis": "photo:joao"
+   }
   ]
  },
  {
@@ -502,6 +558,44 @@
   "checks": [
    "I can explain in a few sentences why the platform replaces several tools.",
    "I understand the two plan lines, Essentials and Vibe+, and what Vibecode adds."
+  ],
+  "parts": [
+   {
+    "t": "The pitch",
+    "d": "One sentence that opens conversations",
+    "sec": [
+     0
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "Plans and savings",
+    "d": "Two plan lines, and the savings calculator",
+    "sec": [
+     1,
+     2
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "What’s inside, what sells",
+    "d": "The product and the arguments that work",
+    "sec": [
+     3,
+     4
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "Vibecode, Cloud and clients",
+    "d": "The new conversation, and who to sell to",
+    "sec": [
+     5,
+     6,
+     7
+    ],
+    "vis": "motif"
+   }
   ]
  },
  {
@@ -685,6 +779,43 @@
    "I’m aware I can’t sell below the official price.",
    "I’m aware I get no commission if the client buys directly.",
    "I’m aware of the trademark, marketing and territory rules."
+  ],
+  "parts": [
+   {
+    "t": "The one-tier model",
+    "d": "How the money flows",
+    "sec": [
+     0
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "Levels and benefits",
+    "d": "From Bronze to Platinum",
+    "sec": [
+     1
+    ],
+    "vis": "levels"
+   },
+   {
+    "t": "Protected commission, rules",
+    "d": "Linked clients and the rules you can’t break",
+    "sec": [
+     2,
+     3
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "Brand, territories, ethics",
+    "d": "Using the brand, where you can sell, and consequences",
+    "sec": [
+     4,
+     5,
+     6
+    ],
+    "vis": "motif"
+   }
   ]
  },
  {
@@ -961,6 +1092,46 @@
    "I know purchases must be registered to the end client’s account.",
    "I’m aware there are no refunds.",
    "I know how to work Vendor Leads and when to close them."
+  ],
+  "parts": [
+   {
+    "t": "Before your first sale",
+    "d": "What to prepare, and your first Cloud sale step by step",
+    "sec": [
+     0,
+     1
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "Your discount",
+    "d": "Cart versus checkout, and when it doesn’t show",
+    "sec": [
+     2,
+     3
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "On-premise, policies, after the sale",
+    "d": "The rest of the sales cycle",
+    "sec": [
+     4,
+     5,
+     6
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "Vendor Leads and the Partner App",
+    "d": "Leads from Alaio, and when something goes wrong",
+    "sec": [
+     7,
+     8,
+     9
+    ],
+    "vis": "motif"
+   }
   ]
  },
  {
@@ -1238,6 +1409,51 @@
    "I know the difference between the Partner FAQ and the Helpdesk.",
    "I know where to find help before reaching out to my manager.",
    "I have my plan for week one."
+  ],
+  "parts": [
+   {
+    "t": "Week one",
+    "d": "Your checklist and your Partner Portal profile",
+    "sec": [
+     0,
+     1
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "Your first 90 days",
+    "d": "The plan, stage by stage",
+    "sec": [
+     3
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "Where to get help",
+    "d": "FAQ or Helpdesk, and who to ask",
+    "sec": [
+     2,
+     4
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "Mentors and staying in the loop",
+    "d": "Mentors, ATP partners and news",
+    "sec": [
+     5,
+     6
+    ],
+    "vis": "motif"
+   },
+   {
+    "t": "What’s next",
+    "d": "The Alaio Partner Growth Course",
+    "sec": [
+     7
+    ],
+    "vis": "motif"
+   }
   ]
  }
 ]

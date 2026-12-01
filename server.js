@@ -43,7 +43,7 @@ export function createApp(opts = {}) {
     res.set('Referrer-Policy', 'no-referrer');
     next();
   });
-  let build = { commit: 'dev', at: '' }; try { build = JSON.parse(readFileSync(path.join(here, 'BUILD'), 'utf8')); } catch {}
+  const today = new Date(); let build = { commit: 'dev', version: 'dev', date: `${String(today.getDate()).padStart(2, '0')}/${String(today.getMonth() + 1).padStart(2, '0')}/${today.getFullYear()}` }; try { build = { ...build, ...JSON.parse(readFileSync(path.join(here, 'BUILD'), 'utf8')) }; } catch {}
   app.get('/healthz', (_q, r) => r.json({ ok: true }));
   app.get('/api/version', (_q, r) => { r.set('Cache-Control', 'no-store'); r.json(build); });
 
@@ -73,8 +73,9 @@ export function createApp(opts = {}) {
         id: l.id, short: l.short, title: l.title, min: l.min, img: l.img, objective: l.objective,
         status: course.lessonStatus(state, l.id),
         checks: state.lessons[l.id]?.checks || {},
+        opened: course.openedParts(state, l.id),
         // Locked lessons expose only the outline, never the body.
-        ...(course.isUnlocked(state, l.id) ? { sections: l.sections, resources: l.resources, checkTexts: l.checks } : {})
+        ...(course.isUnlocked(state, l.id) ? { sections: l.sections, resources: l.resources, checkTexts: l.checks, parts: l.parts || [{ t: l.short, d: '', sec: l.sections.map((_, i) => i), vis: 'motif' }] } : {})
       })),
       confirmed: state.confirmed,
       xp: course.xp(state), xpMax: lessons.length * course.XP_LESSON + course.XP_FINAL
@@ -102,6 +103,12 @@ export function createApp(opts = {}) {
   });
   app.put('/api/lessons/:id/checks/:index', needUser, mutate((s, lessons, req) =>
     course.setCheck(s, lessons, +req.params.id, +req.params.index, req.body?.status)));
+  app.post('/api/lessons/:id/parts/:index/open', needUser, mutate((s, lessons, req) =>
+    course.openPart(s, lessons, +req.params.id, +req.params.index)));
+  app.post('/api/reset', needUser, (req, res, next) => {            // test helper: administrators reset only their own progress
+    if (req.user.role !== 'ADMIN') return res.status(403).json({ error: 'admin_only' });
+    next();
+  }, mutate(() => course.emptyState()));
   app.post('/api/lessons/:id/complete', needUser, mutate((s, lessons, req) =>
     course.completeLesson(s, lessons, +req.params.id)));
   app.post('/api/confirm', needUser, mutate((s, lessons) => course.confirmFinal(s, lessons)));
