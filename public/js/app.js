@@ -251,6 +251,23 @@ function reviewView() {
   <div class="lbody one"><div class="lcol"><div class="card stack"><h3>${t('revRules')}</h3><ol class="rules">${S.ui.RULES.map(r => `<li>${r}</li>`).join('')}</ol></div>${action}</div></div>`;
 }
 
+/* ---------- safe rich text for AI answers (escape first, then a small markdown subset) ---------- */
+function md(src) {
+  const inl = x => x.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*\w])\*(?![\s*])(.+?)(?<![\s*])\*(?!\*)/g, '$1<em>$2</em>');
+  const out = []; let list = null, para = [];
+  const flushP = () => { if (para.length) { out.push('<p>' + inl(para.join('<br>')) + '</p>'); para = []; } };
+  const flushL = () => { if (list) { out.push(`<${list.t}>${list.items.map(i => `<li>${inl(i)}</li>`).join('')}</${list.t}>`); list = null; } };
+  for (const raw of esc(String(src || '')).replace(/\r/g, '').split('\n')) {
+    const line = raw.trim(), ul = /^[-*•]\s+(.*)$/.exec(line), ol = /^\d+[.)]\s+(.*)$/.exec(line), h = /^#{1,4}\s+(.*)$/.exec(line);
+    if (!line) { flushP(); flushL(); continue; }
+    if (ul || ol) { flushP(); const t = ul ? 'ul' : 'ol'; if (list && list.t !== t) flushL(); (list ??= { t, items: [] }).items.push((ul || ol)[1]); continue; }
+    flushL();
+    if (h) { flushP(); out.push('<p><strong>' + inl(h[1]) + '</strong></p>'); continue; }
+    para.push(line);
+  }
+  flushP(); flushL(); return out.join('');
+}
+
 /* ---------- assistant answers: summary + links to the full articles + Helpdesk ---------- */
 const safeUrl = u => (/^https:\/\//.test(String(u)) ? String(u) : '#');
 const alink = (u, label) => `<a class="alink" href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${svg('ext', 'currentColor', 13)}<span>${esc(label)}</span></a>`;
@@ -273,7 +290,7 @@ function dockHTML(l) {
   if (idx < 0) return head + `<h4>${t('dockAll')}</h4><p class="dsub">${t('dockAllSub')}</p><button class="dbtn y wide" data-dcomplete>${svg('bolt', 'currentColor', 16)} ${t('qFinish', { xp: XP_LESSON })}</button>`;
   const ex = S.dockEx && S.dockEx.i === idx ? S.dockEx : null;
   const body = ex
-    ? `<div class="dex"><b>${svg('bulb', '#7438E3', 16)} ${t('exTitle')}</b><p>${ex.loading ? t('exLoading') : esc(ex.text)}</p>${ex.loading ? '' : sourcesHTML(ex)}</div><div class="dbtns"><button class="dbtn y" data-dok="${idx}"${ex.loading ? ' disabled' : ''}>${t('exNow')}</button></div>`
+    ? `<div class="dex"><b>${svg('bulb', '#7438E3', 16)} ${t('exTitle')}</b><div class="rt">${ex.loading ? `<p>${t('exLoading')}</p>` : md(ex.text)}</div>${ex.loading ? '' : sourcesHTML(ex)}</div><div class="dbtns"><button class="dbtn y" data-dok="${idx}"${ex.loading ? ' disabled' : ''}>${t('exNow')}</button></div>`
     : `<div class="dbtns"><button class="dbtn y" data-dok="${idx}">${svg('check', 'currentColor', 16)} ${t('qOk')}</button><button class="dbtn n" data-dunclear="${idx}">${t('qUnclear')}</button></div>`;
   return head + `<div class="dpt">${t('dockPoint', { i: idx + 1, n })}</div><h4>${pts[idx]}</h4>${body}<div class="dxp"><span>${t('dockXp', { n })}</span><b>+${XP_LESSON} XP</b></div>`;
 }
@@ -298,31 +315,26 @@ const dockAct = async fn => { try { await fn(); } catch (err) { toast(esc(t('loa
 function gotoLessons() { const go = () => $('#lessons')?.scrollIntoView({ behavior: 'smooth' }); if (currentRoute() === 'home') go(); else { location.hash = 'home'; setTimeout(go, 120); } }
 
 /* ---------- AI assistant: answers from the Partner FAQ ---------- */
+const AXIS = '/assets/brand/axis-face.png';
+const botAv = () => `<span class="aav bot"><img src="${AXIS}" alt=""></span>`;
+const meAv = () => { const ph = safePhoto(S.user.photo); return `<span class="aav me">${ph ? `<img src="${esc(ph)}" alt="" referrerpolicy="no-referrer">` : esc(initials(S.user.name))}</span>`; };
 function mountAssistant() {
   S.chat = [];
   $('#asst-root').innerHTML = `<button class="fab" id="fab" aria-label="${esc(t('asstOpen'))}">${svg('spark', 'currentColor', 18)}<span>${t('asstTitle')}</span></button>
-  <section class="apanel" id="apanel" hidden aria-label="${esc(t('asstTitle'))}"><div class="ahead"><span>${t('asstTitle')}</span><button id="aclose" aria-label="${esc(t('asstClose'))}">×</button></div>
-  <div class="amsgs" id="amsgs"><div class="amsg ai">${esc(t('asstHint'))}</div></div>
-  ${S.user.role === 'ADMIN' ? '<div class="afaq" id="afaq"></div>' : ''}
-  <form class="aform" id="aform"><input id="ain" autocomplete="off" maxlength="500" placeholder="${esc(t('asstPlaceholder'))}" aria-label="${esc(t('asstPlaceholder'))}"><button class="btn primary" type="submit">${t('asstSend')}</button></form></section>`;
+  <section class="apanel" id="apanel" hidden aria-label="${esc(t('asstTitle'))}"><div class="ahead"><span class="atitle">${botAv()}<b>${t('asstTitle')}</b></span><button id="aclose" aria-label="${esc(t('asstClose'))}">×</button></div>
+  <div class="amsgs" id="amsgs"><div class="arow ai">${botAv()}<div class="amsg ai rt"><p>${esc(t('asstHint'))}</p></div></div></div>
+  <form class="aform" id="aform"><textarea id="ain" rows="1" maxlength="500" placeholder="${esc(t('asstPlaceholder'))}" aria-label="${esc(t('asstPlaceholder'))}"></textarea><button class="btn primary" type="submit">${t('asstSend')}</button></form></section>`;
 }
-let faqPoll;
-async function refreshFaqStatus() {
-  const box = $('#afaq'); if (!box) return;
-  try {
-    const st = await api('/api/faq/status'), total = Object.values(st.langs).reduce((a, x) => a + (x?.total || 0), 0);
-    box.innerHTML = `<span>${st.syncing ? t('asstUpdating') : total ? esc(t('asstFaq', { n: total })) : t('asstFaqNone')}</span>${st.configured ? `<button type="button" id="faqsync"${st.syncing ? ' disabled' : ''}>${t('asstUpdate')}</button>` : ''}`;
-    clearTimeout(faqPoll); if (st.syncing) faqPoll = setTimeout(refreshFaqStatus, 4000);
-  } catch { box.textContent = ''; }
-}
+const growInput = el => { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 160) + 'px'; };
 async function askAssistant(text) {
-  const box = $('#amsgs'), add = (c, x) => { const d = document.createElement('div'); d.className = 'amsg ' + c; d.textContent = x; box.appendChild(d); box.scrollTop = box.scrollHeight; return d; };
-  add('me', text); const wait = add('ai', t('exLoading')); const r0 = currentRoute(); const lid = r0.startsWith('lesson-') ? +r0.slice(7) : null;
+  const box = $('#amsgs');
+  const add = (who, html) => { const row = document.createElement('div'); row.className = 'arow ' + who; row.innerHTML = (who === 'ai' ? botAv() : '') + `<div class="amsg ${who} rt">${html}</div>` + (who === 'me' ? meAv() : ''); box.appendChild(row); box.scrollTop = box.scrollHeight; return row.querySelector('.amsg'); };
+  add('me', `<p>${esc(text).replace(/\n/g, '<br>')}</p>`); const wait = add('ai', `<p class="typing">${esc(t('exLoading'))}</p>`); const r0 = currentRoute(); const lid = r0.startsWith('lesson-') ? +r0.slice(7) : null;
   try {
     const r = await api('/api/assistant', { method: 'POST', body: { mode: 'ask', message: text, lang: S.lang, lessonId: lid, history: S.chat.slice(-6) } });
-    wait.textContent = r.answer || t('asstFailed'); const src = sourcesHTML(r); if (src) wait.insertAdjacentHTML('beforeend', src);
+    wait.innerHTML = md(r.answer || t('asstFailed')) + sourcesHTML(r);
     S.chat.push({ role: 'user', content: text }, { role: 'assistant', content: r.answer || '' }); S.chat = S.chat.slice(-8);
-  } catch (err) { wait.textContent = askFailText(err); }
+  } catch (err) { wait.innerHTML = `<p>${esc(askFailText(err))}</p>`; }
   box.scrollTop = box.scrollHeight;
 }
 
@@ -361,14 +373,15 @@ document.addEventListener('click', async e => {
   if (el.closest('[data-dcomplete]')) return dockAct(dockComplete);
   if (el.closest('[data-nav="lessons"]')) { e.preventDefault(); return gotoLessons(); }
   const go = el.closest('[data-go]'); if (go) { location.hash = go.dataset.go; return; }
-  if (el.closest('#fab')) { const p = $('#apanel'); p.hidden = !p.hidden; if (!p.hidden) { $('#ain').focus(); refreshFaqStatus(); } return; }
-  if (el.id === 'faqsync') { try { await api('/api/faq/sync', { method: 'POST', body: {} }); } catch {} return refreshFaqStatus(); }
+  if (el.closest('#fab')) { const p = $('#apanel'); p.hidden = !p.hidden; if (!p.hidden) $('#ain').focus(); return; }
   if (el.closest('#aclose')) { $('#apanel').hidden = true; return; }
   if (el.id === 'confirm') {
     try { S.course = await api('/api/confirm?lang=' + encodeURIComponent(S.lang), { method: 'POST' }); render(false); confetti(); toast(`${svg('trophy', 'var(--warning)', 16)} ${esc(t('rewardToast', { xp: XP_FINAL }))}`); } catch (err) { toast(esc(t('loadError'))); }
   }
 });
-document.addEventListener('submit', e => { if (e.target.id === 'aform') { e.preventDefault(); const i = $('#ain'), v = i.value.trim(); if (v) { i.value = ''; askAssistant(v); } } });
+document.addEventListener('submit', e => { if (e.target.id === 'aform') { e.preventDefault(); const i = $('#ain'), v = i.value.trim(); if (v) { i.value = ''; growInput(i); askAssistant(v); } } });
+document.addEventListener('input', e => { if (e.target.id === 'ain') growInput(e.target); });
+document.addEventListener('keydown', e => { if (e.target.id === 'ain' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#aform').requestSubmit(); } });
 document.addEventListener('change', async e => {
   const id = e.target.id;
   if (id === 'region') { S.region = e.target.value; LS.set('afs-region', S.region); const y = scrollY; render(false); scrollTo(0, y); }
