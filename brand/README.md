@@ -91,6 +91,14 @@ Banners: pessoas reais, emoções naturais, fundo liso ou padrão, retrato grand
 - **`dots-data-viz`:** fundo escuro; número enorme em Friendly Purple e texto branco. Dado mostrado como **bolinhas de tamanhos variados**: roxo = usa, amarelo = não usa; legenda pequena. O pontilhado do fundo usa o sinal em miniatura.
 - Regras que se repetem: cantos grandes e formas de "aba/balão" que se encaixam; gradiente dentro do texto só em fundo escuro; no máximo duas cores de dado; foto com UI sobreposta; cursores e avatares redondos dão a ideia de colaboração.
 
+### Lote 4 (`reference/examples/`)
+- **`dark-thank-you-orbit`:** fundo Midnight Ink com pontilhado e brilho de degradê só na borda direita. Título gigante branco em Google Sans Flex. Balão violeta com o endereço e seta em círculo **amarelo**. Círculo branco com "+" (borrado nas bordas) como botão central, órbita em linha fina e avatares redondos com borda colorida; rótulo "Become a partner" em pílula Midnight Ink com cursor.
+- **`dark-headline-yellow-photo`:** título em duas linhas, **primeira branca e segunda em Honey Yellow**. Texto de apoio em Inter branco. Foto com cantos muito arredondados, sobreposta por **cartões de interface** (rosa claro com ícone vermelho; menu roxo escuro em pílulas). Logo "alaio Partners" no canto, sem cápsula, em fundo Midnight Ink.
+- **`story-avatar-plus`:** formato vertical (story). Foto redonda com fundo violeta + círculo **amarelo com "+"** lado a lado (convite a participar), título branco curto, logo embaixo.
+- **`violet-community-photo`:** fundo **Creative Violet** com a palavra "alaio" gigante em violeta mais claro, atrás de uma foto de grupo recortada, com roupas nas cores da marca. Etiqueta branca "Business Community" com ícone, e um selo laranja (cor HR) com ícone.
+- **`partner-cards-find`:** vertical. Quatro cartões inclinados com foto, fundo de cor da marca (violeta, azul, amarelo, rosa), nome e cidade com bandeira, e título "Find a partner in your language". Logo embaixo.
+- Regras que se repetem: em fundo escuro o logo "alaio Partners" vai **sem cápsula**; segunda linha do título pode ser amarela; formas redondas (círculo com "+") para convidar; fotos de pessoas reais, sorrindo, com cores da marca na roupa e fundo liso de cor da marca; pontilhado do sinal em Midnight Ink.
+
 ## Páginas ainda marcadas "em breve" no brandbook
 Geral, Copywriting, Motion design.
 
