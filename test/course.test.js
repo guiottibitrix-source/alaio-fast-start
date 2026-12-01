@@ -35,5 +35,5 @@ test('reopening a done lesson check revokes completion', () => {
   assert.equal(s.lessons[1].done, false);
 });
 test('language fallback', () => {
-  assert.equal(pickLang('pt'), 'pt-BR'); assert.equal(pickLang('fr-CA'), 'fr'); assert.equal(pickLang('xx'), 'en');
+  assert.equal(pickLang('pt'), 'pt-BR'); assert.equal(pickLang('pt-PT'), 'pt-BR'); assert.equal(pickLang('de-AT'), 'de'); assert.equal(pickLang('fr-CA'), 'en'); assert.equal(pickLang('xx'), 'en');
 });
