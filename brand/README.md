@@ -133,7 +133,7 @@ Banners: pessoas reais, emoções naturais, fundo liso ou padrão, retrato grand
 
 ### Lote 11 (salvo em `badges/`): selos quadrados completos e ícones
 - **`square-platinum.png`** e **`square-training-provider.png`:** completam o conjunto quadrado (Bronze, Silver, Gold, Platinum e Training Provider). O Platinum tem borda lavanda; o Training Provider tem borda violeta e o texto "Authorized Training Provider".
-- **`icon-bronze|silver|gold.png`:** versão **só ícone** (sem texto): cartão branco de borda na cor do nível com o sinal do alaio. Servem para espaços minúsculos (avatar, lista, ao lado do nome).
+- **`icon-bronze|silver|gold.png`:** versão **só ícone** (sem texto): cartão branco de borda na cor do nível com o sinal do alaio. Servem para espaços minúsculos (avatar, lista, ao lado do nome). **Faltam os arquivos** `icon-platinum` (borda lavanda) e `icon-training-provider` (borda violeta): vistos na conversa, mas não chegaram ao ambiente; reenviar como anexo.
 
 ## Páginas ainda marcadas "em breve" no brandbook
 Geral, Copywriting, Motion design.
