@@ -331,3 +331,8 @@ html[data-theme="dark"] .pc.cur{background:#fff;border-color:#fff;color:#251E49}
 .pc .pst{background:#251E49;color:#fff}.pc.cur .pst{background:#FFD972;color:#251E49}
 html[data-theme="dark"] .pc.cur .pst{background:#251E49;color:#fff}
 html[data-theme="dark"] .pvis.photo{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 24px 50px rgba(0,0,0,.35)}
+
+/* images alternate sides: block 1 right, block 2 left, and so on */
+.card.flip .secaside{float:left;margin:-4px 28px 14px 0}
+.phead:not(:has(.pvis)){grid-template-columns:1fr}
+@media (max-width:900px){.card.flip .secaside{float:none;margin:6px auto 14px}}

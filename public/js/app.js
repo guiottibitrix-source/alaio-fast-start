@@ -128,7 +128,7 @@ function teamHTML() {
     : infoBox(t('managerTbdT'), t('managerTbd', { region: rn })).replace('margin-top:0', 'margin-top:0;margin-bottom:14px');
   return regionSel() + feat + `<div class="tgrid">${rest.map(m => `<div class="tm"><img src="${img(m.img)}" alt=""><div><div class="tn">${esc(m.n)}</div><div class="tr">${esc(m.r)}${m.reg ? ' · ' + esc(m.reg) : ''}</div><p>${m.d}</p>${contactsHTML(m)}</div></div>`).join('')}</div>`;
 }
-function sectionHTML(s) {
+function sectionHTML(s, pos = 0) {
   let b = ''; const FIG = S.shared.FIG;
   (s.text || []).forEach(x => { b += `<p class="body">${x}</p>`; });
   if (s.gc) b += `<div class="gcm">${s.gc.map(([n, ti, sub, x, r]) => `<div class="gm"><span class="stage-pill pill-violet">${t('module', { n })}</span><div class="gt">${ti}</div><div class="gs">${sub}</div><p>${x}</p><div class="gr">${svg('check', 'var(--accent)', 13)} ${r}</div></div>`).join('')}</div>`;
@@ -151,7 +151,7 @@ function sectionHTML(s) {
   if (s.regionNote && s.regionNote[S.region]) { const c = s.regionNote[S.region]; b += `<div class="callout info"><span class="ci">${svg('info', 'var(--info)')}</span><div><b>${c.t} <span class="stage-pill pill-muted">${t('regionOnly', { region: S.ui.REGIONS[S.region] })}</span></b><span>${c.x}</span></div></div>`; }
   if (s.callout) { const c = s.callout; const ic = c.k === 'tip' ? svg('bulb', 'var(--accent)') : c.k === 'warn' ? svg('alert', 'var(--danger)') : svg('info', 'var(--info)'); b += `<div class="callout ${c.k}"><span class="ci">${ic}</span><div><b>${c.t}</b><span>${c.x}</span></div></div>`; }
   const aside = s.aside === 'allinone' ? `<div class="secaside">${allInOneHTML()}</div>` : s.img ? `<div class="secaside small"><img class="secimg" src="${partImg(s.img)}" alt="${esc(s.h)}" loading="lazy"></div>` : '';
-  return `<div class="card${s.w === 'full' ? ' full' : ''}"><h3>${s.h}</h3>${aside}${b}</div>`;
+  return `<div class="card${s.w === 'full' ? ' full' : ''}${pos % 2 ? ' flip' : ''}"><h3>${s.h}</h3>${aside}${b}</div>`;
 }
 const resourcesHTML = l => `<div class="card stack"><h3>${t('resources')}</h3><p class="caption">${t('resourcesCap')}</p><div class="resources">${(l.resources || []).map(r => `<a class="res" href="${esc(r.u)}" target="_blank" rel="noopener"><span class="ri">${svg(RICON[r.k] || 'globe', '#fff', 18)}</span><div><div class="rt">${r.t} <span class="stage-pill ${KIND[r.k] || 'pill-muted'}">${esc(r.k)}</span></div><div class="rd">${r.d}</div><div class="ru">${esc(r.u.replace(/^mailto:/, '').replace(/^https?:\/\//, ''))}</div></div></a>`).join('')}</div></div>`;
 
@@ -338,6 +338,7 @@ function allInOneHTML() {
     <span class="aio-core"><img src="/assets/brand/logo-horizontal-gradient-dark.svg" alt="alaio"></span></div>`;
 }
 function partVisual(p, l) {
+  if (p.vis === 'none') return '';
   if (p.vis === 'allinone') return allInOneHTML();
   const v = p.vis || 'motif';
   if (v.startsWith('photo:')) return `<img class="pvis photo" src="${partImg(v.slice(6))}" alt="" loading="lazy">`;
@@ -349,7 +350,7 @@ function partBody(l) {
   const prev = i > 0 ? `<button class="btn ghost" data-prevpart>${t('prevPart')}</button>` : '<span></span>';
   const next = last ? `<button class="btn primary" data-tocheck>${svg('check', 'currentColor', 16)} ${t('toCheck')}</button>` : `<button class="btn primary" data-nextpart>${t('nextPart')} ${svg('arrow', 'currentColor', 16)}</button>`;
   return `<div class="phead" key="${i}"><div class="pht"><span class="pnum">${pad2(i + 1)}.</span><span class="ptag">${t('partOf', { n: i + 1, total: l.parts.length })}</span><h2>${esc(p.t)}<i class="pdot"></i></h2><p>${esc(p.d || '')}</p></div>${partVisual(p, l)}</div>
-  <div class="grid cols-2 psecs">${p.sec.map(k => sectionHTML(l.sections[k])).join('')}</div>${last ? resourcesHTML(l) : ''}
+  <div class="grid cols-2 psecs">${p.sec.map((k, j) => sectionHTML(l.sections[k], j)).join('')}</div>${last ? resourcesHTML(l) : ''}
   <div class="pfoot">${prev}${next}</div>`;
 }
 function lessonView(l) {
