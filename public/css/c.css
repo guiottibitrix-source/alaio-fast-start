@@ -246,11 +246,11 @@ html:not([data-theme="dark"]) .fin-in.locked{--text-1:#251E49;--text-2:rgba(37,3
 
 /* level badge in the "Your level" tile: neon only after the course is finished */
 .lvwrap{position:relative;display:inline-block;align-self:flex-start;margin:auto 0 4px;--mx:0;--my:0}
-.lvimg{position:relative;z-index:1;display:block;width:min(100%,238px);height:auto;border-radius:12px;transition:transform .3s cubic-bezier(.2,.9,.3,1),opacity .4s,filter .4s}
+.lvimg{position:relative;z-index:1;display:block;width:216px;max-width:100%;height:auto;border-radius:12px;transition:opacity .4s,filter .4s,box-shadow .3s}
 .lvwrap .glow{position:absolute;inset:-20px -28px;border-radius:40px;background:radial-gradient(closest-side,rgba(240,165,100,1),rgba(255,153,0,.55) 55%,transparent 100%);filter:blur(14px);opacity:0;transform:translate(calc(var(--mx)*14px),calc(var(--my)*10px));transition:opacity .4s,transform .25s}
 .lvwrap.earned .glow{opacity:.85;animation:neon 3.4s ease-in-out infinite}
 @keyframes neon{0%,100%{opacity:.7;inset:-16px -24px}50%{opacity:1;inset:-24px -34px}}
-.lvwrap.earned:hover .lvimg{transform:scale(1.05) translate(calc(var(--mx)*4px),calc(var(--my)*3px))}
+.lvwrap.earned:hover .lvimg{box-shadow:0 0 0 1.5px rgba(255,200,150,.7),0 8px 22px rgba(227,154,98,.45)}
 .lvwrap.earned:hover .glow{opacity:1}
 .lvwrap.locked .lvimg{opacity:.42;filter:grayscale(.6) saturate(.7)}
 .lvlock{position:absolute;z-index:2;right:-8px;top:-8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(4px)}
