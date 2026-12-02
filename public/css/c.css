@@ -219,9 +219,7 @@ html:not([data-theme="dark"]) .fin-in.locked{--text-1:#251E49;--text-2:rgba(37,3
 /* v3: congratulation card, level tile, journey list, badges */
 .tile b.lv img{border-radius:0;background:none;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
 .tile.t-ink{padding:16px 24px 14px}
-.spot.congrats .num{display:grid;place-items:center;right:20px;top:-6px;width:230px;height:230px;font:inherit;color:rgba(255,255,255,.55)}
 .spot.congrats .go{background:#251E49}
-.spot.congrats h2{margin-top:150px}
 .two{align-items:stretch}.two>div{display:flex;flex-direction:column}.two>div>*{flex:1}
 .jpanel{display:flex;flex-direction:column}
 .jlist{flex:1;display:flex;flex-direction:column;gap:12px}
