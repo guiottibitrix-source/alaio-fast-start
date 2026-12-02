@@ -311,7 +311,7 @@ button.bdg:hover{transform:translateY(-3px)}
 .secimg{border-radius:18px}
 
 .secaside{float:right;width:410px;margin:-4px 0 14px 28px}
-.secaside.small{width:330px;margin-top:0}
+.secaside.small{width:210px;margin-top:0}
 .secaside .pvis.aio{width:100%}
 .secaside .aio-pill{font-size:12.5px;padding:7px 13px}.secaside .aio-core{width:104px;height:104px}.secaside .aio-core img{width:78px}
 .card .body,.card ul.points,.card .callout{max-width:none}
