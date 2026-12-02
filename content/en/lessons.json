@@ -41,7 +41,8 @@
      "k": "tip",
      "t": "Talking to clients who know Bitrix24?",
      "x": "During the transition, say “Alaio, formerly Bitrix24”. It reassures clients that the product and their data are the same, only the name is new."
-    }
+    },
+    "img": "transition"
    },
    {
     "h": "Alaio in numbers",
@@ -337,7 +338,7 @@
      0,
      1
     ],
-    "vis": "photo:community"
+    "vis": "allinone"
    },
    {
     "t": "Alaio in numbers",

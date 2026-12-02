@@ -150,7 +150,8 @@ function sectionHTML(s) {
   if (s.stories) b += `<div class="stories">${s.stories.map(x => `<div class="story"><div class="story-head"><img src="${img(x.img)}" alt=""><div><div class="n">${x.n}</div><div class="w">${x.w}</div></div></div><p>${x.p}</p><div class="lesson">${x.l}</div></div>`).join('')}</div>`;
   if (s.regionNote && s.regionNote[S.region]) { const c = s.regionNote[S.region]; b += `<div class="callout info"><span class="ci">${svg('info', 'var(--info)')}</span><div><b>${c.t} <span class="stage-pill pill-muted">${t('regionOnly', { region: S.ui.REGIONS[S.region] })}</span></b><span>${c.x}</span></div></div>`; }
   if (s.callout) { const c = s.callout; const ic = c.k === 'tip' ? svg('bulb', 'var(--accent)') : c.k === 'warn' ? svg('alert', 'var(--danger)') : svg('info', 'var(--info)'); b += `<div class="callout ${c.k}"><span class="ci">${ic}</span><div><b>${c.t}</b><span>${c.x}</span></div></div>`; }
-  return `<div class="card${s.w === 'full' ? ' full' : ''}"><h3>${s.h}</h3>${b}</div>`;
+  const hero = s.img ? `<img class="secimg" src="/assets/parts/${esc(s.img)}.webp" alt="${esc(s.h)}" loading="lazy">` : '';
+  return `<div class="card${s.w === 'full' ? ' full' : ''}"><h3>${s.h}</h3>${hero}${b}</div>`;
 }
 const resourcesHTML = l => `<div class="card stack"><h3>${t('resources')}</h3><p class="caption">${t('resourcesCap')}</p><div class="resources">${(l.resources || []).map(r => `<a class="res" href="${esc(r.u)}" target="_blank" rel="noopener"><span class="ri">${svg(RICON[r.k] || 'globe', '#fff', 18)}</span><div><div class="rt">${r.t} <span class="stage-pill ${KIND[r.k] || 'pill-muted'}">${esc(r.k)}</span></div><div class="rd">${r.d}</div><div class="ru">${esc(r.u.replace(/^mailto:/, '').replace(/^https?:\/\//, ''))}</div></div></a>`).join('')}</div></div>`;
 
@@ -328,7 +329,16 @@ function linksLine(l) {
 function partSeg(l) {
   return `<div class="seg pseg" role="img" aria-label="${esc(t('partsOpened', { a: (l.read || []).length, b: l.parts.length }))}">${l.parts.map((_, i) => `<i class="${partOpened(l, i) ? 'd' : ''}"></i>`).join('')}</div><div class="segl"><span>${t('partsOpened', { a: (l.read || []).length, b: l.parts.length })}</span></div>${linksLine(l)}`;
 }
+const AIO = [['CRM', '#5869EE', '#fff'], ['Tasks', '#EE5EA0', '#251E49'], ['Collaboration', '#FF7073', '#251E49'], ['AI Assistants', '#A677FC', '#251E49'], ['HR & Automation', '#FF9900', '#251E49'], ['E-commerce', '#FFC800', '#251E49']];
+function allInOneHTML() {
+  const pos = [[14, 14], [8, 44], [14, 74], [64, 14], [70, 44], [64, 74]];   // left column, right column (percent)
+  return `<div class="pvis aio" role="img" aria-label="Alaio: CRM, Tasks, Collaboration, AI Assistants, HR & Automation, E-commerce in one platform">
+    <svg class="aio-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${pos.map(([x, y], i) => `<path d="M${x < 50 ? x + 22 : x} ${y + 6} C ${x < 50 ? 44 : 56} ${y + 6}, ${x < 50 ? 44 : 56} 50, 50 50" />`).join('')}</svg>
+    ${AIO.map(([n, c, f], i) => `<span class="aio-pill" style="left:${pos[i][0]}%;top:${pos[i][1]}%;background:${c};color:${f};animation-delay:${i * .12}s">${n}</span>`).join('')}
+    <span class="aio-core"><img src="/assets/brand/logo-horizontal-gradient-dark.svg" alt="alaio"></span></div>`;
+}
 function partVisual(p, l) {
+  if (p.vis === 'allinone') return allInOneHTML();
   const v = p.vis || 'motif';
   if (v.startsWith('photo:')) return `<img class="pvis photo" src="/assets/parts/${esc(v.slice(6))}.webp" alt="" loading="lazy">`;
   if (v === 'levels') return `<div class="pvis lv"><b>${t('visLevels')}</b><div>${['bronze', 'silver', 'gold', 'platinum'].map(k => `<img src="/assets/badges/square-${k}.png" alt="${k}" width="76" height="76">`).join('')}</div></div>`;
@@ -347,10 +357,10 @@ function lessonView(l) {
   S.partIdx[l.id] ??= Math.max(0, l.parts.findIndex((_, i) => !partOpened(l, i)));
   const prev = l.id > 1 ? `<a class="btn ghost" href="#lesson-${l.id - 1}">${t('prevLesson')}</a>` : `<a class="btn ghost" href="#home">${t('courseHome')}</a>`;
   return `<section class="lband" style="${tcStyle(tool)}"><div class="lb-in"><div class="lb-main"><div class="chips2"><span class="gchip">${t('lessonOf', { n: l.id, total: n })} · ${l.min} ${t('min')}</span>${statusPill(l.status)}</div><h1>${l.title}</h1><p>${l.objective}</p><div id="pseg">${partSeg(l)}</div></div>
-    <div class="lb-art" aria-hidden="true"><span>${pad2(l.id)}</span><img src="${img(l.img)}" alt=""></div></div></section>
+    <div class="lb-art" aria-hidden="true"><span>${pad2(l.id)}</span></div></div></section>
   <div class="lwrap" style="${tcStyle(tool)}"><nav class="pnav" id="pnav" aria-label="${esc(t('partsNav'))}">${partsNav(l)}</nav>
   <div class="pbody" id="pbody">${partBody(l)}</div>
-  <section class="finale" id="finale" aria-live="polite">${finaleHTML(l)}</section>
+  <section class="finale" id="finale" aria-live="polite"${(S.partIdx[l.id] ?? 0) >= l.parts.length - 1 ? '' : ' hidden'}>${finaleHTML(l)}</section>
   <div class="lnav">${prev}</div></div>`;
 }
 function reviewView() {
@@ -434,6 +444,7 @@ async function showPart(i, { scroll = true } = {}) {
   const l = curLesson(); if (!l) return; S.partIdx[l.id] = Math.max(0, Math.min(i, l.parts.length - 1));
   const was = allOpened(l);
   $('#pbody').innerHTML = partBody(l); $('#pnav').innerHTML = partsNav(l);
+  const fin = $('#finale'); if (fin) fin.hidden = S.partIdx[l.id] < l.parts.length - 1;
   if (scroll) { const t0 = $('#pnav'); if (t0 && t0.getBoundingClientRect().top < 70) scrollTo({ top: t0.getBoundingClientRect().top + scrollY - 90, behavior: 'smooth' }); }
   if (!partOpened(l, S.partIdx[l.id])) {
     try {

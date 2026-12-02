@@ -4,7 +4,7 @@ Marque conforme as telas forem revisadas. Estado: [x] feito e publicado · [ ] p
 
 ## Páginas
 - [~] **Home** — rodadas 1 e 2 aplicadas (saudação, título e 90 dias que mudam ao concluir, tile de badges, progresso nos cartões, detalhes de cada badge ao clicar, atalho do assistente, equipe, mentores e links úteis). Aguardando revisão.
-- [ ] Lição 1: Welcome (6 partes + check)
+- [~] Lição 1: Welcome (6 partes + check) — rodada 1 aplicada (cartões de parte sem aba e com borda escura, cabeçalho só com o número, gráfico all-in-one, imagem de transição Bitrix24 para Alaio, check só na última parte). Aguardando revisão.
 - [ ] Lição 2: What you sell (4 partes + check)
 - [ ] Lição 3: How you earn (4 partes + check)
 - [ ] Lição 4: Selling in practice (4 partes + check)

@@ -289,3 +289,25 @@ button.bdg:hover{transform:translateY(-3px)}
 .hl{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--surf2)}.hl>span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#7438E3;flex:none}
 .hl b{display:block;font-size:14px}.hl small{font-size:12.5px;color:var(--text-2)}.hl:hover{outline:2px solid #7438E3}
 @media (max-width:1100px){.hx{grid-template-columns:1fr}.askcard{flex-wrap:wrap}.askcard .cta{margin-left:0}}
+
+/* lesson 1 review: uniform dark border on part cards, no tab, no header image, section image, all-in-one graphic */
+.pc,.pc.op,.pc.cur{border:2px solid var(--text-1);padding:16px 18px}
+.pc.op:before,.pc.cur:before{display:none}
+.pc{border-style:solid}
+.lb-art{width:auto;height:auto}.lb-art img{display:none}
+.finale[hidden]{display:none}
+.secimg{display:block;width:100%;height:auto;border-radius:22px;margin:4px 0 16px;background:#fff}
+.pvis.aio{position:relative;width:min(470px,44vw);aspect-ratio:1.55;flex:none}
+.aio-lines{position:absolute;inset:0;width:100%;height:100%}
+.aio-lines path{fill:none;stroke:var(--text-3);stroke-width:.5;stroke-dasharray:1.4 1.4;vector-effect:non-scaling-stroke;opacity:.7;animation:aiodash 1.6s linear infinite}
+@keyframes aiodash{to{stroke-dashoffset:-5.6}}
+.aio-pill{position:absolute;padding:9px 16px;border-radius:99px;font:600 14px var(--font-display);white-space:nowrap;box-shadow:0 8px 18px rgba(37,30,73,.16);animation:rise .6s both}
+.aio-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:128px;height:128px;border-radius:38px 38px 38px 12px;background:#fff;box-shadow:0 14px 34px rgba(116,56,227,.3),0 0 0 6px rgba(166,119,252,.18)}
+.aio-core img{width:96px;height:auto}
+@media (max-width:1100px){.pvis.aio{width:100%;max-width:470px}}
+@media (max-width:720px){.aio-pill{font-size:12px;padding:7px 11px}.aio-core{width:96px;height:96px}.aio-core img{width:72px}}
+@media (prefers-reduced-motion:reduce){.aio-lines path,.aio-pill{animation:none}}
+
+.lb-art{width:240px;height:170px;align-self:center}
+.lb-art span{top:-10px}
+.secimg{border-radius:18px}
