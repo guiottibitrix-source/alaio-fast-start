@@ -255,3 +255,7 @@ html:not([data-theme="dark"]) .fin-in.locked{--text-1:#251E49;--text-2:rgba(37,3
 .lvwrap.locked .lvimg{opacity:.42;filter:grayscale(.6) saturate(.7)}
 .lvlock{position:absolute;z-index:2;right:-8px;top:-8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(4px)}
 @media (prefers-reduced-motion:reduce){.lvwrap.earned .glow{animation:none}}
+
+.linkline{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:6px;font-size:13px}
+.linkline span{display:inline-flex;gap:6px;align-items:center;font-weight:600}.linkline em{font-style:normal;opacity:.85}
+.tier-silver.on i{box-shadow:0 8px 20px rgba(159,166,181,.45)}.tier-gold.on i{box-shadow:0 0 0 3px rgba(232,180,34,.25),0 8px 22px rgba(232,180,34,.4)}

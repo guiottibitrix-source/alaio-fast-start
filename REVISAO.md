@@ -19,16 +19,21 @@ Marque conforme as telas forem revisadas. Estado: [x] feito e publicado · [ ] p
 | # | Nome (EN) | Como ganha | Nível | Estado |
 |---|---|---|---|---|
 | 1 | Lightning Start | Concluir o curso em até 24h após ser aceito no programa | Platinum | falta data de aceite (API) |
-| 2-6 | Insider, Pitch Master, Rule Keeper, Deal Closer, Launch Pilot | Concluir a lição e abrir os links dela: 100% = Gold, ≥80% = Silver, abaixo = Bronze | Gold/Silver/Bronze | falta rastrear cliques nos links |
+| 2-6 | Insider, Pitch Master, Rule Keeper, Deal Closer, Launch Pilot | Lição concluída + links abertos (regra abaixo) | Bronze a Platinum | **ativo** |
 | 7 | Forecaster | Enviar ao gerente uma previsão de vendas de cliente | Platinum | falta criar o formulário e a API |
 | 8 | Portal Pioneer | Fazer login no portal do parceiro | Bronze | falta API de login |
 | 9 | Profile Pro | Completar o perfil no painel e no portal | Silver | falta API de perfil |
 | 10 | Graduate | Confirmar a revisão final | Gold | ativo |
 
-Hoje os badges de lição aparecem em Bronze quando a lição é concluída.
+### Regra dos badges de lição (implementada em `lib/course.js`)
+- **Parte lida:** ao menos **10 s ativos** na parte, com rolagem, clique, toque ou tecla (aba visível). O tempo é contado no servidor. O check final só abre com **todas** as partes lidas.
+- **Link válido:** clique em um link da lição (texto ou "Links and resources") **depois** que a parte onde ele está foi lida. Links repetidos contam uma vez; só entram os `http(s)` do conteúdo da lição.
+- **Peso:** link essencial vale 2, de apoio vale 1. Essenciais (heurística): Store, Portal, PDF e Profile nos recursos, e endereços com policy, level, bronze, silver, gold ou pricing. Lição 1: 6 links (2 essenciais); 2: 13 (1); 3: 14 (2); 4: 24 (5); 5: 8 (3).
+- **Selos:** Bronze = lição concluída. Silver = + mínimo de links (30% do total, ao menos 3). Gold = + todos os essenciais e 80% do peso. Platinum = todos os links.
+- O selo **só sobe**, nunca desce. A lista de essenciais pode ser ajustada (revisar com o time).
 
 ## A fazer (depende de APIs ou decisões)
-- Rastrear links abertos por lição (clique em cada link, salvo por pessoa). Sugestão: contar links únicos abertos e também "tempo na parte", para evitar abrir só por abrir.
+- Revisar com o time quais links são essenciais (hoje é uma heurística).
 - Data de aceite no programa (para o badge Lightning Start).
 - Formulário "Previsão de vendas" numa lição (sugestão: lição 5, parte "First steps"), com resumo enviado ao gerente.
 - API de login e de perfil do portal (badges Portal Pioneer e Profile Pro; também foto, empresa e nível).

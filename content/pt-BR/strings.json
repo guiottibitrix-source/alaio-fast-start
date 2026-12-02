@@ -175,9 +175,9 @@
  "nextPart": "Próxima parte",
  "prevPart": "Parte anterior",
  "toCheck": "Ir para a verificação",
- "partsOpened": "{a} de {b} partes abertas",
+ "partsOpened": "{a} de {b} partes lidas",
  "partsNav": "Partes da lição",
- "finLockedD": "Abra as {n} partes desta lição para liberar a verificação.",
+ "finLockedD": "Leia as {n} partes para liberar a verificação: ao menos 10 segundos em cada, rolando ou clicando.",
  "finReadyT": "Pronto para a verificação",
  "finReadyD": "Você abriu todas as partes. Confirme {n} pontos-chave para liberar a próxima lição.",
  "startCheck": "Começar a verificação",
@@ -212,5 +212,15 @@
  "bd_fc": "Enviou ao gerente uma previsão de vendas de cliente.",
  "bd_pp": "Entrou no Portal de Parceiros.",
  "bd_pr": "Completou o perfil de parceiro.",
- "bd_gr": "Confirmou a revisão final."
+ "bd_gr": "Confirmou a revisão final.",
+ "linksOf": "Links abertos: {a} de {b}",
+ "linksNeed": "mais {n} para {tier}",
+ "linksMax": "Todos os links abertos",
+ "tierBronze": "Bronze",
+ "tierSilver": "Silver",
+ "tierGold": "Gold",
+ "tierPlatinum": "Platinum",
+ "tierNone": "Bloqueado",
+ "bdLessonHow": "Conclua a lição para o Bronze. Abra ao menos {min} links para o Silver, todos os links essenciais para o Gold e os {total} para o Platinum.",
+ "partReadHint": "Continue lendo: {s}s"
 }

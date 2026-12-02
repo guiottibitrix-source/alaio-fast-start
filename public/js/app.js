@@ -238,10 +238,11 @@ const BADGES = [
   { id: 'pr', icon: 'profile', tier: 'silver', n: 'bn_pr', d: 'bd_pr' },
   { id: 'gr', icon: 'trophy', tier: 'gold', n: 'bn_gr', d: 'bd_gr' }
 ];
-function badgeEarned(b, ls, confirmed) { if (b.lesson) return ls.find(l => l.id === b.lesson)?.status === 'done'; return b.id === 'gr' ? confirmed : false; }   // the rest needs the portal APIs
+function badgeEarned(b, ls, confirmed) { if (b.lesson) return !!ls.find(l => l.id === b.lesson)?.badge; return b.id === 'gr' ? confirmed : false; }   // the rest needs the portal APIs
 function badgeHTML(b, ls, confirmed) {
-  const on = badgeEarned(b, ls, confirmed), tier = b.tier || 'bronze', desc = b.lesson ? t('bd_lesson', { n: b.lesson }) : t(b.d);
-  return `<div class="bdg ${on ? 'on' : 'off'} tier-${tier}" title="${esc(desc)}"><i><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="${on ? 'url(#bgrad)' : 'currentColor'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BICON[b.icon]}</svg>${on ? '' : `<span class="bl">${lockSvg(11)}</span>`}</i><b>${t(b.n)}</b><small>${tier[0].toUpperCase() + tier.slice(1)}</small></div>`;
+  const L0 = b.lesson ? ls.find(l => l.id === b.lesson) : null, on = badgeEarned(b, ls, confirmed), tier = (L0 ? (L0.badge || 'bronze') : b.tier) || 'bronze';
+  const desc = L0 ? `${t('bd_lesson', { n: b.lesson })} ${t('linksOf', { a: L0.links.opened, b: L0.links.total })}. ${t('bdLessonHow', { min: L0.links.minLinks, total: L0.links.total })}` : t(b.d);
+  return `<div class="bdg ${on ? 'on' : 'off'} tier-${tier}" title="${esc(desc)}"><i><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="${on ? 'url(#bgrad)' : 'currentColor'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BICON[b.icon]}</svg>${on ? '' : `<span class="bl">${lockSvg(11)}</span>`}</i><b>${t(b.n)}</b><small>${t('tier' + tier[0].toUpperCase() + tier.slice(1))}</small></div>`;
 }
 function home() {
   const ls = lessons(), done = doneCount(), nx = nextLesson(), n = ls.length;
@@ -278,15 +279,27 @@ function home() {
   <div class="panel jpanel"><h3>${t('journeyTitle')}</h3><div class="jlist">${jitem('now', 'j1', ['#5869EE', '#FFFFFF'])}${jitem('next', 'j2', ['#A677FC', '#251E49'])}${jitem('next', 'j3', ['#EE5EA0', '#251E49'])}</div></div></section>
   <section class="c-sec"><div class="panel"><h3>${t('badges')} <small>${t('badgesOf', { a: BADGES.filter(x => badgeEarned(x, ls, S.course.confirmed)).length, b: BADGES.length })}</small></h3><div class="badges">${badges}</div></div></section>`;
 }
-const partOpened = (l, i) => (l.opened || []).includes(i);
-const allOpened = l => (l.opened || []).length >= l.parts.length;
+const partOpened = (l, i) => (l.read || []).includes(i);          // 'opened' in the UI means really read (>= 10 active seconds)
+const partVisited = (l, i) => (l.opened || []).includes(i);
+const allOpened = l => (l.read || []).length >= l.parts.length;
 function partsNav(l) {
   const cur = S.partIdx[l.id] ?? 0;
-  return l.parts.map((p, i) => `<button type="button" class="pc${partOpened(l, i) ? ' op' : ''}${i === cur ? ' cur' : ''}" data-part="${i}" aria-current="${i === cur}">
+  return l.parts.map((p, i) => `<button type="button" class="pc${partOpened(l, i) || partVisited(l, i) ? ' op' : ''}${i === cur ? ' cur' : ''}" data-part="${i}" aria-current="${i === cur}">
     <span class="pn">${pad2(i + 1)}.</span><b>${esc(p.t)}</b><span class="pst">${partOpened(l, i) ? svg('check', 'currentColor', 14) : ''}</span></button>`).join('');
 }
+function linksLine(l) {
+  const k = l.links; if (!k || !k.total) return '';
+  const tiers = ['bronze', 'silver', 'gold', 'platinum'], cur = tiers.indexOf(l.badge);
+  const nextTier = cur < 0 ? 'bronze' : tiers[Math.min(3, cur + 1)];
+  let hint = t('linksMax');
+  if (k.opened < k.total) {
+    const need = nextTier === 'platinum' ? k.total - k.opened : nextTier === 'gold' ? Math.max(k.essTotal - k.essOpened, Math.ceil(k.total * .8) - k.opened, 1) : nextTier === 'silver' ? Math.max(k.minLinks - k.opened, 1) : 0;
+    hint = l.badge === 'platinum' ? t('linksMax') : need > 0 && cur >= 0 ? t('linksNeed', { n: need, tier: t('tier' + nextTier[0].toUpperCase() + nextTier.slice(1)) }) : '';
+  }
+  return `<div class="linkline"><span>${svg('ext', 'currentColor', 13)} ${t('linksOf', { a: k.opened, b: k.total })}</span>${hint ? `<em>${esc(hint)}</em>` : ''}</div>`;
+}
 function partSeg(l) {
-  return `<div class="seg pseg" role="img" aria-label="${esc(t('partsOpened', { a: (l.opened || []).length, b: l.parts.length }))}">${l.parts.map((_, i) => `<i class="${partOpened(l, i) ? 'd' : ''}"></i>`).join('')}</div><div class="segl"><span>${t('partsOpened', { a: (l.opened || []).length, b: l.parts.length })}</span></div>`;
+  return `<div class="seg pseg" role="img" aria-label="${esc(t('partsOpened', { a: (l.read || []).length, b: l.parts.length }))}">${l.parts.map((_, i) => `<i class="${partOpened(l, i) ? 'd' : ''}"></i>`).join('')}</div><div class="segl"><span>${t('partsOpened', { a: (l.read || []).length, b: l.parts.length })}</span></div>${linksLine(l)}`;
 }
 function partVisual(p, l) {
   const v = p.vis || 'motif';
@@ -358,7 +371,7 @@ function finaleHTML(l) {
   const pts = l.checkTexts, n = pts.length, done = l.status === 'done', st = i => l.checks[i], np = l.parts.length;
   const head = `<div class="fin-bg" aria-hidden="true"></div>`;
   if (!allOpened(l)) {
-    const a = (l.opened || []).length;
+    const a = (l.read || []).length;
     return head + `<div class="fin-in locked"><span class="fin-lock">${lockSvg(30)}</span><small>${t('dockTitle')}</small><h3>${t('dockTitle')}</h3><p>${t('finLockedD', { n: np })}</p>
       <div class="fdots">${l.parts.map((_, i) => `<i class="${partOpened(l, i) ? 'd' : ''}"></i>`).join('')}</div><span class="fcount">${t('partsOpened', { a, b: np })}</span></div>`;
   }
@@ -417,6 +430,23 @@ async function dockComplete() {
   S.celebrate = id; confetti(); toast(`${svg('bolt', 'var(--accent)', 16)} ${esc(t('lessonToast', { id, xp: XP_LESSON }))}`);
   renderHeader(currentRoute()); refreshLessonChrome(); $('#finale')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
+/* ---------- tracking: link clicks and active reading time (scroll / interaction) ---------- */
+let lastAct = 0; ['scroll', 'wheel', 'keydown', 'pointerdown', 'touchmove'].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true }));
+let ticking = false;
+async function tickRead() {
+  const l = curLesson(); if (!l || ticking || document.hidden || Date.now() - lastAct > 8000) return;
+  const i = Math.min(S.partIdx[l.id] ?? 0, l.parts.length - 1); if ((l.secs?.[i] || 0) >= (S.course.minRead || 10) && partOpened(l, i)) return;
+  ticking = true; const was = allOpened(l);
+  try {
+    S.course = await api(`/api/lessons/${l.id}/parts/${i}/tick?lang=${encodeURIComponent(S.lang)}`, { method: 'POST' });
+    const l2 = curLesson(); if (l2) { refreshLessonChrome(); if (!was && allOpened(l2)) { const f = $('#finale'); f?.classList.remove('unlocking'); void f?.offsetWidth; f?.classList.add('unlocking'); } }
+  } catch {} finally { ticking = false; }
+}
+setInterval(tickRead, 5000);
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('#pbody a[href^="https"]'); const l = curLesson(); if (!a || !l) return;
+  api(`/api/lessons/${l.id}/links?lang=${encodeURIComponent(S.lang)}`, { method: 'POST', body: { url: a.href } }).then(c => { S.course = c; const p = $('#pseg'); const l2 = curLesson(); if (p && l2) p.innerHTML = partSeg(l2); }).catch(() => {});
+}, true);
 async function resetProgress() {
   if (!confirm(t('resetConfirm'))) return;
   S.course = await api('/api/reset?lang=' + encodeURIComponent(S.lang), { method: 'POST' });

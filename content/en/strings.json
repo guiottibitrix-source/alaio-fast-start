@@ -187,9 +187,9 @@
  "nextPart": "Next part",
  "prevPart": "Previous part",
  "toCheck": "Go to the check",
- "partsOpened": "{a} of {b} parts opened",
+ "partsOpened": "{a} of {b} parts read",
  "partsNav": "Lesson parts",
- "finLockedD": "Open all {n} parts of this lesson to unlock the check.",
+ "finLockedD": "Read all {n} parts to unlock the check: at least 10 seconds on each, scrolling or clicking.",
  "finReadyT": "Ready for the check",
  "finReadyD": "You opened every part. Confirm {n} key points to unlock the next lesson.",
  "startCheck": "Start the check",
@@ -224,5 +224,15 @@
  "bd_fc": "Shared a client sales forecast with your manager.",
  "bd_pp": "Signed in to the Partner Portal.",
  "bd_pr": "Completed your partner profile.",
- "bd_gr": "Confirmed the final review."
+ "bd_gr": "Confirmed the final review.",
+ "linksOf": "Links opened: {a} of {b}",
+ "linksNeed": "{n} more for {tier}",
+ "linksMax": "All links opened",
+ "tierBronze": "Bronze",
+ "tierSilver": "Silver",
+ "tierGold": "Gold",
+ "tierPlatinum": "Platinum",
+ "tierNone": "Locked",
+ "bdLessonHow": "Complete the lesson for Bronze. Open at least {min} links for Silver, every essential link for Gold, and all {total} for Platinum.",
+ "partReadHint": "Keep reading: {s}s"
 }

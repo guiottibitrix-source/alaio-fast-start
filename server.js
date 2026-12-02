@@ -74,10 +74,14 @@ export function createApp(opts = {}) {
         status: course.lessonStatus(state, l.id),
         checks: state.lessons[l.id]?.checks || {},
         opened: course.openedParts(state, l.id),
+        read: course.readParts(state, l),
+        secs: l.parts ? l.parts.map((_, i) => Math.min(course.MIN_READ, course.secsOf(state, l.id, i))) : [],
+        badge: state.badges?.[l.id] || null,
+        links: course.linkStats(state, l),
         // Locked lessons expose only the outline, never the body.
         ...(course.isUnlocked(state, l.id) ? { sections: l.sections, resources: l.resources, checkTexts: l.checks, parts: l.parts || [{ t: l.short, d: '', sec: l.sections.map((_, i) => i), vis: 'motif' }] } : {})
       })),
-      confirmed: state.confirmed,
+      confirmed: state.confirmed, minRead: course.MIN_READ,
       xp: course.xp(state), xpMax: lessons.length * course.XP_LESSON + course.XP_FINAL
     };
   };
@@ -105,6 +109,14 @@ export function createApp(opts = {}) {
     course.setCheck(s, lessons, +req.params.id, +req.params.index, req.body?.status)));
   app.post('/api/lessons/:id/parts/:index/open', needUser, mutate((s, lessons, req) =>
     course.openPart(s, lessons, +req.params.id, +req.params.index)));
+  const lastTick = new Map();                                       // server-side clock: credit only the real time elapsed since the previous tick
+  app.post('/api/lessons/:id/parts/:index/tick', needUser, mutate((s, lessons, req) => {
+    const k = `${req.key}:${req.params.id}:${req.params.index}`, now = Date.now(), prev = lastTick.get(k) || 0;
+    lastTick.set(k, now); if (lastTick.size > 5000) lastTick.delete(lastTick.keys().next().value);
+    const elapsed = prev && now - prev < 15000 ? (now - prev) / 1000 : 1;
+    return course.tickPart(s, lessons, +req.params.id, +req.params.index, now - prev < 2500 && prev ? 0 : elapsed);
+  }));
+  app.post('/api/lessons/:id/links', needUser, mutate((s, lessons, req) => course.recordLink(s, lessons, +req.params.id, String(req.body?.url || ''))));
   app.post('/api/reset', needUser, (req, res, next) => {            // test helper: administrators reset only their own progress
     if (req.user.role !== 'ADMIN') return res.status(403).json({ error: 'admin_only' });
     next();

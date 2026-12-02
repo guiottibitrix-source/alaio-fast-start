@@ -182,9 +182,9 @@
  "nextPart": "Nächster Teil",
  "prevPart": "Vorheriger Teil",
  "toCheck": "Zur Verständnisprüfung",
- "partsOpened": "{a} von {b} Teilen geöffnet",
+ "partsOpened": "{a} von {b} Teilen gelesen",
  "partsNav": "Teile der Lektion",
- "finLockedD": "Öffnen Sie alle {n} Teile dieser Lektion, um die Prüfung freizuschalten.",
+ "finLockedD": "Lesen Sie alle {n} Teile, um die Prüfung freizuschalten: mindestens 10 Sekunden pro Teil, mit Scrollen oder Klicken.",
  "finReadyT": "Bereit für die Prüfung",
  "finReadyD": "Sie haben alle Teile geöffnet. Bestätigen Sie {n} Kernpunkte, um die nächste Lektion freizuschalten.",
  "startCheck": "Prüfung starten",
@@ -219,5 +219,15 @@
  "bd_fc": "Dem Manager eine Verkaufsprognose eines Kunden geschickt.",
  "bd_pp": "Im Partnerportal angemeldet.",
  "bd_pr": "Partnerprofil vollständig ausgefüllt.",
- "bd_gr": "Abschlussprüfung bestätigt."
+ "bd_gr": "Abschlussprüfung bestätigt.",
+ "linksOf": "Geöffnete Links: {a} von {b}",
+ "linksNeed": "noch {n} für {tier}",
+ "linksMax": "Alle Links geöffnet",
+ "tierBronze": "Bronze",
+ "tierSilver": "Silver",
+ "tierGold": "Gold",
+ "tierPlatinum": "Platinum",
+ "tierNone": "Gesperrt",
+ "bdLessonHow": "Schließen Sie die Lektion für Bronze ab. Öffnen Sie mindestens {min} Links für Silver, alle wichtigen Links für Gold und alle {total} für Platinum.",
+ "partReadHint": "Weiterlesen: {s} s"
 }
