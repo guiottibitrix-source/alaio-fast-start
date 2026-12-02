@@ -242,7 +242,28 @@ function badgeEarned(b, ls, confirmed) { if (b.lesson) return !!ls.find(l => l.i
 function badgeHTML(b, ls, confirmed) {
   const L0 = b.lesson ? ls.find(l => l.id === b.lesson) : null, on = badgeEarned(b, ls, confirmed), tier = (L0 ? (L0.badge || 'bronze') : b.tier) || 'bronze';
   const desc = L0 ? `${t('bd_lesson', { n: b.lesson })} ${t('linksOf', { a: L0.links.opened, b: L0.links.total })}. ${t('bdLessonHow', { min: L0.links.minLinks, total: L0.links.total })}` : t(b.d);
-  return `<div class="bdg ${on ? 'on' : 'off'} tier-${tier}" title="${esc(desc)}"><i><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="${on ? 'url(#bgrad)' : 'currentColor'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BICON[b.icon]}</svg>${on ? '' : `<span class="bl">${lockSvg(11)}</span>`}</i><b>${t(b.n)}</b><small>${t('tier' + tier[0].toUpperCase() + tier.slice(1))}</small></div>`;
+  return `<button type="button" class="bdg ${on ? 'on' : 'off'} tier-${tier}" data-badge="${b.id}" title="${esc(desc)}"><i><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="${on ? 'url(#bgrad)' : 'currentColor'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BICON[b.icon]}</svg>${on ? '' : `<span class="bl">${lockSvg(11)}</span>`}</i><b>${t(b.n)}</b><small>${t('tier' + tier[0].toUpperCase() + tier.slice(1))}</small></button>`;
+}
+function openBadge(id) {
+  const b = BADGES.find(x => x.id === id); if (!b) return; const ls = lessons(), L0 = b.lesson ? ls.find(l => l.id === b.lesson) : null;
+  const on = badgeEarned(b, ls, S.course.confirmed), tier = (L0 ? (L0.badge || 'bronze') : b.tier) || 'bronze', TN = x => t('tier' + x[0].toUpperCase() + x.slice(1));
+  const how = L0 ? `${t('bd_lesson', { n: b.lesson })}<br>${t('bdLessonHow', { min: L0.links.minLinks, total: L0.links.total })}` : t(b.d);
+  const prog = L0 ? `<div class="bprog"><div class="bbar"><i style="width:${Math.round(100 * L0.links.opened / Math.max(1, L0.links.total))}%"></i></div>${t('linksOf', { a: L0.links.opened, b: L0.links.total })}</div>` : '';
+  const soon = !L0 && !on && b.id !== 'gr' ? `<p class="bsoon">${t('bdSoon')}</p>` : '';
+  const m = document.createElement('div'); m.id = 'bdlg'; m.className = 'qback'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); document.body.appendChild(m);
+  m.innerHTML = `<div class="qcard pop bdcard tier-${tier}"><button class="qx" data-bdclose aria-label="${esc(t('bdClose'))}">×</button><div class="bdbig ${on ? 'on' : 'off'}"><i><svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="${on ? 'url(#bgrad)' : 'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BICON[b.icon]}</svg></i></div><h3>${t(b.n)}</h3><span class="bdtier">${TN(tier)} · ${on ? t('bdEarned') : t('tierNone')}</span><h4>${t('bdHowTitle')}</h4><p>${how}</p>${prog}${soon}</div>`;
+  m.querySelector('[data-bdclose]').focus();
+}
+const closeBadge = () => { $('#bdlg')?.remove(); };
+const FAQ_HOST = { en: 'partners.bitrix24.com', de: 'partners.bitrix24.de', es: 'partners.bitrix24.es', 'pt-BR': 'partners.bitrix24.com.br', pl: 'partners.bitrix24.pl' };
+const HD_HOST = { en: 'helpdesk.bitrix24.com', de: 'helpdesk.bitrix24.de', es: 'helpdesk.bitrix24.es', 'pt-BR': 'helpdesk.bitrix24.com.br', pl: 'helpdesk.bitrix24.pl' };
+function homeExtras() {
+  const team = (S.ui.TEAM || []).filter(m => !m.regions.includes(S.region)), men = (S.ui.MENTORS || []).filter(m => m.regions.includes(S.region));
+  const person = (m, role) => `<div class="hp"><img src="${img(m.img)}" alt=""><div><b>${esc(m.n)}</b><span>${esc(role)}</span></div></div>`;
+  const res = [['linkFaq', 'linkFaqD', `https://${FAQ_HOST[S.lang] || FAQ_HOST.en}/faq/`, 'help'], ['linkHelpdesk', 'linkHelpdeskD', `https://${HD_HOST[S.lang] || HD_HOST.en}/`, 'buoy'], ['linkPortal', 'linkPortalD', 'https://partnerportal.bitrix24.com/', 'users']];
+  return `<section class="c-sec hx"><div class="panel askcard"><span class="aav bot big"><img src="${AXIS}" alt=""></span><div><h3>${t('homeAskT')}</h3><p>${t('homeAskD')}</p></div><button type="button" class="cta" id="askhome">${svg('spark', 'currentColor', 16)} ${t('homeAskBtn')}</button></div>
+    <div class="panel"><h3>${t('homeTeamT')}</h3><div class="hpeople">${team.map(m => person(m, m.r)).join('')}${men.map(m => person(m, `${t('mentor', { region: S.ui.REGIONS[S.region] })} · ${m.c}`)).join('')}</div></div>
+    <div class="panel"><h3>${t('homeLinksT')}</h3><div class="hlinks">${res.map(([a, d, u, ic]) => `<a class="hl" href="${esc(u)}" target="_blank" rel="noopener"><span>${svg(ic, '#fff', 18)}</span><div><b>${t(a)}</b><small>${t(d)}</small></div></a>`).join('')}</div></div></section>`;
 }
 function home() {
   const ls = lessons(), done = doneCount(), nx = nextLesson(), n = ls.length;
@@ -256,27 +277,33 @@ function home() {
     const [c, f] = toolOf(l.id), lk = l.status === 'locked', cur = nx && nx.id === l.id;
     const bd = l.status === 'done' ? svg('check', 'currentColor', 16) : lk ? lockSvg(15) : '';
     const st = l.status === 'done' ? t('stDone') : lk ? t('stLocked') : l.status === 'in_progress' ? t('stProgress') : t('stTodo');
-    const inner = `${bd ? `<span class="bd">${bd}</span>` : ''}<div class="big">${pad2(l.id)}</div><div><b>${l.short}</b><small><span>${l.min} ${t('min')}</span><span>${st}</span></small></div>`;
+    const prog = !lk && l.parts ? `<em class="lprog">${t('lcParts', { a: (l.read || []).length, b: l.parts.length })} · ${t('lcLinks', { a: l.links?.opened ?? 0, b: l.links?.total ?? 0 })}</em>` : '';
+    const tierTag = l.badge ? `<span class="ltier tier-${l.badge}">${t('tier' + l.badge[0].toUpperCase() + l.badge.slice(1))}</span>` : '';
+    const inner = `${bd ? `<span class="bd">${bd}</span>` : ''}<div class="big">${pad2(l.id)}</div><div><b>${l.short}</b>${prog}${tierTag}<small><span>${l.min} ${t('min')}</span><span>${st}</span></small></div>`;
     return lk ? `<div class="lc lk" aria-disabled="true" title="${esc(t('lockedHint', { n: l.id - 1 }))}" style="${tcStyle([c, f])}">${inner}</div>`
       : `<a class="lc${cur ? ' cur' : ''}" href="#lesson-${l.id}" style="${tcStyle([c, f])}">${inner}</a>`;
   };
   const fl = !allDone();
   const finalCard = `${fl ? '<div class="lc lk fin" aria-disabled="true"' : '<a class="lc fin" href="#review"'} style="${tcStyle(FINAL_TOOL)}"><span class="bd">${S.course.confirmed ? svg('check', 'currentColor', 16) : fl ? lockSvg(15) : ''}</span><div class="big"><img class="finbadge" src="/assets/badges/icon-bronze.png" alt=""></div><div><b>${t('finalCard')}</b><small><span>2 ${t('min')}</span><span>${S.course.confirmed ? t('unlockWord') : t('finalCardSub')}</span></small></div>${fl ? '</div>' : '</a>'}`;
+  const earnedBadges = BADGES.filter(x => badgeEarned(x, ls, S.course.confirmed)).length;
   const badges = BADGES.map(b => badgeHTML(b, ls, S.course.confirmed)).join('');
-  const jitem = (cls, k, tool) => `<div class="jitem ${cls}" style="${tcStyle(tool)}"><span class="jn">${k === 'j1' ? '01' : k === 'j2' ? '02' : '03'}</span><div><small>${t(k + 'd')}</small><b>${t(k + 't')}</b><p>${t(k + 'p')}</p></div>${cls === 'now' ? `<span class="here">${t('j1s')}</span>` : `<span class="jlock">${lockSvg(16)}</span>`}</div>`;
-  return `<section class="c-hero"><div class="c-hero-l"><small>${t('appName')}</small><h1>${t('heroA')} <em>${t('heroB')}</em><i class="pdot"></i></h1><p>${t('heroSub')}</p>${cta}
-      ${segHTML()}<div class="segl"><span>${t('leftOf', { done, total: n })}</span><span>${t('minLeft', { n: left })}</span></div></div>
+  const jitem = (cls, k, tool) => `<div class="jitem ${cls}" style="${tcStyle(tool)}"><span class="jn">${k === 'j1' ? '01' : k === 'j2' ? '02' : '03'}</span><div><small>${t(k + 'd')}</small><b>${t(k + 't')}</b><p>${t(k + 'p')}</p></div>${cls === 'now' ? `<span class="here">${t(S.course.confirmed ? 'j2s' : 'j1s')}</span>` : cls === 'done' ? `<span class="jlock jdone">${svg('check', 'currentColor', 16)}</span>` : `<span class="jlock">${lockSvg(16)}</span>`}</div>`;
+  const J = { j1: ['#5869EE', '#FFFFFF'], j2: ['#A677FC', '#251E49'], j3: ['#EE5EA0', '#251E49'] };
+  const jhtml = S.course.confirmed ? jitem('now', 'j2', J.j2) + jitem('next', 'j3', J.j3) + jitem('done', 'j1', J.j1) : jitem('now', 'j1', J.j1) + jitem('next', 'j2', J.j2) + jitem('next', 'j3', J.j3);
+  return `<section class="c-hero"><div class="c-hero-l"><small>${esc(t('welcome', { name: String(S.user.name || '').split(' ')[0] }))}</small><h1>${S.course.confirmed ? t('heroDoneA') : t('heroA')} <em>${S.course.confirmed ? t('heroDoneB') : t('heroB')}</em><i class="pdot"></i></h1><p>${S.course.confirmed ? t('heroDoneSub') : t('heroSub')}</p>${cta}
+      ${segHTML()}<div class="segl"><span>${t('leftOf', { done, total: n })}</span><span>${S.course.confirmed ? '' : t('minLeft', { n: left })}</span></div></div>
     ${S.course.confirmed ? `<a class="spot congrats" href="#review" style="${tcStyle(FINAL_TOOL)}"><span class="tg">${svg('trophy', 'currentColor', 14)} ${t('bronzeDiscount')}</span><div class="num" aria-hidden="true">20%</div><h2>${t('congratsT')}</h2><div class="srow"><span class="go">${svg('check', 'currentColor', 26)}</span><span>${t('congratsD')}</span></div></a>`
     : `<a class="spot" href="${spot.href}" style="${tcStyle(spot.tool)}"><span class="tg">${svg('clock', 'currentColor', 14)} ${spot.tag}</span><div class="num" aria-hidden="true">${spot.num}</div><h2>${spot.title}</h2><div class="srow"><span class="go">${svg('arrow', 'currentColor', 22)}</span><span>${done || !nx ? t('resume') : t('startHere')}</span></div></a>`}</section>
   <section class="tiles" aria-label="${esc(t('statLevel'))}">
     <div class="tile t-coral"><span class="tl">${t('statLessons')}</span><b>${done}<small>/${n}</small></b></div>
     <div class="tile t-violet"><span class="tl">${t('statXp')}</span><b>${xpNow}</b></div>
-    <div class="tile t-yellow"><span class="tl">${t('statTime')}</span><b>${left}</b></div>
+    <div class="tile t-yellow">${S.course.confirmed ? `<span class="tl">${t('statBadges')}</span><b>${earnedBadges}<small>/${BADGES.length}</small></b>` : `<span class="tl">${t('statTime')}</span><b>${left}</b>`}</div>
     <div class="tile t-ink"><span class="tl">${t('statLevel')}</span><div class="lvwrap${S.course.confirmed ? ' earned' : ' locked'}" id="lvwrap"><span class="glow" aria-hidden="true"></span><img class="lvimg" src="${badgeImg('partner-level')}" alt="${esc(S.user.level || 'Bronze')}" width="216" height="56">${S.course.confirmed ? '' : `<span class="lvlock">${lockSvg(14)}</span>`}</div></div>
   </section>
   <section class="c-sec" id="lessons"><h3>${t('outline')} <small>${t('outlineSub')}</small></h3><div class="cards">${ls.map(card).join('')}${finalCard}</div></section>
   <section class="c-sec two"><div>${managerCard()}</div>
-  <div class="panel jpanel"><h3>${t('journeyTitle')}</h3><div class="jlist">${jitem('now', 'j1', ['#5869EE', '#FFFFFF'])}${jitem('next', 'j2', ['#A677FC', '#251E49'])}${jitem('next', 'j3', ['#EE5EA0', '#251E49'])}</div></div></section>
+  <div class="panel jpanel"><h3>${t('journeyTitle')}</h3><div class="jlist">${jhtml}</div></div></section>
+  ${homeExtras()}
   <section class="c-sec"><div class="panel"><h3>${t('badges')} <small>${t('badgesOf', { a: BADGES.filter(x => badgeEarned(x, ls, S.course.confirmed)).length, b: BADGES.length })}</small></h3><div class="badges">${badges}</div></div></section>`;
 }
 const partOpened = (l, i) => (l.read || []).includes(i);          // 'opened' in the UI means really read (>= 10 active seconds)
@@ -487,6 +514,7 @@ function startResize(e) {
   addEventListener('pointermove', move); addEventListener('pointerup', up);
 }
 document.addEventListener('pointerdown', startResize);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBadge(); });
 document.addEventListener('pointermove', e => {   // neon follows the pointer a little (earned badge only)
   const w = e.target.closest?.('.lvwrap.earned'); if (!w) return; const r = w.getBoundingClientRect();
   w.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(2)); w.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(2));
@@ -540,6 +568,9 @@ document.addEventListener('click', async e => {
   if (el.closest('[data-prevpart]')) return dockAct(() => showPart((S.partIdx[curLesson().id] ?? 0) - 1));
   if (el.closest('[data-tocheck]')) { $('#finale')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   if (el.closest('#resetbtn')) return dockAct(resetProgress);
+  const bdg = el.closest('[data-badge]'); if (bdg) return openBadge(bdg.dataset.badge);
+  if (el.id === 'bdlg' || el.closest('[data-bdclose]')) return closeBadge();
+  if (el.closest('#askhome')) { const p = $('#apanel'); if (p) { p.hidden = false; applyPanelSize(); $('#ain')?.focus(); } return; }
   const dok = el.closest('[data-dok]'); if (dok) return dockAct(() => dockOk(+dok.dataset.dok));
   const dun = el.closest('[data-dunclear]'); if (dun) return dockAct(() => dockUnclear(+dun.dataset.dunclear));
   const ddot = el.closest('[data-ddot]'); if (ddot) { S.dockIdx = +ddot.dataset.ddot; S.dockEx = null; return refreshDock(); }

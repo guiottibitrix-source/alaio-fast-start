@@ -3,7 +3,7 @@
 Marque conforme as telas forem revisadas. Estado: [x] feito e publicado · [ ] pendente de revisão.
 
 ## Páginas
-- [~] **Home** — rodada 1 aplicada (selo fora do topo, cartão de parabéns, selo no "Your level", 90 dias em lista, 10 badges). Aguardando revisão.
+- [~] **Home** — rodadas 1 e 2 aplicadas (saudação, título e 90 dias que mudam ao concluir, tile de badges, progresso nos cartões, detalhes de cada badge ao clicar, atalho do assistente, equipe, mentores e links úteis). Aguardando revisão.
 - [ ] Lição 1: Welcome (6 partes + check)
 - [ ] Lição 2: What you sell (4 partes + check)
 - [ ] Lição 3: How you earn (4 partes + check)
@@ -31,6 +31,10 @@ Marque conforme as telas forem revisadas. Estado: [x] feito e publicado · [ ] p
 - **Peso:** link essencial vale 2, de apoio vale 1. Essenciais (heurística): Store, Portal, PDF e Profile nos recursos, e endereços com policy, level, bronze, silver, gold ou pricing. Lição 1: 6 links (2 essenciais); 2: 13 (1); 3: 14 (2); 4: 24 (5); 5: 8 (3).
 - **Selos:** Bronze = lição concluída. Silver = + mínimo de links (30% do total, ao menos 3). Gold = + todos os essenciais e 80% do peso. Platinum = todos os links.
 - O selo **só sobe**, nunca desce. A lista de essenciais pode ser ajustada (revisar com o time).
+
+## Perguntas para refazer dentro das lições
+- Quais links são "essenciais" (hoje é heurística)?
+- Parte curta que cabe na tela: aceitar movimento do mouse como interação?
 
 ## A fazer (depende de APIs ou decisões)
 - Revisar com o time quais links são essenciais (hoje é uma heurística).
