@@ -147,8 +147,8 @@ export function createApp(opts = {}) {
     res.status(202).json({ started: true });
   });
 
-  // HTML, JS, CSS and JSON are always revalidated (ETag), so a new deploy shows up right away; images and fonts may be cached for a day.
-  app.use(express.static(path.join(here, 'public'), { etag: true, setHeaders: (res, file) => { res.setHeader('Cache-Control', /\.(html|js|css|json|svg)$/.test(file) ? 'no-cache' : 'public, max-age=86400'); } }));
+  // Everything except fonts is revalidated (ETag): a new deploy always shows up, and unchanged files cost only a 304.
+  app.use(express.static(path.join(here, 'public'), { etag: true, setHeaders: (res, file) => { res.setHeader('Cache-Control', /\.(woff2?)$/.test(file) ? 'public, max-age=604800' : 'no-cache'); } }));
   app.post('/', (_q, r) => r.sendFile(path.join(here, 'public', 'index.html')));
   return app;
 }

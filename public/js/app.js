@@ -150,7 +150,7 @@ function sectionHTML(s) {
   if (s.stories) b += `<div class="stories">${s.stories.map(x => `<div class="story"><div class="story-head"><img src="${img(x.img)}" alt=""><div><div class="n">${x.n}</div><div class="w">${x.w}</div></div></div><p>${x.p}</p><div class="lesson">${x.l}</div></div>`).join('')}</div>`;
   if (s.regionNote && s.regionNote[S.region]) { const c = s.regionNote[S.region]; b += `<div class="callout info"><span class="ci">${svg('info', 'var(--info)')}</span><div><b>${c.t} <span class="stage-pill pill-muted">${t('regionOnly', { region: S.ui.REGIONS[S.region] })}</span></b><span>${c.x}</span></div></div>`; }
   if (s.callout) { const c = s.callout; const ic = c.k === 'tip' ? svg('bulb', 'var(--accent)') : c.k === 'warn' ? svg('alert', 'var(--danger)') : svg('info', 'var(--info)'); b += `<div class="callout ${c.k}"><span class="ci">${ic}</span><div><b>${c.t}</b><span>${c.x}</span></div></div>`; }
-  const aside = s.aside === 'allinone' ? `<div class="secaside">${allInOneHTML()}</div>` : s.img ? `<div class="secaside small"><img class="secimg" src="/assets/parts/${esc(s.img)}.webp" alt="${esc(s.h)}" loading="lazy"></div>` : '';
+  const aside = s.aside === 'allinone' ? `<div class="secaside">${allInOneHTML()}</div>` : s.img ? `<div class="secaside small"><img class="secimg" src="${partImg(s.img)}" alt="${esc(s.h)}" loading="lazy"></div>` : '';
   return `<div class="card${s.w === 'full' ? ' full' : ''}"><h3>${s.h}</h3>${aside}${b}</div>`;
 }
 const resourcesHTML = l => `<div class="card stack"><h3>${t('resources')}</h3><p class="caption">${t('resourcesCap')}</p><div class="resources">${(l.resources || []).map(r => `<a class="res" href="${esc(r.u)}" target="_blank" rel="noopener"><span class="ri">${svg(RICON[r.k] || 'globe', '#fff', 18)}</span><div><div class="rt">${r.t} <span class="stage-pill ${KIND[r.k] || 'pill-muted'}">${esc(r.k)}</span></div><div class="rd">${r.d}</div><div class="ru">${esc(r.u.replace(/^mailto:/, '').replace(/^https?:\/\//, ''))}</div></div></a>`).join('')}</div></div>`;
@@ -340,7 +340,7 @@ function allInOneHTML() {
 function partVisual(p, l) {
   if (p.vis === 'allinone') return allInOneHTML();
   const v = p.vis || 'motif';
-  if (v.startsWith('photo:')) return `<img class="pvis photo" src="/assets/parts/${esc(v.slice(6))}.webp" alt="" loading="lazy">`;
+  if (v.startsWith('photo:')) return `<img class="pvis photo" src="${partImg(v.slice(6))}" alt="" loading="lazy">`;
   if (v === 'levels') return `<div class="pvis lv"><b>${t('visLevels')}</b><div>${['bronze', 'silver', 'gold', 'platinum'].map(k => `<img src="/assets/badges/square-${k}.png" alt="${k}" width="76" height="76">`).join('')}</div></div>`;
   return `<div class="pvis motif" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i>${CURSOR}<span>${pad2((l.parts.indexOf(p)) + 1)}</span></div>`;
 }
@@ -496,6 +496,7 @@ function gotoLessons() { const go = () => $('#lessons')?.scrollIntoView({ behavi
 
 /* ---------- AI assistant: answers from the Partner FAQ ---------- */
 const AXIS = '/assets/brand/axis-face.png';
+const partImg = n => `/assets/parts/${encodeURIComponent(n)}.webp?v=${S.ver || '0'}`;   // version in the URL: a new deploy always shows new images
 const botAv = () => `<span class="aav bot"><img src="${AXIS}" alt=""></span>`;
 const meAv = () => { const ph = safePhoto(S.user.photo); return `<span class="aav me">${ph ? `<img src="${esc(ph)}" alt="" referrerpolicy="no-referrer">` : esc(initials(S.user.name))}</span>`; };
 function mountAssistant() {
@@ -613,6 +614,7 @@ async function start() {
     await loadLang(saved || nav);
     try { await login(); } catch (e) { $('#top').hidden = true; return gate(t('openFromPortal'), t(e.code === 'no_portal' ? 'openFromPortalBody' : 'sessionExpired')); }
     if (!saved && S.user.lang && S.user.lang !== S.lang) await loadLang(S.user.lang);
+    try { S.ver = (await (await fetch('/api/version', { cache: 'no-store' })).json()).version; } catch {}
     fetch('/api/version', { cache: 'no-store' }).then(r => r.json()).then(v => { $('#build').textContent = `Alaio Fast Start • ${/^\d+$/.test(String(v.version)) ? 'v' + v.version : v.version || 'dev'} • ${v.date || ''}`; }).catch(() => {});
     await loadCourse(); $('#top').hidden = false; mountAssistant(); render(false);
   } catch (e) { console.error(e); $('#boot')?.remove(); gate('Alaio Fast Start', t('loadError')); }
