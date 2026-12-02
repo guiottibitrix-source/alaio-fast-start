@@ -271,7 +271,7 @@ function home() {
     <div class="tile t-coral"><span class="tl">${t('statLessons')}</span><b>${done}<small>/${n}</small></b></div>
     <div class="tile t-violet"><span class="tl">${t('statXp')}</span><b>${xpNow}</b></div>
     <div class="tile t-yellow"><span class="tl">${t('statTime')}</span><b>${left}</b></div>
-    <div class="tile t-ink"><span class="tl">${t('statLevel')}</span><b class="lv"><img src="${badgeImg('square')}" alt="${esc(S.user.level || 'Bronze')}" width="104" height="104"></b></div>
+    <div class="tile t-ink"><span class="tl">${t('statLevel')}</span><div class="lvwrap${S.course.confirmed ? ' earned' : ' locked'}" id="lvwrap"><span class="glow" aria-hidden="true"></span><img class="lvimg" src="${badgeImg('partner-level')}" alt="${esc(S.user.level || 'Bronze')}" width="216" height="56">${S.course.confirmed ? '' : `<span class="lvlock">${lockSvg(14)}</span>`}</div></div>
   </section>
   <section class="c-sec" id="lessons"><h3>${t('outline')} <small>${t('outlineSub')}</small></h3><div class="cards">${ls.map(card).join('')}${finalCard}</div></section>
   <section class="c-sec two"><div>${managerCard()}</div>
@@ -457,6 +457,10 @@ function startResize(e) {
   addEventListener('pointermove', move); addEventListener('pointerup', up);
 }
 document.addEventListener('pointerdown', startResize);
+document.addEventListener('pointermove', e => {   // neon follows the pointer a little (earned badge only)
+  const w = e.target.closest?.('.lvwrap.earned'); if (!w) return; const r = w.getBoundingClientRect();
+  w.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(2)); w.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(2));
+});
 addEventListener('resize', () => applyPanelSize());
 const growInput = el => { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 200) + 'px'; };
 async function askAssistant(text) {
