@@ -21,5 +21,8 @@ LMS de onboarding para novos parceiros Alaio (Bitrix24), aberto no partner porta
 ## Lições
 Cada lição é cortada em partes (`parts` em `content/<idioma>/lessons.json`, com `sec` = índices das seções). O progresso guarda as partes abertas; o check só abre com todas abertas (`lib/course.js`). Administrador (`X-Vibe-User-Role=ADMIN`) tem botão para zerar o próprio progresso (`POST /api/reset`).
 
+## Revisão e badges
+`REVISAO.md` tem o checklist de revisão por página e a lista dos 10 badges com o que falta (APIs). Badges definidos em `BADGES` no `public/js/app.js`.
+
 ## Pendências conhecidas
 Foto/empresa/nível do parceiro (API a receber); links das lições ainda no FAQ em português (`content/pending-links.md`); lições traduzidas; Inter latin-ext, Google Sans Flex e Noto Sans locais; logo "alaio Partners" em SVG; rosto do Axis em alta resolução.
