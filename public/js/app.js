@@ -150,8 +150,8 @@ function sectionHTML(s) {
   if (s.stories) b += `<div class="stories">${s.stories.map(x => `<div class="story"><div class="story-head"><img src="${img(x.img)}" alt=""><div><div class="n">${x.n}</div><div class="w">${x.w}</div></div></div><p>${x.p}</p><div class="lesson">${x.l}</div></div>`).join('')}</div>`;
   if (s.regionNote && s.regionNote[S.region]) { const c = s.regionNote[S.region]; b += `<div class="callout info"><span class="ci">${svg('info', 'var(--info)')}</span><div><b>${c.t} <span class="stage-pill pill-muted">${t('regionOnly', { region: S.ui.REGIONS[S.region] })}</span></b><span>${c.x}</span></div></div>`; }
   if (s.callout) { const c = s.callout; const ic = c.k === 'tip' ? svg('bulb', 'var(--accent)') : c.k === 'warn' ? svg('alert', 'var(--danger)') : svg('info', 'var(--info)'); b += `<div class="callout ${c.k}"><span class="ci">${ic}</span><div><b>${c.t}</b><span>${c.x}</span></div></div>`; }
-  const hero = s.img ? `<img class="secimg" src="/assets/parts/${esc(s.img)}.webp" alt="${esc(s.h)}" loading="lazy">` : '';
-  return `<div class="card${s.w === 'full' ? ' full' : ''}"><h3>${s.h}</h3>${hero}${b}</div>`;
+  const aside = s.aside === 'allinone' ? `<div class="secaside">${allInOneHTML()}</div>` : s.img ? `<div class="secaside small"><img class="secimg" src="/assets/parts/${esc(s.img)}.webp" alt="${esc(s.h)}" loading="lazy"></div>` : '';
+  return `<div class="card${s.w === 'full' ? ' full' : ''}"><h3>${s.h}</h3>${aside}${b}</div>`;
 }
 const resourcesHTML = l => `<div class="card stack"><h3>${t('resources')}</h3><p class="caption">${t('resourcesCap')}</p><div class="resources">${(l.resources || []).map(r => `<a class="res" href="${esc(r.u)}" target="_blank" rel="noopener"><span class="ri">${svg(RICON[r.k] || 'globe', '#fff', 18)}</span><div><div class="rt">${r.t} <span class="stage-pill ${KIND[r.k] || 'pill-muted'}">${esc(r.k)}</span></div><div class="rd">${r.d}</div><div class="ru">${esc(r.u.replace(/^mailto:/, '').replace(/^https?:\/\//, ''))}</div></div></a>`).join('')}</div></div>`;
 

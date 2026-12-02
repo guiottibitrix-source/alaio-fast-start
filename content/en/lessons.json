@@ -13,7 +13,8 @@
     "text": [
      "Most small and mid-sized businesses still run on a patchwork: one tool for CRM, another for tasks, a messenger for the team, spreadsheets for everything else. Every one of those tools is a separate bill, a separate login and a separate place where information gets lost.",
      "That gap is your business. You bring one platform that replaces the patchwork, you set it up so it fits how the client actually works, and you stay with them as they grow. <strong>The license is the door; your services are the house.</strong>"
-    ]
+    ],
+    "aside": "allinone"
    },
    {
     "h": "Bitrix24 is becoming Alaio",
@@ -338,7 +339,7 @@
      0,
      1
     ],
-    "vis": "allinone"
+    "vis": "photo:community"
    },
    {
     "t": "Alaio in numbers",

@@ -291,9 +291,7 @@ button.bdg:hover{transform:translateY(-3px)}
 @media (max-width:1100px){.hx{grid-template-columns:1fr}.askcard{flex-wrap:wrap}.askcard .cta{margin-left:0}}
 
 /* lesson 1 review: uniform dark border on part cards, no tab, no header image, section image, all-in-one graphic */
-.pc,.pc.op,.pc.cur{border:2px solid var(--text-1);padding:16px 18px}
 .pc.op:before,.pc.cur:before{display:none}
-.pc{border-style:solid}
 .lb-art{width:auto;height:auto}.lb-art img{display:none}
 .finale[hidden]{display:none}
 .secimg{display:block;width:100%;height:auto;border-radius:22px;margin:4px 0 16px;background:#fff}
@@ -311,3 +309,11 @@ button.bdg:hover{transform:translateY(-3px)}
 .lb-art{width:240px;height:170px;align-self:center}
 .lb-art span{top:-10px}
 .secimg{border-radius:18px}
+
+.secaside{float:right;width:410px;margin:-4px 0 14px 28px}
+.secaside.small{width:330px;margin-top:0}
+.secaside .pvis.aio{width:100%}
+.secaside .aio-pill{font-size:12.5px;padding:7px 13px}.secaside .aio-core{width:104px;height:104px}.secaside .aio-core img{width:78px}
+.card .body,.card ul.points,.card .callout{max-width:none}
+.card>.callout{clear:both}
+@media (max-width:900px){.secaside,.secaside.small{float:none;width:100%;max-width:440px;margin:6px auto 14px}}
