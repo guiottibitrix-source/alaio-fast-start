@@ -344,7 +344,17 @@ function allInOneHTML() {
     ${AIO.map(([n, c, f], i) => `<span class="aio-pill" style="left:${pos[i][0]}%;top:${pos[i][1]}%;background:${c};color:${f};animation-delay:${i * .12}s">${n}</span>`).join('')}
     <span class="aio-core"><img src="/assets/brand/logo-horizontal-gradient-dark.svg" alt="alaio"></span></div>`;
 }
+/* complete globe in brand colors (violet, pink, yellow), meridians and parallels, no background */
+function globeHTML() {
+  const mer = [88, 62, 34].map((rx, i) => `<ellipse class="gm" style="animation-delay:${-i * 2.4}s" cx="100" cy="100" rx="${rx}" ry="96"/>`).join('');
+  const par = [34, 56, 78, 100, 122, 144, 166].map(y => { const ry = Math.round(Math.abs(y - 100) * .09 * 10) / 10 + 1; return `<path d="M${Math.round(100 - Math.sqrt(96 * 96 - (y - 100) ** 2))} ${y} Q100 ${y + (y === 100 ? 0 : (y < 100 ? -1 : 1) * ry * 7)} ${Math.round(100 + Math.sqrt(96 * 96 - (y - 100) ** 2))} ${y}"/>`; }).join('');
+  return `<div class="pvis globe" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><clipPath id="gclip"><circle cx="100" cy="100" r="96"/></clipPath><filter id="gblur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="15"/></filter>
+    <radialGradient id="gshade" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#251E49" stop-opacity=".18"/></radialGradient></defs>
+    <g clip-path="url(#gclip)"><rect width="200" height="200" fill="#A677FC"/><g filter="url(#gblur)"><circle cx="150" cy="52" r="52" fill="#7438E3" opacity=".75"/><circle cx="62" cy="84" r="58" fill="#FF8AF3"/><circle cx="52" cy="150" r="52" fill="#FFD972"/><circle cx="140" cy="158" r="46" fill="#FFFFFF" opacity=".55"/></g>
+      <rect width="200" height="200" fill="url(#gshade)"/><g class="gl">${par}${mer}<line x1="100" x2="100" y1="4" y2="196"/></g></g><circle cx="100" cy="100" r="96" class="gr"/></svg></div>`;
+}
 function partVisual(p, l) {
+  if (p.vis === 'globe') return globeHTML();
   if (p.vis === 'none') return '';
   if (p.vis === 'allinone') return allInOneHTML();
   const v = p.vis || 'motif';
