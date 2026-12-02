@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Part navigation: 3 options</title>
+<link rel="stylesheet" href="../public/assets/fonts/inter.css">
+<style>
+:root{--ink:#251E49;--violet:#7438E3;--crm:#5869EE;--cloud:#F4F4F4;--font:'Inter',system-ui,sans-serif;--disp:'Google Sans Flex','Inter',sans-serif}
+*{box-sizing:border-box;margin:0}body{font-family:var(--font);background:var(--cloud);color:var(--ink);padding:28px 40px;width:1280px}
+.opt{margin-bottom:44px}.tag{display:inline-block;background:var(--ink);color:#fff;font:700 12px var(--font);padding:5px 12px;border-radius:99px;margin-bottom:8px}
+.what{font-size:14px;color:rgba(37,30,73,.75);margin-bottom:14px;max-width:70em;line-height:1.5}
+.stage{position:relative;border-radius:30px;overflow:hidden;background:var(--cloud);border:1px solid rgba(37,30,73,.08)}
+.band{height:96px;background:var(--crm);color:#fff;border-radius:0 0 56px 56px;padding:26px 40px;font:600 24px var(--disp)}
+.pad{padding:22px 40px 30px}
+.ck{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px}
+/* A: solid cards below the band, current = Midnight Ink */
+.a{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.a div{position:relative;min-height:112px;border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;border:1.5px solid rgba(37,30,73,.14);font:600 15px/1.25 var(--disp)}
+.a div i{font:300 30px/1 var(--disp);font-style:normal;opacity:.7}
+.a .read{background:var(--crm);border-color:var(--crm);color:#fff}.a .read i{opacity:.9}
+.a .cur{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 14px 30px rgba(37,30,73,.28)}
+.a .ck{position:absolute;right:14px;top:14px}
+.a .cur .ck{background:#FFD972;color:var(--ink)}
+/* B: timeline stepper, no cards */
+.b{position:relative;display:grid;grid-template-columns:repeat(6,1fr);padding-top:6px}
+.b:before{content:"";position:absolute;left:8.3%;right:8.3%;top:26px;height:4px;border-radius:9px;background:#DDD6EE}
+.b:after{content:"";position:absolute;left:8.3%;width:16.6%;top:26px;height:4px;border-radius:9px;background:linear-gradient(90deg,#7438E3,var(--crm))}
+.b div{position:relative;text-align:center;font:600 14px/1.3 var(--disp);padding:0 10px}
+.b span{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;margin:0 auto 10px;border-radius:50%;background:#fff;border:2px dashed rgba(37,30,73,.3);font:700 14px var(--font);color:rgba(37,30,73,.55)}
+.b .read span{background:var(--crm);border:0;color:#fff}.b .cur span{width:54px;height:54px;margin-top:-5px;background:var(--ink);border:0;color:#fff;box-shadow:0 0 0 6px rgba(116,56,227,.2);font-size:16px}
+.b .cur{font-weight:700}.b div:not(.read):not(.cur){color:rgba(37,30,73,.6)}
+/* C: segmented pill bar */
+.c{display:flex;gap:6px;padding:7px;border-radius:99px;background:#fff;border:1px solid rgba(37,30,73,.1);box-shadow:0 10px 26px rgba(37,30,73,.08)}
+.c div{flex:1;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:99px;font:600 14px/1.2 var(--disp);color:rgba(37,30,73,.7);white-space:nowrap;overflow:hidden}
+.c div i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#EEE9FA;font:700 12px var(--font);font-style:normal;color:var(--ink)}
+.c .read i{background:var(--crm);color:#fff}.c .read{color:var(--ink)}
+.c .cur{background:var(--ink);color:#fff}.c .cur i{background:#FFD972;color:var(--ink)}
+</style></head><body>
+
+<div class="opt"><span class="tag">Hoje</span>
+<p class="what">O que está estranho: os cartões já lidos ficam com 82% de opacidade (por isso parecem transparentes), têm a mesma cor azul da faixa e cruzam a borda dela. Os dois se misturam e as bordas somem.</p>
+<div class="stage"><div class="band">Welcome to Alaio</div><div class="pad" style="margin-top:-46px;padding-top:0;position:relative">
+<div class="a" style="opacity:1">
+<div class="cur" style="background:#5869EE;border-color:#251E49;box-shadow:0 0 0 3px #251E49"><i>01.</i>Why Alaio, why now</div>
+<div class="read" style="opacity:.82"><i>02.</i>Alaio in numbers</div><div class="read" style="opacity:.82"><i>03.</i>Who trusts us</div><div class="read" style="opacity:.82"><i>04.</i>How you earn, how we work</div><div class="read" style="opacity:.82"><i>05.</i>Partners like you</div><div class="read" style="opacity:.82"><i>06.</i>Your team and your path</div></div></div></div></div>
+
+<div class="opt"><span class="tag">Opção A · Cartões sólidos abaixo da faixa</span>
+<p class="what">Os cartões saem de cima da faixa e ficam inteiros sobre o fundo claro. Sem transparência. Não lido: branco com borda fina. Lido: cor da lição com check. Atual: Midnight Ink, o item de maior contraste da tela.</p>
+<div class="stage"><div class="band">Welcome to Alaio</div><div class="pad">
+<div class="a">
+<div class="read"><span class="ck">✓</span><i>01.</i>Why Alaio, why now</div>
+<div class="cur"><i>02.</i>Alaio in numbers</div><div><i>03.</i>Who trusts us</div><div><i>04.</i>How you earn, how we work</div><div><i>05.</i>Partners like you</div><div><i>06.</i>Your team and your path</div></div></div></div></div>
+
+<div class="opt"><span class="tag">Opção B · Linha do tempo (sem cartões)</span>
+<p class="what">Um trilho com círculos numerados e o título embaixo. A parte atual é um círculo maior em Midnight Ink com halo violeta. Lidas ficam preenchidas, não lidas tracejadas. Ocupa pouco espaço e deixa o conteúdo em destaque.</p>
+<div class="stage"><div class="band">Welcome to Alaio</div><div class="pad">
+<div class="b">
+<div class="read"><span>✓</span>Why Alaio, why now</div>
+<div class="cur"><span>02</span>Alaio in numbers</div><div><span>03</span>Who trusts us</div><div><span>04</span>How you earn, how we work</div><div><span>05</span>Partners like you</div><div><span>06</span>Your team and your path</div></div></div></div></div>
+
+<div class="opt"><span class="tag">Opção C · Barra de pílulas</span>
+<p class="what">Uma única barra branca com as partes como pílulas, no estilo do menu superior (que já existe no app). A atual em Midnight Ink, as lidas com número em azul. É a mais compacta e a mais próxima do resto da interface.</p>
+<div class="stage"><div class="band">Welcome to Alaio</div><div class="pad">
+<div class="c">
+<div class="read"><i>✓</i>Why Alaio, why now</div>
+<div class="cur"><i>2</i>Alaio in numbers</div><div><i>3</i>Who trusts us</div><div><i>4</i>How you earn</div><div><i>5</i>Partners like you</div><div><i>6</i>Team and path</div></div></div></div></div>
+</body></html>
