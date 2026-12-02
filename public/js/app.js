@@ -105,7 +105,14 @@ function renderHeader(route) {
 }
 
 /* ---------- content sections (ported from the draft) ---------- */
-const itemHTML = it => typeof it === 'string' ? `<li>${it}</li>` : `<li class="${it.k ? 'key' : ''}">${it.t}</li>`;
+const CK_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const TITLE_RE = /^([^:<]{2,48}):\s+([\s\S]+)$/;
+function itemsHTML(items, tight) {
+  const o = items.map(it => (typeof it === 'string' ? { t: it } : it)).map(it => { const m = TITLE_RE.exec(String(it.t)); return { k: !!it.k, title: m ? m[1] : '', body: m ? m[2] : it.t }; });
+  const titled = o.filter(x => x.title).length;
+  if (o.length >= 2 && titled >= 2 && titled * 2 >= o.length) return `<div class="tiles2${tight ? ' tight' : ''}">${o.map(x => `<div class="tl2${x.k ? ' k' : ''}"><span class="ck">${CK_SVG}</span>${x.title ? `<b>${x.title}</b>` : ''}<p>${x.body}</p></div>`).join('')}</div>`;
+  return `<ul class="chk${tight ? ' tight' : ''}">${o.map(x => `<li class="${x.k ? 'k' : ''}"><span class="ck">${CK_SVG}</span><div>${x.title ? `<b>${x.title}</b> ` : ''}${x.body}</div></li>`).join('')}</ul>`;
+}
 const RICON = { Page: 'globe', PDF: 'file', Helpdesk: 'buoy', FAQ: 'help', Store: 'bag', Tool: 'spark', Portal: 'users', Email: 'mail', Profile: 'user' };
 const KIND = { Page: 'pill-info', PDF: 'pill-danger', Helpdesk: 'pill-violet', FAQ: 'pill-accent', Store: 'pill-warn', Tool: 'pill-accent', Portal: 'pill-info', Email: 'pill-muted', Profile: 'pill-info' };
 const CONTACT_ICONS = {
@@ -128,13 +135,13 @@ function teamHTML() {
     : infoBox(t('managerTbdT'), t('managerTbd', { region: rn })).replace('margin-top:0', 'margin-top:0;margin-bottom:14px');
   return regionSel() + feat + `<div class="tgrid">${rest.map(m => `<div class="tm"><img src="${img(m.img)}" alt=""><div><div class="tn">${esc(m.n)}</div><div class="tr">${esc(m.r)}${m.reg ? ' · ' + esc(m.reg) : ''}</div><p>${m.d}</p>${contactsHTML(m)}</div></div>`).join('')}</div>`;
 }
-function sectionHTML(s, pos = 0) {
+function sectionHTML(s, pos = 0, flip = false, partNo = 1) {
   let b = ''; const FIG = S.shared.FIG;
-  (s.text || []).forEach(x => { b += `<p class="body">${x}</p>`; });
+  (s.text || []).forEach((x, i) => { b += `<p class="body${i === 0 ? ' lead' : ''}">${x}</p>`; });
   if (s.gc) b += `<div class="gcm">${s.gc.map(([n, ti, sub, x, r]) => `<div class="gm"><span class="stage-pill pill-violet">${t('module', { n })}</span><div class="gt">${ti}</div><div class="gs">${sub}</div><p>${x}</p><div class="gr">${svg('check', 'var(--accent)', 13)} ${r}</div></div>`).join('')}</div>`;
   if (s.fig) b += `<div class="fig">${FIG[s.fig]}</div>${s.figCap ? `<div class="fig-cap">${s.figCap}</div>` : ''}`;
   if (s.steps) b += `<ol class="steps">${s.steps.map(([ti, x]) => `<li><b>${ti}</b>${x}</li>`).join('')}</ol>`;
-  if (s.items) b += `<ul class="points"${s.steps ? ' style="margin-top:14px"' : ''}>${s.items.map(itemHTML).join('')}</ul>`;
+  if (s.items) b += itemsHTML(s.items, !!s.steps);
   if (s.deal) b += `<div class="deal"><div class="side"><h4>${t('alaioBrings')}</h4><ul class="points">${s.deal.alaio.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="side partner"><h4>${t('youBring')}</h4><ul class="points">${s.deal.partner.map(x => `<li>${x}</li>`).join('')}</ul></div></div><div class="principle">${s.principle}</div>`;
   if (s.plan) b += `<div class="journey">${s.plan.map(p => `<div class="stage"><div class="days">${p.d}</div><div class="t">${p.t}</div><p>${p.p}</p>${p.l ? `<ul>${p.l.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>`;
   if (s.stats) b += `<div class="stats-grid">${s.stats.map(([v, l]) => `<div class="st"><div class="sv">${v}</div><div class="sl">${l}</div></div>`).join('')}</div>${s.cap ? `<div class="fig-cap">${s.cap}</div>` : ''}`;
@@ -150,8 +157,8 @@ function sectionHTML(s, pos = 0) {
   if (s.stories) b += `<div class="stories">${s.stories.map(x => `<div class="story"><div class="story-head"><img src="${img(x.img)}" alt=""><div><div class="n">${x.n}</div><div class="w">${x.w}</div></div></div><p>${x.p}</p><div class="lesson">${x.l}</div></div>`).join('')}</div>`;
   if (s.regionNote && s.regionNote[S.region]) { const c = s.regionNote[S.region]; b += `<div class="callout info"><span class="ci">${svg('info', 'var(--info)')}</span><div><b>${c.t} <span class="stage-pill pill-muted">${t('regionOnly', { region: S.ui.REGIONS[S.region] })}</span></b><span>${c.x}</span></div></div>`; }
   if (s.callout) { const c = s.callout; const ic = c.k === 'tip' ? svg('bulb', 'var(--accent)') : c.k === 'warn' ? svg('alert', 'var(--danger)') : svg('info', 'var(--info)'); b += `<div class="callout ${c.k}"><span class="ci">${ic}</span><div><b>${c.t}</b><span>${c.x}</span></div></div>`; }
-  const aside = s.aside === 'allinone' ? `<div class="secaside">${allInOneHTML()}</div>` : s.img ? `<div class="secaside small"><img class="secimg" src="${partImg(s.img)}" alt="${esc(s.h)}" loading="lazy"></div>` : '';
-  return `<div class="card${s.w === 'full' ? ' full' : ''}${pos % 2 ? ' flip' : ''}"><h3>${s.h}</h3>${aside}${b}</div>`;
+  const vis = s.aside === 'allinone' ? allInOneHTML() : s.img ? `<img class="trans" src="${partImg(s.img)}" alt="${esc(String(s.h).replace(/<[^>]+>/g, ''))}" loading="lazy">` : '';
+  return `<div class="card blk${s.w === 'full' ? ' full' : ''}${vis ? ' has-panel' : ''}${flip ? ' flip' : ''}"><div class="txt"><span class="bnum">${partNo}.${pos + 1}</span><h2 class="bh">${s.h}<i class="pdot"></i></h2>${b}</div>${vis ? `<div class="bpanel">${vis}</div>` : ''}</div>`;
 }
 const resourcesHTML = l => `<div class="card stack"><h3>${t('resources')}</h3><p class="caption">${t('resourcesCap')}</p><div class="resources">${(l.resources || []).map(r => `<a class="res" href="${esc(r.u)}" target="_blank" rel="noopener"><span class="ri">${svg(RICON[r.k] || 'globe', '#fff', 18)}</span><div><div class="rt">${r.t} <span class="stage-pill ${KIND[r.k] || 'pill-muted'}">${esc(r.k)}</span></div><div class="rd">${r.d}</div><div class="ru">${esc(r.u.replace(/^mailto:/, '').replace(/^https?:\/\//, ''))}</div></div></a>`).join('')}</div></div>`;
 
@@ -350,7 +357,7 @@ function partBody(l) {
   const prev = i > 0 ? `<button class="btn ghost" data-prevpart>${t('prevPart')}</button>` : '<span></span>';
   const next = last ? `<button class="btn primary" data-tocheck>${svg('check', 'currentColor', 16)} ${t('toCheck')}</button>` : `<button class="btn primary" data-nextpart>${t('nextPart')} ${svg('arrow', 'currentColor', 16)}</button>`;
   return `<div class="phead" key="${i}"><div class="pht"><span class="pnum">${pad2(i + 1)}.</span><span class="ptag">${t('partOf', { n: i + 1, total: l.parts.length })}</span><h2>${esc(p.t)}<i class="pdot"></i></h2><p>${esc(p.d || '')}</p></div>${partVisual(p, l)}</div>
-  <div class="grid cols-2 psecs">${p.sec.map((k, j) => sectionHTML(l.sections[k], j)).join('')}</div>${last ? resourcesHTML(l) : ''}
+  <div class="grid cols-2 psecs">${(() => { let n = 0; return p.sec.map((k, j) => { const sec = l.sections[k], has = !!(sec.aside || sec.img); const html = sectionHTML(sec, j, has && n % 2 === 1, i + 1); if (has) n++; return html; }).join(''); })()}</div>${last ? resourcesHTML(l) : ''}
   <div class="pfoot">${prev}${next}</div>`;
 }
 function lessonView(l) {
