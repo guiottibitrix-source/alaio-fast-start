@@ -356,7 +356,7 @@ function lessonView(l) {
   const n = lessons().length, tool = toolOf(l.id);
   S.partIdx[l.id] ??= Math.max(0, l.parts.findIndex((_, i) => !partOpened(l, i)));
   const prev = l.id > 1 ? `<a class="btn ghost" href="#lesson-${l.id - 1}">${t('prevLesson')}</a>` : `<a class="btn ghost" href="#home">${t('courseHome')}</a>`;
-  return `<section class="lband" style="${tcStyle(tool)}"><div class="lb-in"><div class="lb-main"><div class="chips2"><span class="gchip">${t('lessonOf', { n: l.id, total: n })} · ${l.min} ${t('min')}</span>${statusPill(l.status)}</div><h1>${l.title}</h1><p>${l.objective}</p><div id="pseg">${partSeg(l)}</div></div>
+  return `<section class="lband lessonband" style="${tcStyle(tool)}"><div class="lb-in"><div class="lb-main"><div class="chips2"><span class="gchip">${t('lessonOf', { n: l.id, total: n })} · ${l.min} ${t('min')}</span>${statusPill(l.status)}</div><h1>${l.title}</h1><p>${l.objective}</p><div id="pseg">${partSeg(l)}</div></div>
     <div class="lb-art" aria-hidden="true"><span>${pad2(l.id)}</span></div></div></section>
   <div class="lwrap" style="${tcStyle(tool)}"><nav class="pnav" id="pnav" aria-label="${esc(t('partsNav'))}">${partsNav(l)}</nav>
   <div class="pbody" id="pbody">${partBody(l)}</div>

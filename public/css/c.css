@@ -317,3 +317,17 @@ button.bdg:hover{transform:translateY(-3px)}
 .card .body,.card ul.points,.card .callout{max-width:none}
 .card>.callout{clear:both}
 @media (max-width:900px){.secaside,.secaside.small{float:none;width:100%;max-width:440px;margin:6px auto 14px}}
+
+/* part navigation, option A: solid cards below the band, current = Midnight Ink */
+.lband.lessonband{padding-bottom:60px}
+.lwrap{margin-top:30px}
+.pnav{padding-top:0}
+.pc{background:var(--surf);border:1.5px solid var(--surf-b);color:var(--text-1);opacity:1}
+html[data-theme="light"] .pc{border-color:rgba(37,30,73,.14)}
+.pc.op,.pc.op:not(.cur){background:var(--tc);border-color:var(--tc);color:var(--tcf);opacity:1;padding:16px 18px}
+.pc.cur{background:#251E49;border-color:#251E49;color:#fff;padding:16px 18px;box-shadow:0 16px 34px rgba(37,30,73,.3);transform:translateY(-4px)}
+html[data-theme="dark"] .pc.cur{background:#fff;border-color:#fff;color:#251E49}
+.pc.op:before,.pc.cur:before{display:none}
+.pc .pst{background:#251E49;color:#fff}.pc.cur .pst{background:#FFD972;color:#251E49}
+html[data-theme="dark"] .pc.cur .pst{background:#251E49;color:#fff}
+html[data-theme="dark"] .pvis.photo{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 24px 50px rgba(0,0,0,.35)}
