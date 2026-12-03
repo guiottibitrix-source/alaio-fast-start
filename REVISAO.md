@@ -32,6 +32,11 @@ Marque conforme as telas forem revisadas. Estado: [x] feito e publicado · [ ] p
 - **Selos:** Bronze = lição concluída. Silver = + mínimo de links (30% do total, ao menos 3). Gold = + todos os essenciais e 80% do peso. Platinum = todos os links.
 - O selo **só sobe**, nunca desce. A lista de essenciais pode ser ajustada (revisar com o time).
 
+## Parte 3 da lição 1 (Who trusts us)
+- Foto do Partner Growth Contest no cabeçalho, com "Bitrix24" dos dois painéis legíveis trocado por Alaio (original e versão editada em `brand/reference/examples/`). Os textos pequenos nos cordões dos crachás não foram alterados.
+- Muro de 11 logos de clientes (links reais para as histórias do site), 6 badges de prêmios (G2, Capterra, Software Advice) e histórias em formato de conversa.
+- Pendente: links dos nomes citados (KPMG, GIGroup, Acrelec, FRoSTA, Asia Commercial Bank etc.), que não estão na página de testimonials.
+
 ## Perguntas para refazer dentro das lições
 - Quais links são "essenciais" (hoje é heurística)?
 - Parte curta que cabe na tela: aceitar movimento do mouse como interação?

@@ -255,5 +255,9 @@
  "linkPortalD": "Your account, store and clients",
  "homeAskT": "Questions? Ask Alaio AI",
  "homeAskD": "Answers come from the Partner FAQ, with links to the full articles.",
- "homeAskBtn": "Open the assistant"
+ "homeAskBtn": "Open the assistant",
+ "trustWallT": "Stories from real customers",
+ "trustWallD": "Select a logo to read the full story.",
+ "awardsT": "Recognized by independent reviewers",
+ "awardsD": "Awards earned on the main software review sites in 2026."
 }

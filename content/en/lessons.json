@@ -151,7 +151,101 @@
      "k": "tip",
      "t": "Use this in your pitch",
      "x": "Name drops open doors, especially with larger clients. Enterprise is a growing focus, so these references matter more every year."
-    }
+    },
+    "wall": [
+     {
+      "n": "Team Expansion",
+      "img": "team-expansion",
+      "tag": "Non-profit",
+      "u": "https://www.bitrix24.com/testimonials/doug-lucas.php"
+     },
+     {
+      "n": "Global Advisory Alliance",
+      "img": "gaa",
+      "tag": "Consulting",
+      "u": "https://www.bitrix24.com/testimonials/karel-krticka.php"
+     },
+     {
+      "n": "DIGITEXX",
+      "img": "digitexx",
+      "tag": "Vietnam",
+      "u": "https://www.bitrix24.com/testimonials/dr-do-thi-phuong-thao.php"
+     },
+     {
+      "n": "Celepar",
+      "img": "celepar",
+      "tag": "IT · Brazil",
+      "u": "https://www.bitrix24.com/testimonials/jefferson-rodrigo-bauer.php"
+     },
+     {
+      "n": "FullView Solutions",
+      "img": "fullview",
+      "tag": "Vibecode app",
+      "u": "https://www.bitrix24.com/testimonials/philip-pretorius.php"
+     },
+     {
+      "n": "VICASA International",
+      "img": "vicasa",
+      "tag": "Manufacturing",
+      "u": "https://www.bitrix24.com/testimonials/jimmy-vu.php"
+     },
+     {
+      "n": "EasyCIP",
+      "img": "easycip",
+      "tag": "GovTech · USA",
+      "u": "https://www.bitrix24.com/testimonials/chris-mills.php"
+     },
+     {
+      "n": "Ashraful Aid",
+      "img": "ashraful-aid",
+      "tag": "Humanitarian",
+      "u": "https://www.bitrix24.com/testimonials/suhail-wadee.php"
+     },
+     {
+      "n": "Franciscan Secretariat",
+      "img": "franciscan",
+      "tag": "Non-profit · Poland",
+      "u": "https://www.bitrix24.com/testimonials/fr-teofil-adam-czarniak-ofm.php"
+     },
+     {
+      "n": "Articolo 10",
+      "img": "articolo10",
+      "tag": "Non-profit · Italy",
+      "u": "https://www.bitrix24.com/testimonials/roberto-di-benedetto.php"
+     },
+     {
+      "n": "IMTS Institute",
+      "img": "imts",
+      "tag": "Education · India",
+      "u": "https://www.bitrix24.com/testimonials/kishor-kumar.php"
+     }
+    ],
+    "awards": [
+     {
+      "img": "g2-high-performer",
+      "alt": "G2 High Performer, Cloud Content Collaboration"
+     },
+     {
+      "img": "g2-easiest",
+      "alt": "G2 Easiest To Do Business With, AI Writing Assistant"
+     },
+     {
+      "img": "capterra-task",
+      "alt": "Capterra Shortlist 2026, Task Management"
+     },
+     {
+      "img": "capterra-crm",
+      "alt": "Capterra Shortlist 2026, CRM"
+     },
+     {
+      "img": "capterra-service",
+      "alt": "Capterra Shortlist 2026, Customer Service"
+     },
+     {
+      "img": "sa-front-runners",
+      "alt": "Software Advice Front Runners 2026, Business Intelligence"
+     }
+    ]
    },
    {
     "h": "What clients say",
@@ -166,7 +260,8 @@
       "n": "Team Expansion",
       "w": "Non-profit · ~50 countries",
       "p": "Staff avoided their old open-source CRM and kept their own spreadsheets. After comparing options including Salesforce, they unified CRM and contact center in Alaio and also cut telephony costs by 30%.",
-      "u": "https://www.bitrix24.com/testimonials/doug-lucas.php"
+      "u": "https://www.bitrix24.com/testimonials/doug-lucas.php",
+      "img": "team-expansion"
      },
      {
       "m": "5×",
@@ -182,7 +277,8 @@
       "n": "IMTS Institute",
       "w": "Education · India · 350+ staff",
       "p": "Inquiries from ads, social lead forms, the website, WhatsApp and calls now land in one Contact Center, cutting lost leads and speeding up responses.",
-      "u": "https://www.bitrix24.com/testimonials/kishor-kumar.php"
+      "u": "https://www.bitrix24.com/testimonials/kishor-kumar.php",
+      "img": "imts"
      },
      {
       "m": "Idea → app",
@@ -190,7 +286,8 @@
       "n": "FullView Solutions",
       "w": "Services company · Vibecode app",
       "p": "Built a quick time-capture app on Vibecode so staff log time without opening each task, while reports stay in native Alaio task tracking.",
-      "u": "https://www.bitrix24.com/testimonials/philip-pretorius.php"
+      "u": "https://www.bitrix24.com/testimonials/philip-pretorius.php",
+      "img": "fullview"
      }
     ]
    },
@@ -358,7 +455,7 @@
      5,
      6
     ],
-    "vis": "photo:people-badges"
+    "vis": "photo:summit"
    },
    {
     "t": "How you earn, how we work",

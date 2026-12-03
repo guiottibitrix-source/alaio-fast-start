@@ -147,7 +147,9 @@ function sectionHTML(s, pos = 0, flip = false, partNo = 1) {
   if (s.stats) b += `<div class="stats-grid">${s.stats.map(([v, l]) => `<div class="st"><div class="sv">${v}</div><div class="sl">${l}</div></div>`).join('')}</div>${s.cap ? `<div class="fig-cap">${s.cap}</div>` : ''}`;
   if (s.timeline) b += `<ol class="tl">${s.timeline.map(([y, x]) => `<li><span class="ty">${y}</span><span>${x}</span></li>`).join('')}</ol>`;
   if (s.logos) b += `<div class="logos">${s.logos.map(([g, arr]) => `<div class="lg"><div class="lgh">${g}</div><div class="lgc">${arr.map(x => `<span class="lchip">${x}</span>`).join('')}</div></div>`).join('')}</div>`;
-  if (s.customers) b += `<div class="cust">${s.customers.map(c => `<a class="cu" href="${esc(c.u)}" target="_blank" rel="noopener"><div class="cm">${c.m}</div><div class="cml">${c.ml}</div><div class="cn">${c.n}</div><div class="cw">${c.w}</div><p>${c.p}</p><span class="cr">${t('readStory')} ${svg('ext', 'currentColor', 13)}</span></a>`).join('')}</div>`;
+  if (s.wall) b += `<div class="wallh"><h4>${t('trustWallT')}</h4><p>${t('trustWallD')}</p></div><div class="logowall">${s.wall.map(w => `<a class="lw" href="${esc(w.u)}" target="_blank" rel="noopener"><span class="lwi"><img src="${trustImg(w.img)}" alt="" loading="lazy"></span><b>${esc(w.n)}</b><small>${esc(w.tag)}</small></a>`).join('')}</div>`;
+  if (s.awards) b += `<div class="awards"><div class="awh"><h4>${t('awardsT')}</h4><p>${t('awardsD')}</p></div><div class="awrow">${s.awards.map(a => `<span class="awb"><img src="${trustImg(a.img)}" alt="${esc(a.alt)}" title="${esc(a.alt)}" loading="lazy"></span>`).join('')}</div></div>`;
+  if (s.customers) b += `<div class="sayw">${s.customers.map((c, i) => `<div class="say${i % 2 ? ' r' : ''}">${c.img ? `<span class="cav"><img src="${trustImg(c.img)}" alt="" loading="lazy"></span>` : `<span class="cav ini" aria-hidden="true">${esc(initials(String(c.n).replace(/<[^>]+>/g, '')))}</span>`}<div class="bub"><div class="bhd"><b>${c.n}</b><span>${c.w}</span></div><div class="met"><strong>${c.m}</strong><em>${c.ml}</em></div><p>${c.p}</p><a class="ext" href="${esc(c.u)}" target="_blank" rel="noopener">${t('readStory')} ${svg('ext', 'currentColor', 13)}</a></div></div>`).join('')}</div>`;
   if (s.team) b += teamHTML();
   if (s.mentors) b += mentorsHTML();
   if (s.calc) b += calcHTML();
@@ -514,6 +516,7 @@ function gotoLessons() { const go = () => $('#lessons')?.scrollIntoView({ behavi
 
 /* ---------- AI assistant: answers from the Partner FAQ ---------- */
 const AXIS = '/assets/brand/axis-face.png';
+const trustImg = n => `/assets/trust/${encodeURIComponent(n)}.png?v=${S.ver || '0'}`;
 const partImg = n => `/assets/parts/${encodeURIComponent(n)}.webp?v=${S.ver || '0'}`;   // version in the URL: a new deploy always shows new images
 const botAv = () => `<span class="aav bot"><img src="${AXIS}" alt=""></span>`;
 const meAv = () => { const ph = safePhoto(S.user.photo); return `<span class="aav me">${ph ? `<img src="${esc(ph)}" alt="" referrerpolicy="no-referrer">` : esc(initials(S.user.name))}</span>`; };

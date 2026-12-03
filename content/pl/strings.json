@@ -250,5 +250,9 @@
  "linkPortalD": "Konto, sklep i klienci",
  "homeAskT": "Pytania? Proszę zapytać AI Alaio",
  "homeAskD": "Odpowiedzi pochodzą z FAQ dla Partnerów, z linkami do pełnych artykułów.",
- "homeAskBtn": "Otwórz asystenta"
+ "homeAskBtn": "Otwórz asystenta",
+ "trustWallT": "Historie prawdziwych klientów",
+ "trustWallD": "Proszę kliknąć logo, aby przeczytać pełną historię.",
+ "awardsT": "Wyróżnienia niezależnych recenzentów",
+ "awardsD": "Nagrody z głównych serwisów z recenzjami oprogramowania w 2026 roku."
 }
