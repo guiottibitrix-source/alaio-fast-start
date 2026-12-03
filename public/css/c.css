@@ -385,3 +385,6 @@ html[data-theme] .tl2.k b,html[data-theme] .tl2.k p{color:#fff}
 .ck,html[data-theme="dark"] .ck{background:#7438E3;color:#fff}
 .chk li.k .ck,.tl2.k .ck{background:#7438E3;color:#fff}
 .tl2.k .ck{background:#FFD972;color:#251E49}
+
+.pvis.globe{position:relative}
+.pvis.globe .gl-logo{position:absolute;left:50%;top:50%;width:46%;height:auto;transform:translate(-50%,-50%);pointer-events:none}
