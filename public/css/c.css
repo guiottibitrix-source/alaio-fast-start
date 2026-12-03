@@ -427,3 +427,13 @@ html[data-theme="dark"] .bub p{color:rgba(255,255,255,.9)}html[data-theme="dark"
 .cav.ini{width:72px;border-radius:50%}
 @media (max-width:900px){.cav{width:84px;height:60px}.cav.ini{width:60px}}
 .cav img{max-height:50px;width:auto}.cav.ini{padding:0}
+
+/* testimonial authors: real photos */
+.cav.ph{width:84px;height:84px;border-radius:50%;padding:0;border:3px solid #fff;background:#fff}
+.cav.ph img{width:100%;height:100%;max-height:none;object-fit:cover;border-radius:50%}
+.say .bub .bhd span{flex-basis:100%}
+/* awards: only the purple panel, badges evenly spread */
+.awards{padding:30px 34px}
+.awrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;justify-items:center;align-items:center}
+.awb{width:min(124px,100%);height:142px}
+@media (max-width:900px){.awrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 0}.cav.ph{width:64px;height:64px}}

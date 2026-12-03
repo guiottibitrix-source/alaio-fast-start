@@ -261,7 +261,10 @@
       "w": "Non-profit · ~50 countries",
       "p": "Staff avoided their old open-source CRM and kept their own spreadsheets. After comparing options including Salesforce, they unified CRM and contact center in Alaio and also cut telephony costs by 30%.",
       "u": "https://www.bitrix24.com/testimonials/doug-lucas.php",
-      "img": "team-expansion"
+      "img": "team-expansion",
+      "photo": "person-doug",
+      "person": "Doug Lucas",
+      "role": "Founder and President"
      },
      {
       "m": "5×",
@@ -269,7 +272,10 @@
       "n": "Survival Skills",
       "w": "Training center · Vietnam",
       "p": "No one knew which document was the latest or where a client’s phone number was. With CRM automation, analytics and calendar integration, the same team now serves five times as many clients.",
-      "u": "https://www.bitrix24.com/testimonials/thai-binh-ho.php"
+      "u": "https://www.bitrix24.com/testimonials/thai-binh-ho.php",
+      "photo": "person-thai",
+      "person": "Thai Binh Ho",
+      "role": ""
      },
      {
       "m": "1 inbox",
@@ -278,7 +284,10 @@
       "w": "Education · India · 350+ staff",
       "p": "Inquiries from ads, social lead forms, the website, WhatsApp and calls now land in one Contact Center, cutting lost leads and speeding up responses.",
       "u": "https://www.bitrix24.com/testimonials/kishor-kumar.php",
-      "img": "imts"
+      "img": "imts",
+      "photo": "person-kishor",
+      "person": "Kishor Kumar",
+      "role": ""
      },
      {
       "m": "Idea → app",
@@ -287,7 +296,10 @@
       "w": "Services company · Vibecode app",
       "p": "Built a quick time-capture app on Vibecode so staff log time without opening each task, while reports stay in native Alaio task tracking.",
       "u": "https://www.bitrix24.com/testimonials/philip-pretorius.php",
-      "img": "fullview"
+      "img": "fullview",
+      "photo": "person-philip",
+      "person": "Philip Pretorius",
+      "role": "Director"
      }
     ]
    },
