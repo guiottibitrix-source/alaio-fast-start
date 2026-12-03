@@ -388,3 +388,4 @@ html[data-theme] .tl2.k b,html[data-theme] .tl2.k p{color:#fff}
 
 .pvis.globe{position:relative}
 .pvis.globe .gl-logo{position:absolute;left:50%;top:50%;width:46%;height:auto;transform:translate(-50%,-50%);pointer-events:none}
+.pvis.globe .gl-logo{filter:drop-shadow(0 1px 3px rgba(60,20,140,.55)) drop-shadow(0 0 8px rgba(116,56,227,.35))}
