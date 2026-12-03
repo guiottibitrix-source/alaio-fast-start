@@ -1,0 +1,298 @@
+{
+ "ui": {
+  "title": "Usługi, które rozwijają Państwa biznes",
+  "sub": "Skrót Playbooka usług partnerskich: co sprzedają Państwo wokół licencji, jak to wycenić i jak zaoferować.",
+  "download": "Pobierz pełny playbook (PDF)",
+  "dlmeta": "13 stron · {lang}",
+  "other": "Inne języki",
+  "tabs": [
+   "Usługi",
+   "AI z Vibe+",
+   "Ceny",
+   "Rynek",
+   "Pakiety",
+   "Wskazówki"
+  ],
+  "effort": "Typowy nakład pracy",
+  "sold": "Najlepiej sprzedawane jako",
+  "new": "Nowość 2026",
+  "local": "Państwa rynek",
+  "seemore": "Pełną tabelę znajdą Państwo w PDF",
+  "marketIntro": "Publiczne przedziały cen, aby zrozumieć rynek. To nie jest rekomendacja."
+ },
+ "file": "Alaio_Partner_Services_Playbook_PL.pdf",
+ "langs": {
+  "en": {
+   "name": "English",
+   "file": "Alaio_Partner_Services_Playbook_EN.pdf"
+  },
+  "pt-BR": {
+   "name": "Português",
+   "file": "Alaio_Partner_Services_Playbook_PT-BR.pdf"
+  },
+  "de": {
+   "name": "Deutsch",
+   "file": "Alaio_Partner_Services_Playbook_DE.pdf"
+  },
+  "es": {
+   "name": "Español",
+   "file": "Alaio_Partner_Services_Playbook_ES.pdf"
+  },
+  "pl": {
+   "name": "Polski",
+   "file": "Alaio_Partner_Services_Playbook_PL.pdf"
+  }
+ },
+ "svc": [
+  {
+   "t": "Wdrożenie i konfiguracja",
+   "d": "Uruchomienie klienta z konfiguracją dopasowaną do jego rzeczywistego sposobu pracy.",
+   "sold": "Projekt za stałą cenę",
+   "effort": "17–70+ godz.",
+   "tags": null
+  },
+  {
+   "t": "Doradztwo i projektowanie procesów",
+   "d": "Zrozumienie biznesu, zanim dotkną Państwo systemu, aby Alaio wspierało cele klienta.",
+   "sold": "Płatne discovery lub godzinowo",
+   "effort": "5–30 godz.",
+   "tags": null
+  },
+  {
+   "t": "Szkolenia i rozwój kompetencji",
+   "d": "Dopilnowanie, aby każdy zespół korzystał z tego, co skonfigurowano, by inwestycja się zwróciła.",
+   "sold": "Za sesję lub za dzień",
+   "effort": "2–8 godz. na zespół",
+   "tags": null
+  },
+  {
+   "t": "Wsparcie i sukces klienta",
+   "d": "Bycie blisko po uruchomieniu: odpowiadanie na pytania, usuwanie problemów i rozwijanie konfiguracji razem z klientem.",
+   "sold": "Miesięczny abonament",
+   "effort": "10–50 godz. / mies.",
+   "tags": null
+  },
+  {
+   "t": "Integracje i rozwiązania na zamówienie",
+   "d": "Połączenie Alaio z resztą systemów klienta i zbudowanie tego, czego nie ma w standardzie.",
+   "sold": "Projekt za stałą cenę",
+   "effort": "10–65+ godz.",
+   "tags": null
+  },
+  {
+   "t": "Usługi AI z Vibe+",
+   "d": "Najnowsza rodzina: konfiguracja CoPilot, agenci AI, automatyzacje i aplikacje AI na zamówienie z Alaio Vibecode. Szczegóły na kolejnych dwóch stronach.",
+   "sold": null,
+   "effort": null,
+   "tags": [
+    "NOWOŚĆ 2026",
+    "PROJEKT + MIESIĘCZNA OBSŁUGA AI"
+   ]
+  }
+ ],
+ "ai": {
+  "title": [
+   "Sprzedawajcie AI na bazie Alaio,",
+   "a nie zamiast Alaio"
+  ],
+  "intro": "Plany Vibe+ dodają do Alaio narzędzia do budowania z AI. Dla partnerów oznacza to nową linię projektów i miesięcznej obsługi AI, opartą na własnych danych i bezpieczeństwie klienta.",
+  "offers": [
+   [
+    "Warsztat gotowości na AI",
+    "Półdniowy lub całodniowy warsztat: mapowanie procesów, wybór zastosowań AI, dobór właściwego planu Vibe+ i przygotowanie mapy drogowej."
+   ],
+   [
+    "CoPilot dla CRM i rozmów",
+    "Podsumowania rozmów, automatyczne wypełnianie pól, skrypty sprzedaży, analiza głosu, rekomendacje po rozmowie i własne role CoPilot."
+   ],
+   [
+    "Chatbot AI dla klientów",
+    "Bot w Open Channels, WhatsApp lub na stronie, który odpowiada z użyciem AI i w razie potrzeby przekazuje rozmowę człowiekowi."
+   ],
+   [
+    "Aplikacja AI na zamówienie",
+    "Wewnętrzna aplikacja dla klienta (panel, portal, kalkulator, integracja) opublikowana w katalogu jego konta."
+   ],
+   [
+    "Autonomiczny agent AI",
+    "Agent wykonujący zadania w CRM, zadaniach i usługach zewnętrznych na własnym, bezpiecznym serwerze."
+   ],
+   [
+    "Automatyzacja procesów z AI",
+    "Procesy i reguły automatyzacji z krokami AI, sprzedażą dodatkową z AI i inteligentnymi oddzwonieniami."
+   ],
+   [
+    "Podłączenie zewnętrznego AI (MCP)",
+    "Połączenie ChatGPT, Claude lub wewnętrznych narzędzi AI z portalem z właściwymi uprawnieniami."
+   ],
+   [
+    "Miesięczna obsługa AI",
+    "Monitoring, dopracowywanie promptów, nowe automatyzacje, szkolenia i kontrola wydatków na kredyty."
+   ]
+  ],
+  "prices": "Miesięczne ceny katalogowe (gru 2026): Basic Vibe+ US$ 89 · Standard Vibe+ US$ 199 · Professional Vibe+ US$ 399 · Enterprise Vibe+ od US$ 799, za organizację. Przy płatności rocznej obowiązuje rabat; aktualne oferty na bitrix24.com/prices.",
+  "warn": [
+   "Sprzedawajcie rezultat, nie tokeny.",
+   "Wykazujcie Państwo swoje honoraria za budowę i obsługę oddzielnie od kredytów Vibe i zużycia AI oraz z góry ustalcie, kto za nie płaci. Vibecode jest w wersji beta: przed wyceną proszę sprawdzić aktualne warunki na vibecode.bitrix24.com/pricing."
+  ]
+ },
+ "pricing": {
+  "intro": "Nie istnieje jeden cennik odpowiedni dla każdego partnera. Większość doświadczonych partnerów łączy dwa lub trzy z tych modeli i zawsze sprzedaje godziny opłacone z góry, nigdy otwartych godzin rozliczanych z opóźnieniem.",
+  "models": [
+   [
+    "Godziny opłacone z góry",
+    "Pula godzin kupiona z wyprzedzeniem na wsparcie, dostosowania i małe projekty.",
+    "Stałe wsparcie, klienci ze zmiennymi potrzebami"
+   ],
+   [
+    "Projekt za stałą cenę",
+    "Jasny zakres dostarczony za jedną cenę: wdrożenie, integracja, aplikacja na zamówienie.",
+    "Wdrożenia i integracje"
+   ],
+   [
+    "Pakiety w poziomach",
+    "Pakiety Starter, Growth i Advanced zdefiniowane liczbą użytkowników, zakresem i wsparciem.",
+    "Małe firmy, które chcą porównać i szybko zdecydować"
+   ],
+   [
+    "Miesięczny abonament",
+    "Stała miesięczna opłata za uzgodnioną liczbę godzin, czas reakcji i przeglądy.",
+    "Wsparcie, sukces klienta, obsługa AI"
+   ],
+   [
+    "Płatne discovery",
+    "Krótki, płatny warsztat zakończony mapami procesów, zakresem i ofertą.",
+    "Projekty złożone lub niejasne"
+   ],
+   [
+    "Cena oparta na wartości",
+    "Cena odzwierciedla rezultat dla klienta (zaoszczędzone godziny, zdobyty przychód), a nie tylko Państwa czas.",
+    "Doświadczeni partnerzy z udokumentowanymi wynikami"
+   ]
+  ]
+ },
+ "market": {
+  "cols": {
+   "service": "USŁUGA",
+   "based": "NA PODSTAWIE",
+   "us": "USA (USD)",
+   "eu": "EUROPA ZACHODNIA (EUR)"
+  },
+  "rows": [
+   {
+    "s": "Konsultant / analityk biznesowy, za godzinę",
+    "us": "US$ 100–200 (consultoras) · US$ 40–100 (freelancers)",
+    "eu": "€ 80–120",
+    "loc": "PLN 250–500 /h †"
+   },
+   {
+    "s": "Programista / integrator, za godzinę",
+    "us": "US$ 50–150",
+    "eu": "€ 80–100",
+    "loc": "PLN 180–350 /h †"
+   },
+   {
+    "s": "Płatne discovery / warsztat procesowy",
+    "us": "US$ 1 000–5 000",
+    "eu": "€ 350–4 000",
+    "loc": "b/d"
+   },
+   {
+    "s": "Wdrożenie: małe (≤10 użytkowników, konfiguracja podstawowa)",
+    "us": "US$ 1 500–5 000",
+    "eu": "€ 1 500–5 000",
+    "loc": "b/d"
+   },
+   {
+    "s": "Wdrożenie: średnie (10–50 użytkowników, automatyzacja, szkolenia)",
+    "us": "US$ 5 000–15 000",
+    "eu": "€ 5 000–15 000",
+    "loc": "b/d"
+   },
+   {
+    "s": "Wdrożenie: zaawansowane (50+ użytkowników, integracje, rozwój)",
+    "us": "US$ 15 000–50 000+",
+    "eu": "€ 15 000–40 000+",
+    "loc": "b/d"
+   },
+   {
+    "s": "Szkolenie, za pół dnia lub dzień",
+    "us": "US$ 500–900",
+    "eu": "€ 640–960",
+    "loc": "b/d"
+   },
+   {
+    "s": "Jedna integracja (ERP, e-commerce lub telefonia)",
+    "us": "US$ 2 000–10 000",
+    "eu": "€ 2 000–10 000",
+    "loc": "b/d"
+   },
+   {
+    "s": "Abonament wsparcia, 10–20 godz. / mies.",
+    "us": "US$ 1 650–3 800 / mo",
+    "eu": "€ 500–2 500 / mo",
+    "loc": "b/d"
+   },
+   {
+    "s": "Zarządzany administrator CRM („Admin as a Service”)",
+    "us": "US$ 4 800–9 500 / mo",
+    "eu": "b/d",
+    "loc": "b/d"
+   }
+  ],
+  "local": "POLSKA (PLN)",
+  "warn": [
+   "Badanie, nie rekomendacja.",
+   "Te przedziały pochodzą z wewnętrznego researchu i źródeł publicznych (grudzień 2026) i służą jedynie poznaniu orientacyjnego poziomu rynku. Cena jest Państwa decyzją, zależną od kosztów, zespołu, specjalizacji, lokalizacji i dostarczanej wartości."
+  ],
+  "note": "Kolumna lokalna: wartości publikowane przez firmy z Państwa rynku, zebrane w grudniu 2026; „b/d” oznacza, że nie znaleziono wiarygodnego źródła publicznego."
+ },
+ "pack": {
+  "intro": "Wielu partnerów woli ofertę szytą na miarę po krótkiej diagnozie. Zakresy referencyjne nadal pomagają: przyspieszają wycenę i ułatwiają porównanie oferty. Cenę każdego pakietu ustalają Państwo samodzielnie.",
+  "tiers": [
+   [
+    "DO 10 UŻYTKOWNIKÓW",
+    "Starter",
+    "Dla małych zespołów, które muszą szybko ruszyć."
+   ],
+   [
+    "10–50 UŻYTKOWNIKÓW",
+    "Growth",
+    "Dla rosnących firm, które chcą automatyzacji i adopcji."
+   ],
+   [
+    "50+ UŻYTKOWNIKÓW",
+    "Advanced",
+    "Dla złożonych operacji z integracjami i rozwiązaniami na zamówienie."
+   ]
+  ],
+  "set": [
+   "Cenę ustalają Państwo.",
+   "Proszę użyć badania rynku ze strony 09 i promptów ze strony 10 jako punktu wyjścia. Subskrypcja Alaio jest oferowana osobno w cenie oficjalnej."
+  ]
+ },
+ "tips": {
+  "grow": [
+   "Proszę obliczyć rzeczywisty koszt godziny, zanim ustalą Państwo cenę.",
+   "Proszę wyceniać wartość postrzeganą przez klienta, a nie tylko czas.",
+   "Proszę sprzedawać minimalne pakiety godzin, by zabezpieczyć przepływy pieniężne i planować obłożenie.",
+   "Proszę zamieniać każdy projekt w abonament: wsparcie, przeglądy, obsługa AI.",
+   "Proszę mieć gotowe pakiety referencyjne, by wyceniać szybciej, a następnie je dopasowywać.",
+   "Proszę co roku przeglądać ceny w miarę rozwoju zespołu i wyników."
+  ],
+  "stats": [
+   [
+    "50%",
+    "z góry w projektach to norma; reszta przy uruchomieniu."
+   ],
+   [
+    "3",
+    "pakiety referencyjne wystarczą. Niech środkowy będzie oczywistym wyborem."
+   ],
+   [
+    "12 mies.",
+    "to dobry horyzont dla umowy wsparcia lub obsługi AI."
+   ]
+  ]
+ }
+}

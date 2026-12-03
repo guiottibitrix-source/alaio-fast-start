@@ -45,6 +45,7 @@ const REGION_BY_LANG = { 'pt-BR': 'BR', es: 'LATAM' };
 async function loadLang(lang) {
   const ui = await api('/api/ui/' + encodeURIComponent(lang));
   S.lang = ui.lang; S.strings = ui.strings; S.shared = ui.shared; S.shared.ICON.arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
+  S.pb = ui.playbook || null;
   S.ui = { TEAM: ui.TEAM || [], MENTORS: ui.MENTORS || [], REGIONS: ui.REGIONS || {}, RULES: ui.RULES || [] };
   document.documentElement.lang = S.lang;
   document.documentElement.dir = S.langs[S.lang]?.rtl ? 'rtl' : 'ltr';
@@ -135,6 +136,24 @@ function teamHTML() {
     : infoBox(t('managerTbdT'), t('managerTbd', { region: rn })).replace('margin-top:0', 'margin-top:0;margin-bottom:14px');
   return regionSel() + feat + `<div class="tgrid">${rest.map(m => `<div class="tm"><img src="${img(m.img)}" alt=""><div><div class="tn">${esc(m.n)}</div><div class="tr">${esc(m.r)}${m.reg ? ' · ' + esc(m.reg) : ''}</div><p>${m.d}</p>${contactsHTML(m)}</div></div>`).join('')}</div>`;
 }
+
+/* ---------- playbook summary (lesson 1, part 4) ---------- */
+function playbookHTML() {
+  const P = S.pb; if (!P) return '';
+  const u = P.ui, tabs = u.tabs, dl = f => `/downloads/${encodeURIComponent(f)}?v=${esc(S.ver || '0')}`;
+  const svcs = `<div class="pbgrid">${P.svc.map((x, i) => `<div class="pbc" style="--c:${['#5869EE', '#A677FC', '#EE5EA0', '#FF7073', '#FF9900', '#FFC800'][i]}"><span class="pbn">${String(i + 1).padStart(2, '0')}</span><b>${esc(x.t)}</b><p>${esc(x.d)}</p>${x.sold ? `<div class="pbm"><span>${esc(u.sold)}: <b>${esc(x.sold)}</b></span><span>${esc(u.effort)}: <b>${esc(x.effort)}</b></span></div>` : `<div class="pbm">${(x.tags || []).map(g => `<span class="pbpill">${esc(g)}</span>`).join('')}</div>`}</div>`).join('')}</div>`;
+  const ai = `<h4>${esc(P.ai.title.join ? P.ai.title.join(' ') : P.ai.title)}</h4><p class="body">${esc(P.ai.intro)}</p><div class="pbgrid two">${P.ai.offers.map(([a, b], i) => `<div class="pbc" style="--c:var(--accent)"><span class="pbn">${String(i + 1).padStart(2, '0')}</span><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('')}</div><p class="pbnote">${esc(P.ai.prices)}</p>${infoBox(esc(P.ai.warn[0]), esc(P.ai.warn[1]), '12px')}`;
+  const pr = `<p class="body">${esc(P.pricing.intro)}</p><div class="pbgrid">${P.pricing.models.map(([a, b, c], i) => `<div class="pbc" style="--c:${['#5869EE', '#A677FC', '#EE5EA0', '#FF7073', '#FF9900', '#FFC800'][i]}"><b>${esc(a)}</b><p>${esc(b)}</p><div class="pbm"><span>${esc(c)}</span></div></div>`).join('')}</div>`;
+  const m = P.market, mk = `<p class="body">${esc(u.marketIntro)}</p><div class="pbtw"><table class="pbt"><thead><tr><th>${esc(m.cols.service)}</th><th>${esc(m.cols.us)}</th><th>${esc(m.cols.eu)}</th>${m.local ? `<th class="loc">${esc(m.local)}</th>` : ''}</tr></thead><tbody>${m.rows.map(r => `<tr><td>${esc(r.s)}</td><td>${esc(r.us)}</td><td>${esc(r.eu)}</td>${m.local ? `<td class="loc${/†/.test(r.loc || '') ? ' dag' : ''}">${esc(r.loc || '')}</td>` : ''}</tr>`).join('')}</tbody></table></div><p class="pbnote">${esc(m.note)}</p>${infoBox(esc(m.warn[0]), esc(m.warn[1]), '10px')}`;
+  const pk = `<p class="body">${esc(P.pack.intro)}</p><div class="pbgrid three">${P.pack.tiers.map(([a, b, c], i) => `<div class="pbc" style="--c:${['#5869EE', '#A677FC', '#EE5EA0'][i]}"><span class="pbpill">${esc(a)}</span><b class="pbbig">${esc(b)}</b><p>${esc(c)}</p></div>`).join('')}</div>${infoBox(esc(P.pack.set[0]), esc(P.pack.set[1]), '12px')}`;
+  const tp = `<div class="pbgrid two"><div class="pbc" style="--c:#FF9900"><ul class="points">${P.tips.grow.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="pbstats">${P.tips.stats.map(([a, b]) => `<div class="pbs"><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join('')}</div></div>`;
+  const panels = [svcs, ai, pr, mk, pk, tp];
+  const others = Object.entries(P.langs).filter(([k]) => k !== S.lang);
+  return `<div class="pbk" id="pbk"><p class="body lead">${esc(u.sub)}</p>
+    <div class="pbdl"><a class="btn primary pbbtn" href="${dl(P.file)}" download>${svg('arrow', '#fff', 16)} ${esc(u.download)}</a><span class="pbmeta">${esc(u.dlmeta.replace('{lang}', (P.langs[S.lang] || {}).name || ''))}</span><span class="pbother">${esc(u.other)}: ${others.map(([k, v]) => `<a href="${dl(v.file)}" download>${esc(v.name)}</a>`).join(' · ')}</span></div>
+    <div class="pbtabs" role="tablist">${tabs.map((x, i) => `<button class="pbtab${i === 0 ? ' on' : ''}" data-pbt="${i}" role="tab">${esc(x)}</button>`).join('')}</div>
+    ${panels.map((h, i) => `<div class="pbp" data-pbp="${i}"${i ? ' hidden' : ''}>${h}</div>`).join('')}</div>`;
+}
 function sectionHTML(s, pos = 0, flip = false, partNo = 1) {
   let b = ''; const FIG = S.shared.FIG;
   (s.text || []).forEach((x, i) => { b += `<p class="body${i === 0 ? ' lead' : ''}">${x}</p>`; });
@@ -142,7 +161,8 @@ function sectionHTML(s, pos = 0, flip = false, partNo = 1) {
   if (s.fig) b += `<div class="fig">${FIG[s.fig]}</div>${s.figCap ? `<div class="fig-cap">${s.figCap}</div>` : ''}`;
   if (s.steps) b += `<ol class="steps">${s.steps.map(([ti, x]) => `<li><b>${ti}</b>${x}</li>`).join('')}</ol>`;
   if (s.items) b += itemsHTML(s.items, !!s.steps);
-  if (s.deal) b += `<div class="deal"><div class="side"><h4>${t('alaioBrings')}</h4><ul class="points">${s.deal.alaio.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="side partner"><h4>${t('youBring')}</h4><ul class="points">${s.deal.partner.map(x => `<li>${x}</li>`).join('')}</ul></div></div><div class="principle">${s.principle}</div>`;
+  if (s.playbook) b += playbookHTML();
+  if (s.deal) b += `<div class="deal"><i class="dd d1"></i><i class="dd d2"></i><i class="dd d3"></i><i class="dd d4"></i><div class="side"><h4>${t('alaioBrings')}</h4><ul class="points">${s.deal.alaio.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="side partner"><h4>${t('youBring')}</h4><ul class="points">${s.deal.partner.map(x => `<li>${x}</li>`).join('')}</ul></div></div><div class="principle">${s.principle}</div>`;
   if (s.plan) b += `<div class="journey">${s.plan.map(p => `<div class="stage"><div class="days">${p.d}</div><div class="t">${p.t}</div><p>${p.p}</p>${p.l ? `<ul>${p.l.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>`;
   if (s.stats) b += `<div class="stats-grid">${s.stats.map(([v, l]) => `<div class="st"><div class="sv">${v}</div><div class="sl">${l}</div></div>`).join('')}</div>${s.cap ? `<div class="fig-cap">${s.cap}</div>` : ''}`;
   if (s.timeline) b += `<ol class="tl">${s.timeline.map(([y, x]) => `<li><span class="ty">${y}</span><span>${x}</span></li>`).join('')}</ol>`;
@@ -588,6 +608,7 @@ window.addEventListener('hashchange', () => render(true));
 document.addEventListener('input', e => { if (e.target.id === 'cSlider') { S.calc.users = posToUsers(+e.target.value); updateCalc(); } });
 document.addEventListener('click', async e => {
   const el = e.target;
+  const pt = el.closest('[data-pbt]'); if (pt) { const k = pt.dataset.pbt, root = pt.closest('.pbk'); root.querySelectorAll('.pbtab').forEach(b => b.classList.toggle('on', b === pt)); root.querySelectorAll('.pbp').forEach(p => { p.hidden = p.dataset.pbp !== k; }); return; }
   const ca = el.closest('[data-app],[data-mkt],[data-line],[data-bill]');
   if (ca) { const d = ca.dataset;
     if (d.mkt) { S.calc.market = d.mkt; return refreshCalc(); }

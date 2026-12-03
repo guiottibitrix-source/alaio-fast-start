@@ -47,3 +47,10 @@ Marque conforme as telas forem revisadas. Estado: [x] feito e publicado · [ ] p
 - Formulário "Previsão de vendas" numa lição (sugestão: lição 5, parte "First steps"), com resumo enviado ao gerente.
 - API de login e de perfil do portal (badges Portal Pioneer e Profile Pro; também foto, empresa e nível).
 - Ícones Platinum e Training Provider (selo pequeno) e SVG dos selos.
+
+
+## Playbook (lição 1, parte 4)
+- Textos em `playbook/text_<idioma>.py` (EN, PT, DE, ES, PL); `python3 playbook/check.py` valida paridade.
+- Dados de mercado em `playbook/market.py` (só valores com fonte; † fonte única; n/d sem fonte). Pesquisa local fraca: coletar cotações reais dos parceiros por país.
+- Gerar: `python3 playbook/build.py <pasta>` e `NODE_PATH=/opt/node-tools/node_modules node playbook/render.cjs <pasta>`; copiar os PDFs para `public/downloads/`. Também gera `content/<idioma>/playbook.json` (resumo no app).
+- Afirmação não verificada vinda do PDF original: parceiros poloneses publicam PLN 230–420/h.

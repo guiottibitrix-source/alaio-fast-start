@@ -395,6 +395,11 @@
      "Your two home bases: the Partner Profile (account, store, clients, NFR) and the Partner Portal (community, tasks and your manager)",
      "Course 2 (Partner Growth) is your next step, and it’s required to reach Silver"
     ]
+   },
+   {
+    "h": "Services that grow your business",
+    "w": "full",
+    "playbook": true
    }
   ],
   "resources": [
@@ -474,6 +479,7 @@
     "d": "Your revenue sources and our deal",
     "sec": [
      7,
+     12,
      8
     ],
     "vis": "motif"

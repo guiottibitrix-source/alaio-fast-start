@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { LANGS, pickLang } from './lib/langs.js';
-import { loadLessons, loadUiData, loadShared, loadStrings } from './lib/content.js';
+import { loadLessons, loadPlaybook, loadUiData, loadShared, loadStrings } from './lib/content.js';
 import { createFileStore } from './lib/store.js';
 import * as course from './lib/course.js';
 import { signToken, verifyToken, gatewayUser } from './lib/auth.js';
@@ -99,7 +99,7 @@ export function createApp(opts = {}) {
 
   app.get('/api/config', (_q, r) => r.json({ authMode }));
   app.get('/api/languages', (_q, r) => r.json(LANGS));
-  app.get('/api/ui/:lang', (req, res) => res.json({ lang: pickLang(req.params.lang), ...loadUiData(pickLang(req.params.lang)), strings: loadStrings(pickLang(req.params.lang)), shared: loadShared() }));
+  app.get('/api/ui/:lang', (req, res) => res.json({ lang: pickLang(req.params.lang), ...loadUiData(pickLang(req.params.lang)), strings: loadStrings(pickLang(req.params.lang)), shared: loadShared(), playbook: loadPlaybook(pickLang(req.params.lang)) }));
   app.get('/api/me', needUser, (req, res) => res.json(req.user));
   app.get('/api/course', needUser, async (req, res) => {
     const lang = pickLang(req.query.lang);

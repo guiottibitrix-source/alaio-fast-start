@@ -1,0 +1,298 @@
+{
+ "ui": {
+  "title": "Services, die Ihr Geschäft wachsen lassen",
+  "sub": "Die Kurzfassung des Partner-Services-Playbooks: was Sie rund um die Lizenz verkaufen, wie Sie es bepreisen und anbieten.",
+  "download": "Vollständiges Playbook herunterladen (PDF)",
+  "dlmeta": "13 Seiten · {lang}",
+  "other": "Weitere Sprachen",
+  "tabs": [
+   "Services",
+   "KI mit Vibe+",
+   "Preise",
+   "Markt",
+   "Pakete",
+   "Tipps"
+  ],
+  "effort": "Typischer Aufwand",
+  "sold": "Am besten verkauft als",
+  "new": "Neu 2026",
+  "local": "Ihr Markt",
+  "seemore": "Die vollständige Tabelle finden Sie im PDF",
+  "marketIntro": "Öffentliche Preisspannen, um den Markt zu verstehen. Keine Empfehlung."
+ },
+ "file": "Alaio_Partner_Services_Playbook_DE.pdf",
+ "langs": {
+  "en": {
+   "name": "English",
+   "file": "Alaio_Partner_Services_Playbook_EN.pdf"
+  },
+  "pt-BR": {
+   "name": "Português",
+   "file": "Alaio_Partner_Services_Playbook_PT-BR.pdf"
+  },
+  "de": {
+   "name": "Deutsch",
+   "file": "Alaio_Partner_Services_Playbook_DE.pdf"
+  },
+  "es": {
+   "name": "Español",
+   "file": "Alaio_Partner_Services_Playbook_ES.pdf"
+  },
+  "pl": {
+   "name": "Polski",
+   "file": "Alaio_Partner_Services_Playbook_PL.pdf"
+  }
+ },
+ "svc": [
+  {
+   "t": "Implementierung und Konfiguration",
+   "d": "Den Kunden mit einer Einrichtung live bringen, die zu seiner tatsächlichen Arbeitsweise passt.",
+   "sold": "Festpreisprojekt",
+   "effort": "17–70+ h",
+   "tags": null
+  },
+  {
+   "t": "Beratung und Prozessdesign",
+   "d": "Das Geschäft verstehen, bevor man das System anfasst, damit Alaio die Ziele des Kunden unterstützt.",
+   "sold": "Bezahlte Discovery oder nach Stunden",
+   "effort": "5–30 h",
+   "tags": null
+  },
+  {
+   "t": "Schulung und Befähigung",
+   "d": "Sicherstellen, dass jedes Team nutzt, was eingerichtet wurde, damit sich die Investition auszahlt.",
+   "sold": "Pro Sitzung oder pro Tag",
+   "effort": "2–8 h pro Team",
+   "tags": null
+  },
+  {
+   "t": "Support und Customer Success",
+   "d": "Nach dem Go-live nah dranbleiben: Fragen beantworten, Probleme beheben und die Einrichtung mit dem Kunden weiterentwickeln.",
+   "sold": "Monatlicher Retainer",
+   "effort": "10–50 h / Monat",
+   "tags": null
+  },
+  {
+   "t": "Integrationen und individuelle Entwicklung",
+   "d": "Alaio mit dem Rest der Systemlandschaft des Kunden verbinden und bauen, was es von Haus aus nicht gibt.",
+   "sold": "Festpreisprojekt",
+   "effort": "10–65+ h",
+   "tags": null
+  },
+  {
+   "t": "KI-Services mit Vibe+",
+   "d": "Die neueste Familie: CoPilot-Einrichtung, KI-Agenten, Automatisierungen und individuelle KI-Apps mit Alaio Vibecode. Ausführlich auf den nächsten beiden Seiten.",
+   "sold": null,
+   "effort": null,
+   "tags": [
+    "NEU 2026",
+    "PROJEKT + MONATLICHER KI-BETRIEB"
+   ]
+  }
+ ],
+ "ai": {
+  "title": [
+   "KI on top von Alaio verkaufen,",
+   "nicht statt Alaio"
+  ],
+  "intro": "Vibe+-Tarife erweitern Alaio um Werkzeuge zum Bauen mit KI. Für Partner eröffnet das eine neue Reihe von Projekten und monatlichem KI-Betrieb, aufgebaut auf den eigenen Daten und der Sicherheit des Kunden.",
+  "offers": [
+   [
+    "KI-Readiness-Workshop",
+    "Ein Halbtages- oder Tagesworkshop: Prozesse abbilden, KI-Anwendungsfälle auswählen, den passenden Vibe+-Tarif wählen und eine Roadmap erstellen."
+   ],
+   [
+    "CoPilot für CRM und Anrufe",
+    "Anrufzusammenfassungen, automatische Feldausfüllung, Verkaufsskripte, Sprachanalyse, Empfehlungen nach dem Anruf und individuelle CoPilot-Rollen."
+   ],
+   [
+    "KI-Kundenchatbot",
+    "Ein Bot für Open Channels, WhatsApp oder die Website, der mit KI antwortet und bei Bedarf an einen Menschen übergibt."
+   ],
+   [
+    "Individuelle KI-App",
+    "Eine interne App für den Kunden (Dashboard, Portal, Rechner, Integration), veröffentlicht im Katalog des Kontos."
+   ],
+   [
+    "Autonomer KI-Agent",
+    "Ein Agent, der Aufgaben in CRM, Aufgaben und Drittdiensten auf seinem eigenen sicheren Server ausführt."
+   ],
+   [
+    "KI-Workflow-Automatisierung",
+    "Workflows und Automatisierungsregeln mit KI-Schritten, KI-Folgeverkäufen und intelligenten Rückrufen."
+   ],
+   [
+    "Externe KI-Anbindung (MCP)",
+    "ChatGPT, Claude oder interne KI-Tools mit den richtigen Berechtigungen an das Portal anbinden."
+   ],
+   [
+    "Monatlicher KI-Betrieb",
+    "Monitoring, Prompt-Optimierung, neue Automatisierungen, Schulung und Kontrolle der Credit-Ausgaben."
+   ]
+  ],
+  "prices": "Monatliche Listenpreise (Dez. 2026): Basic Vibe+ US$ 89 · Standard Vibe+ US$ 199 · Professional Vibe+ US$ 399 · Enterprise Vibe+ ab US$ 799, pro Organisation. Bei jährlicher Abrechnung gibt es Rabatt; aktuelle Angebote unter bitrix24.com/prices.",
+  "warn": [
+   "Verkaufen Sie das Ergebnis, nicht die Tokens.",
+   "Weisen Sie Ihre Honorare für Aufbau und Betrieb getrennt von Vibe-Credits und KI-Nutzung aus und klären Sie vorab, wer sie bezahlt. Vibecode befindet sich in der Beta: Prüfen Sie die aktuellen Bedingungen unter vibecode.bitrix24.com/pricing, bevor Sie ein Angebot machen."
+  ]
+ },
+ "pricing": {
+  "intro": "Es gibt keine einzelne Preisliste, die für jeden Partner passt. Die meisten erfahrenen Partner kombinieren zwei oder drei dieser Modelle und verkaufen immer vorausbezahlte, niemals offene, nachträglich abgerechnete Stunden.",
+  "models": [
+   [
+    "Vorausbezahlte Stunden",
+    "Ein im Voraus gekauftes Stundenkontingent für Support, Anpassungen und kleine Projekte.",
+    "Laufender Support, Kunden mit wechselnden Anforderungen"
+   ],
+   [
+    "Festpreisprojekt",
+    "Ein klarer Umfang, geliefert zu einem Preis: Implementierung, eine Integration, eine individuelle App.",
+    "Implementierungen und Integrationen"
+   ],
+   [
+    "Gestaffelte Pakete",
+    "Starter-, Growth- und Advanced-Pakete, definiert nach Benutzern, Umfang und Support.",
+    "Kleine Unternehmen, die vergleichen und schnell entscheiden wollen"
+   ],
+   [
+    "Monatlicher Retainer",
+    "Eine feste Monatsgebühr für eine vereinbarte Stundenzahl, Reaktionszeit und Reviews.",
+    "Support, Customer Success, KI-Betrieb"
+   ],
+   [
+    "Bezahlte Discovery",
+    "Ein kurzer, bezahlter Workshop, der mit Prozesslandkarten, Umfang und Angebot endet.",
+    "Komplexe oder unklare Projekte"
+   ],
+   [
+    "Wertbasierte Preisgestaltung",
+    "Der Preis spiegelt das Ergebnis für den Kunden wider (gesparte Stunden, gewonnener Umsatz), nicht nur Ihre Zeit.",
+    "Erfahrene Partner mit belegten Referenzen"
+   ]
+  ]
+ },
+ "market": {
+  "cols": {
+   "service": "SERVICE",
+   "based": "BASIEREND AUF",
+   "us": "USA (USD)",
+   "eu": "WESTEUROPA (EUR)"
+  },
+  "rows": [
+   {
+    "s": "Berater / Business Analyst, pro Stunde",
+    "us": "US$ 100–200 (consultoras) · US$ 40–100 (freelancers)",
+    "eu": "€ 80–120",
+    "loc": "€ 100–135 /h (Freelancer, netto)"
+   },
+   {
+    "s": "Entwickler / Integrator, pro Stunde",
+    "us": "US$ 50–150",
+    "eu": "€ 80–100",
+    "loc": "€ 80–100 /h"
+   },
+   {
+    "s": "Bezahlte Discovery / Prozessworkshop",
+    "us": "US$ 1.000–5.000",
+    "eu": "€ 350–4.000",
+    "loc": "k. A."
+   },
+   {
+    "s": "Implementierung: klein (≤10 Benutzer, Grundeinrichtung)",
+    "us": "US$ 1.500–5.000",
+    "eu": "€ 1.500–5.000",
+    "loc": "k. A."
+   },
+   {
+    "s": "Implementierung: mittel (10–50 Benutzer, Automatisierung, Schulung)",
+    "us": "US$ 5.000–15.000",
+    "eu": "€ 5.000–15.000",
+    "loc": "k. A."
+   },
+   {
+    "s": "Implementierung: fortgeschritten (50+ Benutzer, Integrationen, Entwicklung)",
+    "us": "US$ 15.000–50.000+",
+    "eu": "€ 15.000–40.000+",
+    "loc": "k. A."
+   },
+   {
+    "s": "Schulung, pro halbem Tag oder Tag",
+    "us": "US$ 500–900",
+    "eu": "€ 640–960",
+    "loc": "k. A."
+   },
+   {
+    "s": "Eine Integration (ERP, E-Commerce oder Telefonie)",
+    "us": "US$ 2.000–10.000",
+    "eu": "€ 2.000–10.000",
+    "loc": "k. A."
+   },
+   {
+    "s": "Support-Retainer, 10–20 h / Monat",
+    "us": "US$ 1.650–3.800 / mo",
+    "eu": "€ 500–2.500 / mo",
+    "loc": "k. A."
+   },
+   {
+    "s": "Verwaltetes CRM-Admin („Admin as a Service“)",
+    "us": "US$ 4.800–9.500 / mo",
+    "eu": "k. A.",
+    "loc": "k. A."
+   }
+  ],
+  "local": "DEUTSCHLAND (EUR)",
+  "warn": [
+   "Recherche, keine Empfehlung.",
+   "Diese Spannen stammen aus interner Recherche und öffentlichen Quellen (Dezember 2026) und dienen nur dazu, das ungefähre Marktniveau zu kennen. Ihr Preis ist Ihre Entscheidung, basierend auf Ihren Kosten, Ihrem Team, Ihrer Spezialisierung, Ihrem Standort und dem Wert, den Sie liefern."
+  ],
+  "note": "Lokale Spalte: von Firmen Ihres Marktes veröffentlichte Werte, erhoben im Dezember 2026; „k. A.“ bedeutet, dass keine verlässliche öffentliche Quelle gefunden wurde."
+ },
+ "pack": {
+  "intro": "Viele Partner bevorzugen nach einer kurzen Diagnose ein maßgeschneidertes Angebot. Referenzumfänge helfen trotzdem: Sie beschleunigen die Kalkulation und machen Ihr Angebot leicht vergleichbar. Den Preis jedes Pakets legen Sie fest.",
+  "tiers": [
+   [
+    "BIS 10 BENUTZER",
+    "Starter",
+    "Für kleine Teams, die schnell live gehen müssen."
+   ],
+   [
+    "10–50 BENUTZER",
+    "Growth",
+    "Für wachsende Unternehmen, die Automatisierung und Akzeptanz wollen."
+   ],
+   [
+    "50+ BENUTZER",
+    "Advanced",
+    "Für komplexe Abläufe mit Integrationen und Individualentwicklung."
+   ]
+  ],
+  "set": [
+   "Den Preis legen Sie fest.",
+   "Nutzen Sie die Marktrecherche auf Seite 09 und die Prompts auf Seite 10 als Ausgangspunkt. Das Alaio-Abonnement wird separat zum offiziellen Preis angeboten."
+  ]
+ },
+ "tips": {
+  "grow": [
+   "Berechnen Sie Ihre echten Stundenkosten, bevor Sie einen Preis festlegen.",
+   "Bepreisen Sie den vom Kunden wahrgenommenen Wert, nicht nur die Zeit.",
+   "Verkaufen Sie Mindeststundenpakete, um den Cashflow zu sichern und die Auslastung zu planen.",
+   "Machen Sie aus jedem Projekt einen Retainer: Support, Reviews, KI-Betrieb.",
+   "Halten Sie Referenzpakete bereit, um schneller zu kalkulieren, und passen Sie sie dann an.",
+   "Überprüfen Sie Ihre Preise jedes Jahr, wenn Team und Ergebnisse wachsen."
+  ],
+  "stats": [
+   [
+    "50 %",
+    "im Voraus bei Projekten sind üblich; der Rest beim Go-live."
+   ],
+   [
+    "3",
+    "Referenzpakete genügen. Machen Sie das mittlere zur naheliegenden Wahl."
+   ],
+   [
+    "12 Mon.",
+    "sind ein guter Horizont für einen Support- oder KI-Betriebsvertrag."
+   ]
+  ]
+ }
+}

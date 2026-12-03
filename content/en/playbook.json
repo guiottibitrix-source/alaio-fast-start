@@ -1,0 +1,298 @@
+{
+ "ui": {
+  "title": "Services that grow your business",
+  "sub": "The short version of the Partner Services Playbook: what to sell around the license, how to price it and how to propose it.",
+  "download": "Download the full playbook (PDF)",
+  "dlmeta": "13 pages · {lang}",
+  "other": "Other languages",
+  "tabs": [
+   "Services",
+   "AI with Vibe+",
+   "Pricing",
+   "Market",
+   "Packages",
+   "Tips"
+  ],
+  "effort": "Typical effort",
+  "sold": "Best sold as",
+  "new": "New in 2026",
+  "local": "Your market",
+  "seemore": "See the full table in the PDF",
+  "marketIntro": "Public price ranges, to understand the market. Not a recommendation."
+ },
+ "file": "Alaio_Partner_Services_Playbook_EN.pdf",
+ "langs": {
+  "en": {
+   "name": "English",
+   "file": "Alaio_Partner_Services_Playbook_EN.pdf"
+  },
+  "pt-BR": {
+   "name": "Português",
+   "file": "Alaio_Partner_Services_Playbook_PT-BR.pdf"
+  },
+  "de": {
+   "name": "Deutsch",
+   "file": "Alaio_Partner_Services_Playbook_DE.pdf"
+  },
+  "es": {
+   "name": "Español",
+   "file": "Alaio_Partner_Services_Playbook_ES.pdf"
+  },
+  "pl": {
+   "name": "Polski",
+   "file": "Alaio_Partner_Services_Playbook_PL.pdf"
+  }
+ },
+ "svc": [
+  {
+   "t": "Implementation and configuration",
+   "d": "Getting the client live on Alaio with a setup that matches how they really work.",
+   "sold": "Fixed-price project",
+   "effort": "17–70+ h",
+   "tags": null
+  },
+  {
+   "t": "Consulting and process design",
+   "d": "Understanding the business before touching the system, so Alaio supports the client’s goals.",
+   "sold": "Paid discovery or hourly",
+   "effort": "5–30 h",
+   "tags": null
+  },
+  {
+   "t": "Training and enablement",
+   "d": "Making sure every team uses what was configured, so the investment pays off.",
+   "sold": "Per session or per day",
+   "effort": "2–8 h per team",
+   "tags": null
+  },
+  {
+   "t": "Support and customer success",
+   "d": "Staying close after go-live: answering questions, fixing issues and evolving the setup as the client grows.",
+   "sold": "Monthly retainer",
+   "effort": "10–50 h / month",
+   "tags": null
+  },
+  {
+   "t": "Integrations and custom development",
+   "d": "Connecting Alaio to the rest of the client’s stack and building what does not exist out of the box.",
+   "sold": "Fixed-price project",
+   "effort": "10–65+ h",
+   "tags": null
+  },
+  {
+   "t": "AI services with Vibe+",
+   "d": "The newest family: CoPilot setup, AI agents, automations and custom AI apps built with Alaio Vibecode. Detailed on the next two pages.",
+   "sold": null,
+   "effort": null,
+   "tags": [
+    "NEW IN 2026",
+    "PROJECT + MONTHLY AI OPERATIONS"
+   ]
+  }
+ ],
+ "ai": {
+  "title": [
+   "Sell AI on top of Alaio,",
+   "not instead of it"
+  ],
+  "intro": "Vibe+ plans add AI-building tools to Alaio. For partners this opens a new line of projects and monthly AI operations, built on the client’s own data and security.",
+  "offers": [
+   [
+    "AI readiness workshop",
+    "A half-day or one-day session: map processes, pick AI use cases, choose the right Vibe+ plan and build a roadmap."
+   ],
+   [
+    "CoPilot for CRM and calls",
+    "Call summaries, field autocompletion, sales scripts, speech analytics, after-call recommendations and custom CoPilot roles."
+   ],
+   [
+    "AI customer chatbot",
+    "A bot for Open Channels, WhatsApp or the website that answers with AI and hands over to a human when needed."
+   ],
+   [
+    "Custom AI app",
+    "An internal app built for the client (dashboard, portal, calculator, integration) and published in the account’s catalog."
+   ],
+   [
+    "Autonomous AI agent",
+    "An agent that performs tasks in CRM, tasks and third-party services on its own secure server."
+   ],
+   [
+    "AI workflow automation",
+    "Workflows and automation rules with AI steps, AI repeat sales and smart callbacks."
+   ],
+   [
+    "External AI connection (MCP)",
+    "Connect ChatGPT, Claude or internal AI tools to the portal with the right permissions."
+   ],
+   [
+    "Monthly AI operations",
+    "Monitoring, prompt tuning, new automations, training and control of credit spend."
+   ]
+  ],
+  "prices": "Monthly list prices (Dec 2026): Basic Vibe+ US$ 89 · Standard Vibe+ US$ 199 · Professional Vibe+ US$ 399 · Enterprise Vibe+ from US$ 799, per organization. Annual billing is discounted; check bitrix24.com/prices for current offers.",
+  "warn": [
+   "Sell the outcome, not the tokens.",
+   "Quote your build and operation fees separately from Vibe credits and AI usage, and agree upfront who pays for them. Vibecode is in beta: confirm current terms at vibecode.bitrix24.com/pricing before quoting."
+  ]
+ },
+ "pricing": {
+  "intro": "There is no single price list that works for every partner. Most experienced partners combine two or three of these models, always selling prepaid and never open, post-paid hours.",
+  "models": [
+   [
+    "Prepaid hours",
+    "A bank of hours bought upfront and used for support, adjustments and small projects.",
+    "Ongoing support, clients with changing needs"
+   ],
+   [
+    "Fixed-price project",
+    "A clear scope delivered for one price: implementation, an integration, a custom app.",
+    "Implementations and integrations"
+   ],
+   [
+    "Tiered packages",
+    "Starter, Growth and Advanced bundles defined by users, scope and support.",
+    "Small businesses that want to compare and decide fast"
+   ],
+   [
+    "Monthly retainer",
+    "A fixed monthly fee for an agreed number of hours, response time and reviews.",
+    "Support, customer success, AI operations"
+   ],
+   [
+    "Paid discovery",
+    "A short, paid workshop that ends with process maps, scope and a quote.",
+    "Complex or unclear projects"
+   ],
+   [
+    "Value-based pricing",
+    "The price reflects the result for the client (hours saved, revenue gained), not only your time.",
+    "Mature partners with proven cases"
+   ]
+  ]
+ },
+ "market": {
+  "cols": {
+   "service": "SERVICE",
+   "based": "BASED ON",
+   "us": "US (USD)",
+   "eu": "WESTERN EUROPE (EUR)"
+  },
+  "rows": [
+   {
+    "s": "Consultant / business analyst, per hour",
+    "us": "US$ 100–200 (consultoras) · US$ 40–100 (freelancers)",
+    "eu": "€ 80–120",
+    "loc": null
+   },
+   {
+    "s": "Developer / integrator, per hour",
+    "us": "US$ 50–150",
+    "eu": "€ 80–100",
+    "loc": null
+   },
+   {
+    "s": "Paid discovery / process workshop",
+    "us": "US$ 1,000–5,000",
+    "eu": "€ 350–4,000",
+    "loc": null
+   },
+   {
+    "s": "Implementation: small (≤10 users, core setup)",
+    "us": "US$ 1,500–5,000",
+    "eu": "€ 1,500–5,000",
+    "loc": null
+   },
+   {
+    "s": "Implementation: mid (10–50 users, automation, training)",
+    "us": "US$ 5,000–15,000",
+    "eu": "€ 5,000–15,000",
+    "loc": null
+   },
+   {
+    "s": "Implementation: advanced (50+ users, integrations, development)",
+    "us": "US$ 15,000–50,000+",
+    "eu": "€ 15,000–40,000+",
+    "loc": null
+   },
+   {
+    "s": "Training, per half-day or day",
+    "us": "US$ 500–900",
+    "eu": "€ 640–960",
+    "loc": null
+   },
+   {
+    "s": "One integration (ERP, e-commerce or telephony)",
+    "us": "US$ 2,000–10,000",
+    "eu": "€ 2,000–10,000",
+    "loc": null
+   },
+   {
+    "s": "Support retainer, 10–20 h / month",
+    "us": "US$ 1,650–3,800 / mo",
+    "eu": "€ 500–2,500 / mo",
+    "loc": null
+   },
+   {
+    "s": "Managed CRM admin (“admin as a service”)",
+    "us": "US$ 4,800–9,500 / mo",
+    "eu": "n/a",
+    "loc": null
+   }
+  ],
+  "local": null,
+  "warn": [
+   "Research, not a recommendation.",
+   "These ranges come from internal research and public sources (December 2026) and are shown only so you know the approximate market level. Your price is your decision, based on your costs, team, specialization, location and the value you deliver."
+  ],
+  "note": "Local column: figures published by firms in your market, collected in December 2026; “n/a” means no reliable public source was found."
+ },
+ "pack": {
+  "intro": "Many partners prefer a tailored proposal after a short diagnosis. Reference scopes still help: they speed up quoting and make your offer easy to compare. You set the price of each one.",
+  "tiers": [
+   [
+    "UP TO 10 USERS",
+    "Starter",
+    "For small teams that need to go live fast."
+   ],
+   [
+    "10–50 USERS",
+    "Growth",
+    "For growing companies that want automation and adoption."
+   ],
+   [
+    "50+ USERS",
+    "Advanced",
+    "For complex operations with integrations and custom work."
+   ]
+  ],
+  "set": [
+   "You set the price.",
+   "Use the market research on page 09 and the prompts on page 10 as a starting point. The Alaio subscription is quoted separately at the official price."
+  ]
+ },
+ "tips": {
+  "grow": [
+   "Calculate your real hourly cost before you set a price.",
+   "Price the value perceived by the client, not only the time.",
+   "Sell minimum packages of hours to secure cash flow and plan workload.",
+   "Turn every project into a retainer: support, reviews, AI operations.",
+   "Keep reference packages to quote faster, then tailor them.",
+   "Review your prices every year as your team and results grow."
+  ],
+  "stats": [
+   [
+    "50%",
+    "upfront on projects is common practice; the rest at go-live."
+   ],
+   [
+    "3",
+    "reference packages are enough. Make the middle one the obvious choice."
+   ],
+   [
+    "12 mo",
+    "is a good horizon for a support or AI operations agreement."
+   ]
+  ]
+ }
+}
