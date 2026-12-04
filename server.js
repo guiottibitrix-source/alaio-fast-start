@@ -28,7 +28,7 @@ export function createApp(opts = {}) {
   const faq = opts.faq || createFaq({ dir: path.join(dataDir, 'faq'), key: env.FAQ_SOURCE_KEY, appId: env.FAQ_SOURCE_APP_ID, embed: ai.configured ? t => ai.embed(t) : null });
   const assistant = opts.assistant || createAssistant({ faq, ai, getLesson: (id, lang) => loadLessons(pickLang(lang)).find(l => l.id === id) });
   const hits = new Map();   // per-user rate limit for the assistant (it costs AI credits)
-  const limited = key => { const now = Date.now(), a = (hits.get(key) || []).filter(t => now - t < 60000); a.push(now); hits.set(key, a); return a.length > 12; };
+  const limited = (key, max = 12) => { const now = Date.now(), a = (hits.get(key) || []).filter(t => now - t < 60000); a.push(now); hits.set(key, a); return a.length > max; };
   if (!opts.faq && faq.configured()) {
     const refresh = async () => { try { if (await faq.hasData() === false || await faq.stale(24)) await faq.sync(); } catch (e) { console.warn('FAQ refresh failed:', e.code || e.message); } };
     setTimeout(refresh, 4000).unref?.(); setInterval(refresh, 6 * 3600e3).unref?.();
@@ -54,7 +54,7 @@ export function createApp(opts = {}) {
       if (authMode === 'dev') {
         user = { portal: 'dev', id: '1', name: 'Dev Partner', role: 'ADMIN', photo: null, company: 'Demo Partner Co', level: 'Bronze', lang: null };
       } else {
-        user = gatewayUser(req.headers, { allowedPortalIds });
+        user = gatewayUser(req.headers, { allowedPortalIds, guestId: req.body?.guestId });
       }
       res.json({ token: signToken(user, secret), user });
     } catch (e) { res.status(e.status || 401).json({ error: e.message }); }
@@ -118,7 +118,7 @@ export function createApp(opts = {}) {
   }));
   app.post('/api/lessons/:id/links', needUser, mutate((s, lessons, req) => course.recordLink(s, lessons, +req.params.id, String(req.body?.url || ''))));
   app.post('/api/reset', needUser, (req, res, next) => {            // test helper: administrators reset only their own progress
-    if (req.user.role !== 'ADMIN') return res.status(403).json({ error: 'admin_only' });
+    if (req.user.role !== 'ADMIN' && !req.user.guest) return res.status(403).json({ error: 'admin_only' });
     next();
   }, mutate(() => course.emptyState()));
   app.post('/api/lessons/:id/complete', needUser, mutate((s, lessons, req) =>
@@ -132,7 +132,7 @@ export function createApp(opts = {}) {
     if (mode === 'ask' && !message) return res.status(400).json({ error: 'empty_message' });
     if (mode === 'explain' && !point) return res.status(400).json({ error: 'empty_point' });
     if (!assistant.ready()) return res.status(503).json({ error: 'assistant_not_configured' });
-    if (limited(req.key)) return res.status(429).json({ error: 'rate_limited' });
+    if (limited(req.key) || (req.user.guest && limited('guests:all', 120))) return res.status(429).json({ error: 'rate_limited' });
     const history = Array.isArray(b.history) ? b.history.slice(-6).filter(h => h && (h.role === 'user' || h.role === 'assistant') && typeof h.content === 'string') : [];
     const lessonId = Number.isInteger(b.lessonId) ? b.lessonId : null;
     try { res.json(await assistant.answer({ lang: pickLang(b.lang), mode, message, point, lessonId, history })); }

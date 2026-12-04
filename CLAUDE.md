@@ -8,7 +8,7 @@ LMS de onboarding para novos parceiros Alaio (Bitrix24), aberto no partner porta
 ## Comandos
 - `AUTH_MODE=dev npm start` (porta 3000, usuário fictício). `npm test` (precisa passar antes de publicar).
 - Publicar: `python3 tools/deploy.py "<changelog>"` (lê `VIBE_API_KEY`, `FAQ_SOURCE_APP_ID`, `FAQ_SOURCE_KEY` do ambiente; nada de segredo vai para o git). Faça o commit antes: o carimbo de versão no rodapé usa o commit.
-- Servidor: id `396156f8-e8a9-4d2d-b829-adc0ab4b9864`; endereço público `https://fast-start.vibecode.bitrix24.com` (também `app-ff39fc276943…`). Acesso `OWNER_ONLY`; ampliar só com pedido explícito do dono.
+- Servidor: id `396156f8-e8a9-4d2d-b829-adc0ab4b9864`; endereço público `https://fast-start.vibecode.bitrix24.com` (também `app-ff39fc276943…`). Acesso: ver README (visitantes sem login entram como `guest`).
 
 ## Arquitetura
 - `server.js` rotas e segurança; `lib/course.js` regras (bloqueio em sequência, checklist, XP); `lib/faq.js` base do FAQ (busca BM25 + embeddings); `lib/assistant.js` + `lib/ai.js` + `lib/helpdesk.js` assistente de IA; `lib/auth.js` login via cabeçalhos `X-Vibe-*` do Gateway.

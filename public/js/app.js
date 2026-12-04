@@ -31,9 +31,10 @@ async function api(path, { method = 'GET', body } = {}) {
   if (!r.ok) throw Object.assign(new Error(data.error || r.status), { status: r.status, data });
   return data;
 }
+const guestId = () => { let g = LS.get('afs-guest'); if (!/^[a-f0-9]{16,32}$/.test(g || '')) { g = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join(''); LS.set('afs-guest', g); } return g; };
 async function login() {
   // The platform Gateway identifies the visitor and adds the headers; the server turns them into a session token.
-  const r = await fetch('/auth/session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+  const r = await fetch('/auth/session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ guestId: guestId() }) });
   if (!r.ok) throw Object.assign(new Error('login_failed'), { code: r.status === 401 || r.status === 403 ? 'no_portal' : 'login_failed' });
   const { token, user } = await r.json();
   S.token = token; S.user = user;
@@ -100,7 +101,7 @@ function renderHeader(route) {
     <button class="themebtn" id="themebtn" type="button"></button><select class="langsel" id="lang" aria-label="${esc(t('langLabel'))}">${langOpts}</select>
     <div class="userbox">${ph ? `<img class="avatar" src="${esc(ph)}" alt="" referrerpolicy="no-referrer">` : `<div class="avatar" aria-hidden="true">${esc(initials(u.name))}</div>`}
       <div class="ut"><span class="un">${esc(u.name)}</span><span class="uc">${esc(u.company || '')}</span></div>
-      ${u.role === 'ADMIN' ? `<button class="resetbtn" id="resetbtn" type="button" title="${esc(t('resetBtn'))}" aria-label="${esc(t('resetBtn'))}">${svg('reset', 'currentColor', 15)}</button>` : ''}</div>`;
+      ${u.role === 'ADMIN' || u.guest ? `<button class="resetbtn" id="resetbtn" type="button" title="${esc(t('resetBtn'))}" aria-label="${esc(t('resetBtn'))}">${svg('reset', 'currentColor', 15)}</button>` : ''}</div>`;
   const mi = (k, label, on, locked, href) => `<a class="mi${on ? ' on' : ''}${locked ? ' locked' : ''}" data-nav="${k}" ${locked ? 'data-locked="1" aria-disabled="true"' : `href="${href}"`}${on ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
   $('#menu').innerHTML = mi('home', t('navHome'), route === 'home', false, '#home') + mi('lessons', t('navLessons'), route.startsWith('lesson-'), false, '#home') + mi('final', t('navFinal'), route === 'review', !allDone(), '#review');
   applyTheme();

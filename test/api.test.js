@@ -28,14 +28,15 @@ test('api: auth required, locked lesson hides body, sequence enforced', async ()
     assert.equal(bad.status, 200);
   } finally { server.close(); }
 });
-test('api: gateway mode trusts only complete, numeric, allowed identities', async () => {
+test('api: gateway mode keeps real portal identities and lets everyone else in as guest', async () => {
   const server = createApp({ AUTH_MODE: 'gateway', ALLOWED_PORTAL_IDS: 'p-1', DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'afs-')) }).listen(0);
   const url = `http://127.0.0.1:${server.address().port}/auth/session`;
   const post = h => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: '{}' });
   try {
-    assert.equal((await post({})).status, 401);
-    assert.equal((await post({ 'x-vibe-user-id': 'share:abc', 'x-vibe-portal-id': 'p-1' })).status, 403);
-    assert.equal((await post({ 'x-vibe-user-id': '42', 'x-vibe-portal-id': 'other' })).status, 403);
+    for (const h of [{}, { 'x-vibe-user-id': 'share:abc', 'x-vibe-portal-id': 'p-1' }, { 'x-vibe-user-id': '42', 'x-vibe-portal-id': 'other' }]) {
+      const r = await post(h); assert.equal(r.status, 200);
+      const { user } = await r.json(); assert.equal(user.name, 'guest'); assert.equal(user.portal, 'guest'); assert.equal(user.role, 'MEMBER');
+    }
     const ok = await post({ 'x-vibe-user-id': '42', 'x-vibe-portal-id': 'P-1', 'x-vibe-user-name-encoded': 'J%C3%BCrgen%20M%C3%BCller' });
     assert.equal(ok.status, 200);
     assert.equal((await ok.json()).user.name, 'Jürgen Müller');
