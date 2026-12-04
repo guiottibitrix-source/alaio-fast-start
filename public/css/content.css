@@ -461,3 +461,6 @@ html[data-theme="light"] .tc:hover{background:#7438E3;color:#fff;border-color:#7
 html[data-theme="light"] .tm{background:#F4EEFF;border-color:#E3D4FF}
 html[data-theme="light"] .tm.big{background:linear-gradient(135deg,#FFF2CD 0%,#F4EEFF 70%);border:1.5px solid #C9A9FF;box-shadow:0 8px 24px rgba(116,56,227,.12)}
 html[data-theme="light"] .tm .tn{color:#251E49}
+html:not([data-theme="light"]) .tc path[fill^="url("]{fill:#fff}
+html[data-theme="light"] .tc path[fill^="url("]{fill:#7438E3}
+html[data-theme="light"] .tc:hover path[fill^="url("]{fill:#fff}
