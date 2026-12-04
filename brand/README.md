@@ -155,3 +155,6 @@ Geral, Copywriting, Motion design.
 - `reference/pages/`: páginas do brandbook (ferramentas, ilustrações, soluções visuais de parceiros, padrões, conceito visual, logo Alaio Partners).
 - `reference/viewer/`: código do visualizador do brandbook (estrutura de páginas em `brandbook.config.js`).
 - Páginas vistas durante a conversa mas **não salvas como arquivo**: cores, tipografia, logo, logo e fundo, variações inadmissíveis, monocromática, gradiente, co-branding, CRM, E-commerce, HR & Automation, AI Assistants, Collaboration, Tasks, Alaio Partners, materiais de marca, telas de produto, combinações de cores. Reenvie se precisar do original.
+
+## Opções de layout neutras (em avaliação pela equipe; `public/css/skins.css`, seletor no topo)
+Só paleta oficial, base 70–80% neutra. **A Nuvem** (Soft Cloud, cartões brancos, violeta; ponto da cor da ferramenta nas lições) · **B Lavanda** (Lavender Mist, um único bloco Creative Violet no hero, sem cores de ferramenta) · **C Baunilha** (Vanilla Glow, Honey Yellow no hero e botões com texto Midnight Ink, aba da cor da ferramenta nas lições). Escuro = Midnight Ink com superfícies derivadas (tinta + branco). Logo e ícones nunca recoloridos.
