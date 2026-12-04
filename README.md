@@ -28,7 +28,7 @@ Segredos ficam só no ambiente, nunca no git.
 - `tools/extract-draft.mjs` extraiu o conteúdo do rascunho V12 (uso único)
 
 ## Publicação
-Servidor `fast-start` (VibeCode, Black Hole). Deploy via `POST /v1/infra/servers/:id/deploy` com `dataDirs: ["/opt/data"]` e `DATA_DIR=/opt/data` para o progresso sobreviver a novos deploys; em redeploys usar `preserveEnv: true` para manter `SESSION_SECRET`. Acesso hoje: `OWNER_ONLY`.
+Servidor `fast-start` (VibeCode, Black Hole). Deploy via `POST /v1/infra/servers/:id/deploy` com `dataDirs: ["/opt/data"]` e `DATA_DIR=/opt/data` para o progresso sobreviver a novos deploys; em redeploys usar `preserveEnv: true` para manter `SESSION_SECRET`. Acesso: `PUBLIC` (qualquer pessoa entra sem login como `guest`, para testes; assistente de IA limitado a 40 perguntas/min somando todos os visitantes). Para voltar a restringir: `PATCH /v1/infra/servers/:id/access-policy` com `{"accessPolicy":"OWNER_ONLY"}`.
 
 ## Pendências
 - Foto, empresa e nível do parceiro: o Gateway envia só id, nome e papel; o resto vem da API a ser fornecida

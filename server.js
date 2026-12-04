@@ -132,7 +132,7 @@ export function createApp(opts = {}) {
     if (mode === 'ask' && !message) return res.status(400).json({ error: 'empty_message' });
     if (mode === 'explain' && !point) return res.status(400).json({ error: 'empty_point' });
     if (!assistant.ready()) return res.status(503).json({ error: 'assistant_not_configured' });
-    if (limited(req.key) || (req.user.guest && limited('guests:all', 120))) return res.status(429).json({ error: 'rate_limited' });
+    if (limited(req.key) || (req.user.guest && limited('guests:all', 40))) return res.status(429).json({ error: 'rate_limited' });
     const history = Array.isArray(b.history) ? b.history.slice(-6).filter(h => h && (h.role === 'user' || h.role === 'assistant') && typeof h.content === 'string') : [];
     const lessonId = Number.isInteger(b.lessonId) ? b.lessonId : null;
     try { res.json(await assistant.answer({ lang: pickLang(b.lang), mode, message, point, lessonId, history })); }
