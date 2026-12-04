@@ -97,7 +97,6 @@ function renderHeader(route) {
   const u = S.user, ph = safePhoto(u.photo);
   const langOpts = Object.entries(S.langs).map(([k, v]) => `<option value="${esc(k)}"${k === S.lang ? ' selected' : ''}>${esc(v.name)}</option>`).join('');
   $('#stats').innerHTML = `<span class="chip">${svg('bolt', 'var(--accent)', 14)}<strong>${xpNow}</strong> / ${xpMax} XP</span>
-    <div class="skinsw" id="skinsw" role="group" aria-label="Layout">${[['', 'Original'], ['A', 'A'], ['B', 'B'], ['C', 'C']].map(([k, l]) => `<button type="button" data-skin="${k}" aria-pressed="${(document.documentElement.dataset.skin || '') === k}">${l}</button>`).join('')}</div>
     <button class="themebtn" id="themebtn" type="button"></button><select class="langsel" id="lang" aria-label="${esc(t('langLabel'))}">${langOpts}</select>
     <div class="userbox">${ph ? `<img class="avatar" src="${esc(ph)}" alt="" referrerpolicy="no-referrer">` : `<div class="avatar" aria-hidden="true">${esc(initials(u.name))}</div>`}
       <div class="ut"><span class="un">${esc(u.name)}</span><span class="uc">${esc(u.company || '')}</span></div>
@@ -633,8 +632,6 @@ document.addEventListener('click', async e => {
     if (d.line) { S.calc.line = d.line; return refreshCalc(); }
     if (d.bill !== undefined) { S.calc.bill = +d.bill; return refreshCalc(); }
     const i = +d.app; S.calc.on.has(i) ? S.calc.on.delete(i) : S.calc.on.add(i); ca.classList.toggle('on'); ca.setAttribute('aria-pressed', S.calc.on.has(i)); return updateCalc(); }
-  const sb = el.closest('#skinsw [data-skin]');
-  if (sb) { const k = sb.dataset.skin; if (k) document.documentElement.dataset.skin = k; else delete document.documentElement.dataset.skin; LS.set('afs-skin', k); document.querySelectorAll('#skinsw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.skin === k))); return; }
   if (el.closest('#themebtn')) { const m = THEMES[(THEMES.indexOf(themeMode()) + 1) % 3]; LS.set('afs-theme', m); applyTheme(); const nm = t('theme' + { auto: 'Auto', light: 'Light', dark: 'Dark' }[m]); return toast(esc(t('themeToast', { mode: m === 'auto' ? nm.split(' (')[0] + ' · ' + t('theme' + (resolveTheme('auto') === 'dark' ? 'Dark' : 'Light')) : nm }))); }
   const lk = el.closest('[data-locked]'); if (lk) { e.preventDefault(); return toast(esc(t('lockedToast'))); }
   const pc = el.closest('[data-part]'); if (pc) return dockAct(() => showPart(+pc.dataset.part));
