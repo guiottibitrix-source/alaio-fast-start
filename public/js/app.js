@@ -45,7 +45,7 @@ const REGION_BY_LANG = { 'pt-BR': 'BR', es: 'LATAM' };
 async function loadLang(lang) {
   const ui = await api('/api/ui/' + encodeURIComponent(lang));
   S.lang = ui.lang; S.strings = ui.strings; S.shared = ui.shared; S.shared.ICON.arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
-  S.pb = ui.playbook || null;
+  S.pb = ui.playbook || null; S.partners = ui.partners || [];
   S.ui = { TEAM: ui.TEAM || [], MENTORS: ui.MENTORS || [], REGIONS: ui.REGIONS || {}, RULES: ui.RULES || [] };
   document.documentElement.lang = S.lang;
   document.documentElement.dir = S.langs[S.lang]?.rtl ? 'rtl' : 'ltr';
@@ -184,14 +184,14 @@ function sectionHTML(s, pos = 0, flip = false, partNo = 1) {
   if (s.wall) b += `<div class="wallh"><h4>${t('trustWallT')}</h4><p>${t('trustWallD')}</p></div><div class="logowall">${s.wall.map(w => `<a class="lw" href="${esc(w.u)}" target="_blank" rel="noopener"><span class="lwi"><img src="${trustImg(w.img)}" alt="" loading="lazy"></span><b>${esc(w.n)}</b><small>${esc(w.tag)}</small></a>`).join('')}</div>`;
   if (s.awards) b += `<div class="awards"><div class="awrow">${s.awards.map(a => `<span class="awb"><img src="${trustImg(a.img)}" alt="${esc(a.alt)}" title="${esc(a.alt)}" loading="lazy"></span>`).join('')}</div></div>`;
   if (s.customers) b += `<div class="sayw">${s.customers.map((c, i) => `<div class="say${i % 2 ? ' r' : ''}">${c.photo ? `<span class="cav ph"><img src="${trustImg(c.photo)}" alt="${esc(c.person || '')}" loading="lazy"></span>` : `<span class="cav ini" aria-hidden="true">${esc(initials(String(c.n).replace(/<[^>]+>/g, '')))}</span>`}<div class="bub"><div class="bhd"><b>${c.person || c.n}</b><span>${c.role ? c.role + ', ' : ''}${c.person ? c.n + ' · ' : ''}${c.w}</span></div><div class="met"><strong>${c.m}</strong><em>${c.ml}</em></div><p>${c.p}</p><a class="ext" href="${esc(c.u)}" target="_blank" rel="noopener">${t('readStory')} ${svg('ext', 'currentColor', 13)}</a></div></div>`).join('')}</div>`;
-  if (s.partnerList) b += `<div class="sayw plist">${s.partnerList.map((c, i) => `<div class="say${i % 2 ? ' r' : ''}">${c.logo ? `<span class="cav"><img src="${trustImg(c.logo)}" alt="${esc(c.n)}" loading="lazy"></span>` : `<span class="cav ini" aria-hidden="true">${esc(c.ini || initials(c.n))}</span>`}<div class="bub"><div class="bhd"><b>${esc(c.n)}</b><span>${esc(c.w)}</span></div><p>${esc(c.p)}</p>${c.tags?.length ? `<div class="ptags">${c.tags.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}<a class="ext" href="https://${esc(c.site)}" target="_blank" rel="noopener">${esc(c.site.replace(/\/.*$/, ''))} ${svg('ext', 'currentColor', 13)}</a></div></div>`).join('')}</div>`;
+  if (s.partnerList) b += `<div class="sayw plist">${(s.partnerList === 'auto' ? S.partners : s.partnerList).map((c, i) => `<div class="say${i % 2 ? ' r' : ''}">${c.logo ? `<span class="cav"><img src="${trustImg(c.logo)}" alt="${esc(c.n)}" loading="lazy"></span>` : `<span class="cav ini" aria-hidden="true">${esc(c.ini || initials(c.n))}</span>`}<div class="bub"><div class="bhd"><b>${esc(c.n)}</b><span>${esc(c.w)}</span></div><p>${esc(c.p)}</p>${c.tags?.length ? `<div class="ptags">${c.tags.slice(0, 6).map(x => `<span>${esc(x)}</span>`).join('')}${c.tags.length > 6 ? `<span class="more">+${c.tags.length - 6}</span>` : ''}</div>` : ''}<a class="ext" href="https://${esc(c.site)}" target="_blank" rel="noopener">${esc(c.site.replace(/\/.*$/, ''))} ${svg('ext', 'currentColor', 13)}</a></div></div>`).join('')}</div>`;
   if (s.team) b += teamHTML();
   if (s.mentors) b += mentorsHTML();
   if (s.calc) b += calcHTML();
   if (s.plans) b += plansHTML();
   if (s.after) b += s.after;
   if (s.tmpl) b += `<div class="tmpl">${s.tmpl.map(([k, v]) => `<div class="tk">${k}</div><div class="tv">${v}</div>`).join('')}</div>`;
-  if (s.stories) b += `<div class="stories">${s.stories.map(x => `<div class="story"><div class="story-head">${x.img ? `<img src="${img(x.img)}" alt="">` : x.logo ? `<span class="sav lg"><img src="${trustImg(x.logo)}" alt=""></span>` : `<span class="sav">${esc(x.ini || initials(x.n))}</span>`}<div><div class="n">${x.n}</div><div class="w">${x.w}</div></div></div><p>${x.p}</p><div class="lesson">${x.l}</div></div>`).join('')}</div>`;
+  if (s.stories) b += `<div class="stories">${s.stories.map(x => `<div class="story"><div class="story-head"><img src="/assets/ph/${esc(x.ph)}.webp?v=${S.ver || 0}" alt=""><div><div class="n">${x.n}</div><div class="w">${x.w}</div></div></div><p>${x.p}</p><div class="lesson">${x.l}</div></div>`).join('')}</div>`;
   if (s.regionNote && s.regionNote[S.region]) { const c = s.regionNote[S.region]; b += `<div class="callout info"><span class="ci">${svg('info', 'var(--info)')}</span><div><b>${c.t} <span class="stage-pill pill-muted">${t('regionOnly', { region: S.ui.REGIONS[S.region] })}</span></b><span>${c.x}</span></div></div>`; }
   if (s.callout) { const c = s.callout; const ic = c.k === 'tip' ? svg('bulb', 'var(--accent)') : c.k === 'warn' ? svg('alert', 'var(--danger)') : svg('info', 'var(--info)'); b += `<div class="callout ${c.k}"><span class="ci">${ic}</span><div><b>${c.t}</b><span>${c.x}</span></div></div>`; }
   const vis = s.aside === 'allinone' ? allInOneHTML() : s.img ? `<img class="trans" src="${partImg(s.img)}" alt="${esc(String(s.h).replace(/<[^>]+>/g, ''))}" loading="lazy">` : '';
@@ -359,7 +359,8 @@ function partsNav(l) {
   return l.parts.map((p, i) => `<button type="button" class="pc${partOpened(l, i) || partVisited(l, i) ? ' op' : ''}${i === cur ? ' cur' : ''}" data-part="${i}" aria-current="${i === cur}">
     <span class="pn">${pad2(i + 1)}.</span><b>${esc(p.t)}</b><span class="pst">${partOpened(l, i) ? svg('check', 'currentColor', 14) : ''}</span></button>`).join('');
 }
-function linksLine(l) {
+function linksLine(l) {   // hidden on lesson pages by request (progress still tracked and shown in the badge panel)
+  return '';
   const k = l.links; if (!k || !k.total) return '';
   const tiers = ['bronze', 'silver', 'gold', 'platinum'], cur = tiers.indexOf(l.badge);
   const nextTier = cur < 0 ? 'bronze' : tiers[Math.min(3, cur + 1)];

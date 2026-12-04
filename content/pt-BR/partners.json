@@ -1,0 +1,111 @@
+[
+ {
+  "n": "Br24",
+  "w": "Florianópolis, Brazil · Gold · Authorized training provider",
+  "p": "Authorized training provider and Latin America distributor with 8+ years in the partner program. Claims 1,500+ implementations, 8,000+ certified students and 47,000+ implementation hours, plus app development, integrations and support.",
+  "tags": [
+   "CRM and business automation",
+   "Large-enterprise implementation",
+   "Social intranet"
+  ],
+  "site": "br24.io",
+  "logo": "p-br24"
+ },
+ {
+  "n": "CRMThink",
+  "w": "Joinville, Brazil · Gold · Authorized training provider",
+  "p": "Covers the whole Alaio journey: subscription, deployment, support, training and integration, with 30+ professionals and 250+ projects delivered.",
+  "tags": [
+   "CRM and business automation",
+   "Telephony and VoIP integration",
+   "Large-enterprise implementation",
+   "API integration and app development"
+  ],
+  "site": "crmthink.com.br/lp-crmthink",
+  "logo": "p-crmthink"
+ },
+ {
+  "n": "TLJ Tech",
+  "w": "Osasco, Brazil · Gold · Authorized training provider",
+  "p": "Alaio implementation specialists that also offer customer service, performance digital marketing and tailored technology solutions.",
+  "tags": [
+   "CRM and business automation",
+   "Web development"
+  ],
+  "site": "tlj.net.br",
+  "logo": "p-tlj"
+ },
+ {
+  "n": "Arrecife Digital",
+  "w": "Recife (Brazil) and Lisbon (Portugal) · Gold · Authorized training provider",
+  "p": "IT consultancy that helps companies reach their goals by implementing, training and supporting Alaio. Won first place for best implementation project in 2025.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "Telephony and VoIP integration",
+   "Safe Alaio Vibecode development",
+   "HR and project management",
+   "API integration and app development",
+   "Social intranet"
+  ],
+  "site": "arrecifedigital.com.br",
+  "logo": "p-arrecife"
+ },
+ {
+  "n": "Fluidz",
+  "w": "Joinville, Brazil · Gold · Authorized training provider",
+  "p": "RevOps consultancy that turns sales and CRM challenges into growth, with ongoing follow-up and mentoring based on methods validated with hundreds of clients.",
+  "tags": [
+   "CRM and business automation",
+   "HR and project management",
+   "API integration and app development",
+   "Social intranet"
+  ],
+  "site": "fluidz.com.br",
+  "logo": "p-fluidz"
+ },
+ {
+  "n": "Nia",
+  "w": "Florianópolis, Brazil · Gold",
+  "p": "An intelligence hub focused on business automation, using AI and smart solutions to speed up digital transformation across many sectors.",
+  "tags": [],
+  "site": "nia.tech",
+  "ini": "NI"
+ },
+ {
+  "n": "UC Technology",
+  "w": "Campinas, Brazil · Gold",
+  "p": "One of Brazil’s largest unified-communications specialists: telecom infrastructure, contact center and CRM, with consulting, deployment, app development and customization focused on customer experience.",
+  "tags": [],
+  "site": "uctechnology.com.br",
+  "logo": "p-uctech"
+ },
+ {
+  "n": "ERP24",
+  "w": "Porto, Portugal · Gold",
+  "p": "Supports Portuguese businesses with 100+ clients, offering training (in person and online), integrations and digital marketing for websites and e-commerce.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "Telephony and VoIP integration",
+   "On-premise deployment",
+   "Large-enterprise implementation",
+   "HR and project management",
+   "API integration and app development",
+   "On-premise localization",
+   "Social intranet"
+  ],
+  "site": "erp24.pt",
+  "logo": "p-erp24"
+ },
+ {
+  "n": "TRAEVO",
+  "w": "Brasília, Brazil · Gold",
+  "p": "Helps companies with digital transformation on Alaio, covering communication, project management, document sharing and team organization, plus support, training and consulting.",
+  "tags": [
+   "CRM and business automation"
+  ],
+  "site": "traevo.com.br",
+  "logo": "p-traevo"
+ }
+]

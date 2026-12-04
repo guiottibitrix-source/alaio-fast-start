@@ -350,46 +350,46 @@
     "w": "full",
     "stories": [
      {
-      "img": "a_aska",
       "n": "Askarasoft",
       "w": "Indonesia · Gold · since 2017",
       "p": "Started with a landing page and social media, no paid ads, and relied on free trials to win over clients who didn’t know the brand yet. They now run webinars, LinkedIn and YouTube tutorials.",
-      "l": "Grew revenue <em>tenfold</em>. Start small, prove value with trials."
+      "l": "Grew revenue <em>tenfold</em>. Start small, prove value with trials.",
+      "ph": "askarasoft"
      },
      {
-      "img": "a_reyada",
       "n": "Reyada",
       "w": "Egypt and MEA · since 2018",
       "p": "A sales consulting firm that first recommended Alaio to its own clients, then took over implementation and support. Went from Bronze to Silver to Gold, and their very first client is still with them.",
-      "l": "<em>110+ projects</em> in 12+ countries. Sell into the clients you already have."
+      "l": "<em>110+ projects</em> in 12+ countries. Sell into the clients you already have.",
+      "ph": "reyada"
      },
      {
-      "img": "a_hugo",
-      "n": "Bit24 · Hugo Miranda",
+      "n": "Bit24",
       "w": "Spain and LatAm · since 2020",
       "p": "Hugo was a Alaio user before becoming a partner. Bit24 grew through educational webinars and small, phased implementation packages so clients could start without a big upfront risk.",
-      "l": "One of the <em>highest retention</em> rates worldwide. Specialize and package your services."
+      "l": "One of the <em>highest retention</em> rates worldwide. Specialize and package your services.",
+      "ph": "bit24"
      },
      {
       "n": "asesores-e",
-      "ini": "AE",
       "w": "Peru and Spanish-speaking LatAm · Gold · since 2006",
       "p": "Started in 2006 and moved to Alaio’s cloud product when it launched in 2012. They run their own company on it, and train and certify client staff instead of only selling licenses.",
-      "l": "<em>536 companies served</em> and 207 certifications issued in 2024. Use the product yourself and train your clients."
+      "l": "<em>536 companies served</em> and 207 certifications issued in 2024. Use the product yourself and train your clients.",
+      "ph": "asesores-e"
      },
      {
       "n": "Digitalz",
-      "ini": "DZ",
       "w": "United Arab Emirates · Gold",
       "p": "Picked one niche, real estate agencies in Dubai, and pitched fixing their sales system instead of selling a CRM. They built ready-to-deploy solutions on the REST API and Open Channels.",
-      "l": "<em>60+ CRM setups</em> built for real estate. Pick a niche and ship ready-made solutions."
+      "l": "<em>60+ CRM setups</em> built for real estate. Pick a niche and ship ready-made solutions.",
+      "ph": "digitalz"
      },
      {
       "n": "CRMThink",
-      "logo": "p-crmthink",
       "w": "Brazil · Gold · Joinville, SC",
       "p": "Implementation, ERP integrations, training and support, plus a weekly podcast running since 2018. Before the Q2 2026 global partner contest they set three clear sales targets.",
-      "l": "<em>191.8% sales growth</em> in Q2 2026, the highest among Gold partners worldwide. Set targets and keep creating content."
+      "l": "<em>191.8% sales growth</em> in Q2 2026, the highest among Gold partners worldwide. Set targets and keep creating content.",
+      "ph": "crmthink"
      }
     ]
    },
@@ -425,117 +425,7 @@
    {
     "h": "Get inspired by other partners",
     "w": "full",
-    "partnerList": [
-     {
-      "n": "Br24",
-      "w": "Florianópolis, Brazil · Gold · Authorized training provider",
-      "p": "Authorized training provider and Latin America distributor with 8+ years in the partner program. Claims 1,500+ implementations, 8,000+ certified students and 47,000+ implementation hours, plus app development, integrations and support.",
-      "tags": [
-       "CRM and business automation",
-       "Large-enterprise implementation",
-       "Social intranet"
-      ],
-      "site": "br24.io",
-      "logo": "p-br24"
-     },
-     {
-      "n": "CRMThink",
-      "w": "Joinville, Brazil · Gold · Authorized training provider",
-      "p": "Covers the whole Alaio journey: subscription, deployment, support, training and integration, with 30+ professionals and 250+ projects delivered.",
-      "tags": [
-       "CRM and business automation",
-       "Telephony and VoIP integration",
-       "Large-enterprise implementation",
-       "API integration and app development"
-      ],
-      "site": "crmthink.com.br/lp-crmthink/",
-      "logo": "p-crmthink"
-     },
-     {
-      "n": "TLJ Tech",
-      "w": "Osasco, Brazil · Gold · Authorized training provider",
-      "p": "Alaio implementation specialists that also offer customer service, performance digital marketing and tailored technology solutions.",
-      "tags": [
-       "CRM and business automation",
-       "Web development"
-      ],
-      "site": "tlj.net.br",
-      "logo": "p-tlj"
-     },
-     {
-      "n": "Arrecife Digital",
-      "w": "Recife, Brazil and Lisbon, Portugal · Gold · Authorized training provider",
-      "p": "IT consultancy that helps companies reach their goals by implementing, training and supporting Alaio. Won first place for best implementation project in 2025.",
-      "tags": [
-       "CRM and business automation",
-       "Web development",
-       "Telephony and VoIP integration",
-       "Safe Alaio Vibecode development",
-       "HR and project management",
-       "API integration and app development",
-       "Social intranet"
-      ],
-      "site": "arrecifedigital.com.br",
-      "logo": "p-arrecife"
-     },
-     {
-      "n": "Fluidz",
-      "w": "Joinville, Brazil · Gold · Authorized training provider",
-      "p": "RevOps consultancy that turns sales and CRM challenges into growth, with ongoing follow-up and mentoring based on methods validated with hundreds of clients.",
-      "tags": [
-       "CRM and business automation",
-       "HR and project management",
-       "API integration and app development",
-       "Social intranet"
-      ],
-      "site": "fluidz.com.br",
-      "logo": "p-fluidz"
-     },
-     {
-      "n": "Nia",
-      "w": "Florianópolis, Brazil · Gold",
-      "p": "An intelligence hub focused on business automation, using AI and smart solutions to speed up digital transformation across many sectors.",
-      "tags": [],
-      "site": "nia.tech",
-      "ini": "NI"
-     },
-     {
-      "n": "UC Technology",
-      "w": "Campinas, Brazil · Gold",
-      "p": "One of Brazil’s largest unified-communications specialists: telecom infrastructure, contact center and CRM, with consulting, deployment, app development and customization focused on customer experience.",
-      "tags": [],
-      "site": "uctechnology.com.br",
-      "logo": "p-uctech"
-     },
-     {
-      "n": "ERP24",
-      "w": "Porto, Portugal · Gold",
-      "p": "Supports Portuguese businesses with 100+ clients, offering training (in person and online), integrations and digital marketing for websites and e-commerce.",
-      "tags": [
-       "CRM and business automation",
-       "Web development",
-       "Telephony and VoIP integration",
-       "On-premise deployment",
-       "Large-enterprise implementation",
-       "HR and project management",
-       "API integration and app development",
-       "On-premise localization",
-       "Social intranet"
-      ],
-      "site": "erp24.pt",
-      "logo": "p-erp24"
-     },
-     {
-      "n": "TRAEVO",
-      "w": "Brasília, Brazil · Gold",
-      "p": "Helps companies with digital transformation on Alaio, covering communication, project management, document sharing and team organization, plus support, training and consulting.",
-      "tags": [
-       "CRM and business automation"
-      ],
-      "site": "traevo.com.br",
-      "logo": "p-traevo"
-     }
-    ]
+    "partnerList": "auto"
    }
   ],
   "resources": [

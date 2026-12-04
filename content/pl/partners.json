@@ -1,0 +1,114 @@
+[
+ {
+  "n": "MAVI team",
+  "w": "Warsaw, Poland · Gold",
+  "p": "Team of experienced specialists who have delivered projects for companies in Poland and other EU countries, rolling out dynamic, stable business-management systems and building sales processes.",
+  "tags": [],
+  "site": "pl.mavi.team",
+  "logo": "p-mavi"
+ },
+ {
+  "n": "ITrix",
+  "w": "Poznań, Poland · Gold · Authorized training provider",
+  "p": "Implementations, training and consulting on Alaio, including onboarding whole teams and organizing company information and documents. Won first place for training content in 2024.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "Telephony and VoIP integration",
+   "Large-enterprise implementation",
+   "HR and project management",
+   "Social intranet"
+  ],
+  "site": "itrix.pl",
+  "logo": "p-itrix"
+ },
+ {
+  "n": "BitX",
+  "w": "Poznań, Poland · Gold",
+  "p": "Helps small and medium businesses organize sales and customer relationships: sales-process analysis, implementation, automation, custom apps and integrations, training and support.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "Telephony and VoIP integration",
+   "On-premise deployment",
+   "API integration and app development",
+   "Cloud to on-premise migration",
+   "Social intranet"
+  ],
+  "site": "bitx.pl",
+  "logo": "p-bitx"
+ },
+ {
+  "n": "mediaSol (support.pl)",
+  "w": "Warsaw, Poland · Gold",
+  "p": "More than 10 years of successful Alaio projects: business analysis, customization, support, training and hosting, plus app development and integrations. Works in English, Polish and Russian.",
+  "tags": [
+   "CRM and business automation",
+   "Telephony and VoIP integration",
+   "On-premise deployment",
+   "HR and project management",
+   "API integration and app development",
+   "Cloud to on-premise migration",
+   "Social intranet"
+  ],
+  "site": "support.pl",
+  "logo": "p-mediasol"
+ },
+ {
+  "n": "SelleroGroup",
+  "w": "Prymusowa Wola and Poznań, Poland · Gold",
+  "p": "CRM implementation and optimization, business process automation, internal communication, training, technical support and document management.",
+  "tags": [
+   "CRM and business automation",
+   "Telephony and VoIP integration",
+   "HR and project management",
+   "API integration and app development",
+   "Social intranet"
+  ],
+  "site": "sellerogroup.pl",
+  "logo": "p-sellero"
+ },
+ {
+  "n": "Togma",
+  "w": "Warsaw, Poland · Gold",
+  "p": "Implementation firm for customer experience, project management and IoT systems: presentations, training, business analysis, configuration, support and license reselling.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "Telephony and VoIP integration",
+   "On-premise deployment",
+   "HR and project management",
+   "API integration and app development",
+   "Cloud to on-premise migration",
+   "Social intranet"
+  ],
+  "site": "bitrix24.togma.pl",
+  "logo": "p-togma"
+ },
+ {
+  "n": "Alpha Digital",
+  "w": "Warsaw, Poland · Gold · Authorized training provider",
+  "p": "Over 200 projects: business-process analysis and consulting, automation, full implementation, training, technical support and license sales, in Polish, English and Russian.",
+  "tags": [
+   "CRM and business automation"
+  ],
+  "site": "alphadigital.pl",
+  "logo": "p-alpha"
+ },
+ {
+  "n": "KeyFrame Lab",
+  "w": "Wrocław, Poland · Gold",
+  "p": "Division of Business Link Poland working since 2014 on digitizing and automating business processes in marketing, sales, HR and logistics, with API data exchange and staff training.",
+  "tags": [],
+  "site": "keyframelab.pl",
+  "logo": "p-keyframe"
+ },
+ {
+  "n": "Sigly",
+  "w": "Gorzów Wielkopolski, Poland · Gold",
+  "p": "Implements Alaio: CRM setup, sales automation, customer service, team workflows and integrations, plus lead-generating marketing tied to the CRM.",
+  "tags": [],
+  "site": "crm.sigly.pl",
+  "logo": "p-sigly"
+ }
+]

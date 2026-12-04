@@ -1,0 +1,133 @@
+[
+ {
+  "n": "LINXYS",
+  "w": "Munich, Stuttgart, Zurich, St. Gallen, Vienna · Gold · Authorized training provider",
+  "p": "Consulting, customization, IT support and training across Germany, Switzerland and Austria. Trains end users in its own training centers, on site or by webinar. Won best implementation project in 2025.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "Telephony and VoIP integration",
+   "On-premise deployment",
+   "Large-enterprise implementation",
+   "HR and project management",
+   "API integration and app development",
+   "Cloud to on-premise migration",
+   "On-premise localization",
+   "Social intranet"
+  ],
+  "site": "linxys.ch/fuehrender-bitrix24-goldpartner-europa",
+  "logo": "p-linxys"
+ },
+ {
+  "n": "WAM IT",
+  "w": "Hamburg, Düsseldorf, Berlin · Gold · Authorized training provider · Mentor",
+  "p": "Focused only on Alaio since 2016: tariff selection, hosting models, CRM and intranet rollout, process automation, configuration, programming, data migration, technical support with SLA and training.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "Telephony and VoIP integration",
+   "On-premise deployment",
+   "Safe Alaio Vibecode development",
+   "Large-enterprise implementation",
+   "HR and project management",
+   "API integration and app development",
+   "Cloud to on-premise migration",
+   "On-premise localization",
+   "Social intranet"
+  ],
+  "site": "wam-it.de/bitrix-by-wam",
+  "logo": "p-wam"
+ },
+ {
+  "n": "Office Digital 24",
+  "w": "Erfurt, Germany · Gold",
+  "p": "Full-service digitalization provider with individual solutions, with industry experience in photovoltaics, tax advisors, coaching, sales, trades and associations.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "Telephony and VoIP integration",
+   "HR and project management",
+   "API integration and app development",
+   "Social intranet"
+  ],
+  "site": "office-digital.org",
+  "logo": "p-officedigital"
+ },
+ {
+  "n": "Go Digital Software",
+  "w": "Berlin (Germany) and Basel (Switzerland) · Gold",
+  "p": "Partner since 2014 with a 15-person team and 100+ projects: introduction and migration, custom extensions and apps, and connections to ERP, accounting and phone systems, with experience in finance and insurance.",
+  "tags": [
+   "CRM and business automation",
+   "On-premise deployment",
+   "Large-enterprise implementation",
+   "API integration and app development",
+   "Cloud to on-premise migration",
+   "Social intranet"
+  ],
+  "site": "go-digital-software.de/bitrix24",
+  "logo": "p-godigital"
+ },
+ {
+  "n": "KMU Tools",
+  "w": "Weyhe, Germany · Gold",
+  "p": "Internet agency and digital hub for SMEs: ERP and CRM, groupware, social networking, all-in-one eCommerce, content management, AI workflows and server and cloud datacenter.",
+  "tags": [
+   "CRM and business automation",
+   "Telephony and VoIP integration",
+   "On-premise deployment",
+   "HR and project management",
+   "API integration and app development",
+   "Cloud to on-premise migration",
+   "Social intranet"
+  ],
+  "site": "kmu-tools.de/bitrix24",
+  "logo": "p-kmu"
+ },
+ {
+  "n": "CC Consulting",
+  "w": "Dortmund, Germany · Gold",
+  "p": "Consulting and implementation, automation, development and customization, web development with API integration and telephony. Also an accredited funding partner offering up to 80% state funding for projects.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "On-premise deployment",
+   "API integration and app development"
+  ],
+  "site": "cc-consulting.gmbh/crm",
+  "logo": "p-cc"
+ },
+ {
+  "n": "visoma",
+  "w": "Uelzen, Germany · Gold",
+  "p": "Digital presence provider covering webshops, intranets, smartphone apps and websites.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "On-premise deployment",
+   "API integration and app development",
+   "Cloud to on-premise migration",
+   "Social intranet"
+  ],
+  "site": "visoma.de",
+  "logo": "p-visoma"
+ },
+ {
+  "n": "spidergroup",
+  "w": "Fulda, Germany · Gold",
+  "p": "Digitalization, IT and ergonomic office work, with CRM, ERP and digital-signature solutions, web and software development, IT infrastructure and support for communication platforms.",
+  "tags": [],
+  "site": "spidergroup.de",
+  "logo": "p-spider"
+ },
+ {
+  "n": "FACTS42",
+  "w": "Berlin, Germany · Gold",
+  "p": "Subsidiary of the financing broker HYPOFACT. Offers a combined Alaio, API and marketing package for the financing market.",
+  "tags": [
+   "API integration and app development"
+  ],
+  "site": "facts42.de",
+  "logo": "p-facts42"
+ }
+]

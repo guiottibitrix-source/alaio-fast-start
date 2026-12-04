@@ -1,0 +1,153 @@
+[
+ {
+  "n": "Intreface",
+  "w": "Brooklyn (US), York (UK), Hong Kong · Gold · Authorized training provider",
+  "p": "Full Alaio implementation and support from a Gold partner with 10+ years of experience: business process analysis, customization, training and support, with offices in the US, UK and Hong Kong.",
+  "tags": [
+   "CRM and business automation",
+   "Telephony and VoIP integration",
+   "On-premise deployment",
+   "Large-enterprise implementation",
+   "HR and project management",
+   "API integration and app development",
+   "Cloud to on-premise migration",
+   "Social intranet"
+  ],
+  "site": "intreface.com",
+  "logo": "p-intreface"
+ },
+ {
+  "n": "Br24",
+  "w": "Florianópolis, Brazil · Gold · Authorized training provider",
+  "p": "Authorized training provider and Latin America distributor with 8+ years in the partner program. Claims 1,500+ implementations, 8,000+ certified students and 47,000+ implementation hours, plus app development, integrations and support.",
+  "tags": [
+   "CRM and business automation",
+   "Large-enterprise implementation",
+   "Social intranet"
+  ],
+  "site": "br24.io",
+  "logo": "p-br24"
+ },
+ {
+  "n": "Bit24",
+  "w": "Andorra and Spain · Gold · Authorized training provider",
+  "p": "Spanish-language partner since 2018 working from Andorra. CRM implementation and automation, AI integrations through its own MCP server, custom development, licensing advice, and training and support in Spanish.",
+  "tags": [
+   "CRM and business automation",
+   "On-premise deployment",
+   "Safe Alaio Vibecode development",
+   "HR and project management",
+   "API integration and app development",
+   "Social intranet"
+  ],
+  "site": "bit24.com",
+  "logo": "p-bit24"
+ },
+ {
+  "n": "LINXYS",
+  "w": "Munich, Stuttgart, Zurich, St. Gallen, Vienna · Gold · Authorized training provider",
+  "p": "Consulting, customization, IT support and training across Germany, Switzerland and Austria. Trains end users in its own training centers, on site or by webinar. Won best implementation project in 2025.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "Telephony and VoIP integration",
+   "On-premise deployment",
+   "Large-enterprise implementation",
+   "HR and project management",
+   "API integration and app development",
+   "Cloud to on-premise migration",
+   "On-premise localization",
+   "Social intranet"
+  ],
+  "site": "linxys.ch/fuehrender-bitrix24-goldpartner-europa",
+  "logo": "p-linxys"
+ },
+ {
+  "n": "Genesis Systems",
+  "w": "Istanbul, Chicago, Riyadh · Gold · Authorized training provider",
+  "p": "IT solutions provider founded in 2009 that offers business productivity solutions and professional services, specialized in Alaio implementations and custom module development. Works in English, Turkish and Arabic.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "Telephony and VoIP integration",
+   "API integration and app development"
+  ],
+  "site": "genesis-system.net",
+  "logo": "p-genesis"
+ },
+ {
+  "n": "FullView Solutions",
+  "w": "Johannesburg, South Africa · Gold · Authorized training provider",
+  "p": "Designs and runs business systems on Alaio: maps processes, then delivers implementation, automation, integrations and custom development, plus team training.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "Telephony and VoIP integration",
+   "On-premise deployment",
+   "Large-enterprise implementation",
+   "HR and project management",
+   "API integration and app development",
+   "Cloud to on-premise migration",
+   "Social intranet"
+  ],
+  "site": "fullviewsolutions.co.za",
+  "logo": "p-fullview"
+ },
+ {
+  "n": "Saabsoft Technologies",
+  "w": "Dubai, United Arab Emirates · Gold",
+  "p": "Gold partner since 2016 implementing, configuring and customizing Alaio across the UAE and Middle East, with integrations, API and app development, migration and training. Also builds its own apps, such as a WhatsApp Business connector.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "Telephony and VoIP integration",
+   "On-premise deployment",
+   "Large-enterprise implementation",
+   "HR and project management",
+   "API integration and app development",
+   "Cloud to on-premise migration",
+   "On-premise localization",
+   "Social intranet"
+  ],
+  "site": "saabsoft.com",
+  "logo": "p-saabsoft"
+ },
+ {
+  "n": "ADIGITRANS",
+  "w": "Hanoi and Ho Chi Minh City, Vietnam · Gold",
+  "p": "Vietnamese digital-transformation consultancy with 35+ years of business-consulting experience and 2,500+ clients served. Has offered Alaio-based transformation packages since 2012.",
+  "tags": [
+   "CRM and business automation",
+   "Web development",
+   "Telephony and VoIP integration",
+   "On-premise deployment",
+   "Safe Alaio Vibecode development",
+   "Large-enterprise implementation",
+   "HR and project management",
+   "API integration and app development",
+   "Cloud to on-premise migration",
+   "On-premise localization",
+   "Social intranet"
+  ],
+  "site": "adigitrans.com",
+  "logo": "p-adigitrans"
+ },
+ {
+  "n": "Webbee",
+  "w": "Auckland (NZ), Brisbane (AU), Aliso Viejo (US) · Gold · Authorized training provider",
+  "p": "Serves New Zealand, Australia and Oceania with installation, implementation, customization, integration, module and app development, training, support, hosting and telephony.",
+  "tags": [
+   "CRM and business automation",
+   "Telephony and VoIP integration",
+   "On-premise deployment",
+   "Safe Alaio Vibecode development",
+   "Large-enterprise implementation",
+   "HR and project management",
+   "API integration and app development",
+   "Cloud to on-premise migration",
+   "Social intranet"
+  ],
+  "site": "webbee.co.nz",
+  "logo": "p-webbee"
+ }
+]

@@ -446,3 +446,6 @@ html[data-theme="dark"] .ptags span{background:rgba(255,255,255,.08);color:#FFD9
 .say.r .ptags span{background:rgba(255,255,255,.7)}
 .pvis.photo[src*="summit2"]{width:min(520px,44vw)}
 @media (max-width:1100px){.pvis.photo[src*="summit2"]{width:100%;max-width:520px}}
+
+.story-head img{width:60px!important;height:60px!important;border-radius:50%;background:#A677FC!important}
+.ptags .more{background:transparent!important;border-style:dashed!important}
