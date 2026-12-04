@@ -138,20 +138,34 @@ function teamHTML() {
 }
 
 /* ---------- playbook summary (lesson 1, part 4) ---------- */
+const PBC = ['#5869EE', '#A677FC', '#EE5EA0', '#FF7073', '#FF9900', '#FFC800'];
+const PBMC = ['#5869EE', '#5869EE', '#EE5EA0', '#EE5EA0', '#EE5EA0', '#EE5EA0', '#FFC800', '#FFC800', '#FF9900', '#FF9900'];
+const pbList = a => `<ul class="pbl">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+const pbPairs = a => `<ul class="pbl">${a.map(([x, y]) => `<li><b>${esc(x)}</b> ${esc(y)}</li>`).join('')}</ul>`;
+function pbVal(v, loc) {
+  if (!v || v === '—' || /^(n\/a|n\/d|k\. A\.|b\/d)$/.test(v)) return `<div class="pbv na">—</div>`;
+  const parts = v.split(' · '), m = parts[0].match(/^(.*?)\s*\((.+)\)$/), dag = v.includes('†');
+  const main = (m ? m[1] : parts[0]).replace(' †', ''), subs = [m ? m[2] : '', ...parts.slice(1)].filter(Boolean);
+  return `<div class="pbv${loc ? ' loc' : ''}">${esc(main)}${dag ? '<i class="dag"> †</i>' : ''}${subs.map(x => `<small>${esc(x)}</small>`).join('')}</div>`;
+}
 function playbookHTML() {
   const P = S.pb; if (!P) return '';
-  const u = P.ui, tabs = u.tabs, dl = f => `/downloads/${encodeURIComponent(f)}?v=${esc(S.ver || '0')}`;
-  const svcs = `<div class="pbgrid">${P.svc.map((x, i) => `<div class="pbc" style="--c:${['#5869EE', '#A677FC', '#EE5EA0', '#FF7073', '#FF9900', '#FFC800'][i]}"><span class="pbn">${String(i + 1).padStart(2, '0')}</span><b>${esc(x.t)}</b><p>${esc(x.d)}</p>${x.sold ? `<div class="pbm"><span>${esc(u.sold)}: <b>${esc(x.sold)}</b></span><span>${esc(u.effort)}: <b>${esc(x.effort)}</b></span></div>` : `<div class="pbm">${(x.tags || []).map(g => `<span class="pbpill">${esc(g)}</span>`).join('')}</div>`}</div>`).join('')}</div>`;
-  const ai = `<h4>${esc(P.ai.title.join ? P.ai.title.join(' ') : P.ai.title)}</h4><p class="body">${esc(P.ai.intro)}</p><div class="pbgrid two">${P.ai.offers.map(([a, b], i) => `<div class="pbc" style="--c:var(--accent)"><span class="pbn">${String(i + 1).padStart(2, '0')}</span><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('')}</div><p class="pbnote">${esc(P.ai.prices)}</p>${infoBox(esc(P.ai.warn[0]), esc(P.ai.warn[1]), '12px')}`;
-  const pr = `<p class="body">${esc(P.pricing.intro)}</p><div class="pbgrid">${P.pricing.models.map(([a, b, c], i) => `<div class="pbc" style="--c:${['#5869EE', '#A677FC', '#EE5EA0', '#FF7073', '#FF9900', '#FFC800'][i]}"><b>${esc(a)}</b><p>${esc(b)}</p><div class="pbm"><span>${esc(c)}</span></div></div>`).join('')}</div>`;
-  const m = P.market, mk = `<p class="body">${esc(u.marketIntro)}</p><div class="pbtw"><table class="pbt"><thead><tr><th>${esc(m.cols.service)}</th><th>${esc(m.cols.us)}</th><th>${esc(m.cols.eu)}</th>${m.local ? `<th class="loc">${esc(m.local)}</th>` : ''}</tr></thead><tbody>${m.rows.map(r => `<tr><td>${esc(r.s)}</td><td>${esc(r.us)}</td><td>${esc(r.eu)}</td>${m.local ? `<td class="loc${/†/.test(r.loc || '') ? ' dag' : ''}">${esc(r.loc || '')}</td>` : ''}</tr>`).join('')}</tbody></table></div><p class="pbnote">${esc(m.note)}</p>${infoBox(esc(m.warn[0]), esc(m.warn[1]), '10px')}`;
-  const pk = `<p class="body">${esc(P.pack.intro)}</p><div class="pbgrid three">${P.pack.tiers.map(([a, b, c], i) => `<div class="pbc" style="--c:${['#5869EE', '#A677FC', '#EE5EA0'][i]}"><span class="pbpill">${esc(a)}</span><b class="pbbig">${esc(b)}</b><p>${esc(c)}</p></div>`).join('')}</div>${infoBox(esc(P.pack.set[0]), esc(P.pack.set[1]), '12px')}`;
-  const tp = `<div class="pbgrid two"><div class="pbc" style="--c:#FF9900"><ul class="points">${P.tips.grow.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="pbstats">${P.tips.stats.map(([a, b]) => `<div class="pbs"><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join('')}</div></div>`;
+  const u = P.ui, tabs = u.tabs, href = `/downloads/${encodeURIComponent(P.file)}?v=${esc(S.ver || '0')}`;
+  const svcs = `<div class="pbgrid">${P.svc.map((x, i) => `<div class="pbc" style="--c:${PBC[i]}"><div class="pbh"><span class="pbbadge">${i + 1}</span><b>${esc(x.t)}</b></div><p>${esc(x.d)}</p>${x.deliver ? pbList(x.deliver.slice(0, 3)) : ''}<div class="pbm">${x.sold ? `<span class="pbpill sold">${esc(x.sold)}</span><span class="pbpill">${esc(x.effort)}</span>` : (x.tags || []).map(g => `<span class="pbpill">${esc(g)}</span>`).join('')}</div></div>`).join('')}</div>`;
+  const A = P.ai, ai = `<div class="pbvb"><div class="pbvbh"><span>alaio</span><b>Vibecode</b></div><h4>${esc(A.title.join ? A.title.join(' ') : A.title)}</h4><p class="pbvbp">${esc(A.intro)}</p>
+    <div class="pbgrid"><div class="pbvc"><b>${esc(A.unlock[0])}</b>${pbPairs(A.unlock[1])}</div><div class="pbvc"><b>${esc(A.grows[0])}</b>${pbPairs(A.grows[1])}<small>${esc(A.prices)}</small></div></div>
+    <div class="pbgrid three">${A.pay[1].map(([a, b]) => `<div class="pbvc"><span class="pbvl">${esc(a)}</span><p>${esc(b)}</p></div>`).join('')}</div>
+    <div class="pbgrid">${A.offers.map(([a, b, c], i) => `<div class="pbvc"><b><i>${String(i + 1).padStart(2, '0')}</i> ${esc(a)}</b><p>${esc(b)}</p><small class="cy">${esc(c)}</small></div>`).join('')}</div>
+    <div class="pbbh"><span>${esc(A.bench.head.head)}</span><span>${esc(A.bench.head.us)}</span><span>${esc(A.bench.head.eu)}</span></div>${A.bench.rows.map(r => `<div class="pbbr"><span>${esc(r[0])}</span>${pbVal(r[1].replace(/\s*\(([^)]*)\)$/, ' ($1)'))}${pbVal(r[2])}</div>`).join('')}
+    <p class="pbvbn">${esc(A.warn[0])} ${esc(A.warn[1])}</p></div>`;
+  const R = P.pricing, pr = `<p class="body">${esc(R.intro)}</p><div class="pbgrid">${R.models.map(([a, b, c, d], i) => `<div class="pbc" style="--c:${PBC[i]}"><div class="pbh"><span class="pbbadge">${i + 1}</span><b>${esc(a)}</b></div><p>${esc(b)}</p><div class="pbr"><span class="pbl1">${esc(R.labels.best.replace(':', ''))}</span><b>${esc(c)}</b></div><div class="pbr"><span class="pbl2">${esc(R.labels.tip.replace(':', ''))}</span><span>${esc(d)}</span></div></div>`).join('')}</div>${infoBox(esc(R.pay[0]), esc(R.pay[1]), '12px')}`;
+  const m = P.market, cols = m.local ? 4 : 3;
+  const mk = `<p class="body">${esc(u.marketIntro)}</p><div class="pbmh c${cols}"><span>${esc(m.cols.service)}</span><span>${esc(m.cols.us)}</span><span>${esc(m.cols.eu)}</span>${m.local ? `<span>${esc(m.local)}</span>` : ''}</div>${m.rows.map((r, i) => `<div class="pbmr c${cols}" style="--c:${PBMC[i]}"><div><b>${esc(r.s)}</b><small>${esc(r.src)}</small></div>${pbVal(r.us)}${pbVal(r.eu)}${m.local ? pbVal(r.loc, true) : ''}</div>`).join('')}${m.local ? `<p class="pbnote">${esc(m.note)} · † = ${esc(m.dag)}</p>` : ''}${infoBox(esc(m.warn[0]), esc(m.warn[1]), '10px')}`;
+  const K = P.pack, pk = `<p class="body">${esc(K.intro)}</p><div class="pbgrid three">${K.tiers.map(([a, b, c, items], i) => `<div class="pbc" style="--c:${PBC[i]}"><span class="pbpill sold" style="background:${PBC[i]}">${esc(a)}</span><b class="pbbig">${esc(b)}</b><p>${esc(c)}</p>${pbList(items)}</div>`).join('')}</div><div class="pbc wide" style="--c:var(--accent);margin-top:10px"><b>${esc(K.addons[0])}</b>${pbPairs(K.addons[1])}</div>${infoBox(esc(K.set[0]), esc(K.set[1]), '12px')}`;
+  const T = P.tips, tp = `<div class="pbgrid"><div class="pbc" style="--c:#FF9900"><div class="pbh"><b>${esc(T.grow[1])}</b></div>${pbList(T.grow[2])}</div><div class="pbstats">${T.stats.map(([a, b]) => `<div class="pbs"><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join('')}</div></div>`;
   const panels = [svcs, ai, pr, mk, pk, tp];
-  const others = Object.entries(P.langs).filter(([k]) => k !== S.lang);
-  return `<div class="pbk" id="pbk"><p class="body lead">${esc(u.sub)}</p>
-    <div class="pbdl"><a class="btn primary pbbtn" href="${dl(P.file)}" download>${svg('arrow', '#fff', 16)} ${esc(u.download)}</a><span class="pbmeta">${esc(u.dlmeta.replace('{lang}', (P.langs[S.lang] || {}).name || ''))}</span><span class="pbother">${esc(u.other)}: ${others.map(([k, v]) => `<a href="${dl(v.file)}" download>${esc(v.name)}</a>`).join(' · ')}</span></div>
-    <div class="pbtabs" role="tablist">${tabs.map((x, i) => `<button class="pbtab${i === 0 ? ' on' : ''}" data-pbt="${i}" role="tab">${esc(x)}</button>`).join('')}</div>
+  return `<div class="pbk" id="pbk"><div class="pbdl"><div><p>${esc(u.sub)}</p></div><a class="btn primary pbbtn" href="${href}" download>${svg('arrow', '#fff', 16)} ${esc(u.download)}</a></div>
+    <div class="pbtabs" role="tablist">${tabs.map((x, i) => `<button class="pbtab${i === 0 ? ' on' : ''}" data-pbt="${i}" role="tab"><i>${i + 1}</i>${esc(x)}</button>`).join('')}</div>
     ${panels.map((h, i) => `<div class="pbp" data-pbp="${i}"${i ? ' hidden' : ''}>${h}</div>`).join('')}</div>`;
 }
 function sectionHTML(s, pos = 0, flip = false, partNo = 1) {

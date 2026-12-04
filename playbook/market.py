@@ -4,7 +4,7 @@ import re
 
 # (US, EU, "baseado em")
 ROWS = [
- ('US$ 100–200 (consultoras) · US$ 40–100 (freelancers)', '€ 80–120', 'Clutch, Vantage Point, Upwork, freelancermap, ITJobsWatch'),
+ ('US$ 100–200 ({ag}) · US$ 40–100 ({fr})', '€ 80–120', 'Clutch, Vantage Point, Upwork, freelancermap, ITJobsWatch'),
  ('US$ 50–150', '€ 80–100', 'Clutch, freelancermap, Vantage Point'),
  ('US$ 1,000–5,000', '€ 350–4,000', 'ivato, BeUpSoft, ACP Group'),
  ('US$ 1,500–5,000', '€ 1,500–5,000', 'HubSpot onboarding, INSIDEA, Cynoteck, Dpoint, BeUpSoft'),
@@ -40,6 +40,9 @@ def loc(s, lang):
     return re.sub(r'\d{1,3}(?:,\d{3})+', lambda m: m.group(0).replace(',', sep), s)
 
 
+AG = {'en': ('agencies', 'freelancers'), 'pt-BR': ('consultorias', 'freelancers'), 'de': ('Beratungen', 'Freelancer'), 'es': ('consultoras', 'freelancers'), 'pl': ('firmy', 'freelancerzy')}
+
+
 def table(lang):
     """linhas prontas: [(us, eu, local|None, based)], cabeçalho local, fonte local."""
     loc_cfg = LOCAL.get(lang)
@@ -49,5 +52,5 @@ def table(lang):
         if loc_cfg:
             v = loc_cfg[1].get(i)
             lc = (loc(v[0], lang) + (' †' if v[1] else '')) if v else NA[lang]
-        out.append((loc(us, lang), loc(eu, lang), lc, based))
+        out.append((loc(us.replace('{ag}', AG[lang][0]).replace('{fr}', AG[lang][1]), lang), loc(eu, lang), lc, based))
     return out, (loc_cfg[0] if loc_cfg else None), (loc_cfg[2] if loc_cfg else None)

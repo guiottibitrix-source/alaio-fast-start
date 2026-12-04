@@ -21,63 +21,75 @@
   "marketIntro": "Faixas públicas de preço, para entender o mercado. Não é recomendação."
  },
  "file": "Alaio_Partner_Services_Playbook_PT-BR.pdf",
- "langs": {
-  "en": {
-   "name": "English",
-   "file": "Alaio_Partner_Services_Playbook_EN.pdf"
-  },
-  "pt-BR": {
-   "name": "Português",
-   "file": "Alaio_Partner_Services_Playbook_PT-BR.pdf"
-  },
-  "de": {
-   "name": "Deutsch",
-   "file": "Alaio_Partner_Services_Playbook_DE.pdf"
-  },
-  "es": {
-   "name": "Español",
-   "file": "Alaio_Partner_Services_Playbook_ES.pdf"
-  },
-  "pl": {
-   "name": "Polski",
-   "file": "Alaio_Partner_Services_Playbook_PL.pdf"
-  }
- },
  "svc": [
   {
    "t": "Implantação e configuração",
    "d": "Colocar o cliente no ar no Alaio com uma configuração que reflita como ele realmente trabalha.",
    "sold": "Projeto de preço fechado",
    "effort": "17–70+ h",
-   "tags": null
+   "tags": null,
+   "deliver": [
+    "Configuração do portal, usuários, departamentos e permissões",
+    "Funis de vendas, etapas, campos e regras de automação",
+    "Migração de dados de planilhas ou de outro CRM",
+    "Estruturas de projetos, tarefas e central de atendimento",
+    "Modelos de documentos, procedimentos e metas (OKRs)"
+   ]
   },
   {
    "t": "Consultoria e desenho de processos",
    "d": "Entender o negócio antes de mexer no sistema, para que o Alaio apoie os objetivos do cliente.",
    "sold": "Descoberta paga ou por hora",
    "effort": "5–30 h",
-   "tags": null
+   "tags": null,
+   "deliver": [
+    "Workshops de descoberta e entrevistas com as partes interessadas",
+    "Mapeamento dos processos de vendas, marketing e atendimento",
+    "Modelos visuais de processo e plano de melhoria",
+    "Alinhamento das metas de CRM, marketing e atendimento"
+   ]
   },
   {
    "t": "Treinamento e capacitação",
    "d": "Garantir que cada equipe use o que foi configurado, para o investimento dar retorno.",
    "sold": "Por sessão ou por dia",
    "effort": "2–8 h por equipe",
-   "tags": null
+   "tags": null,
+   "deliver": [
+    "Treinamento por função para vendas, marketing e gestores",
+    "Sessões ao vivo online, presenciais ou gravadas",
+    "Treinamento de administrador para o responsável interno do cliente",
+    "Treinamento em BI Builder e relatórios",
+    "Coaching de liderança comercial sobre disciplina de CRM"
+   ]
   },
   {
    "t": "Suporte e sucesso do cliente",
    "d": "Ficar perto depois do go-live: responder dúvidas, corrigir problemas e evoluir a configuração conforme o cliente cresce.",
    "sold": "Contrato mensal",
    "effort": "10–50 h / mês",
-   "tags": null
+   "tags": null,
+   "deliver": [
+    "Suporte de nível 3 sobre o helpdesk do próprio Alaio",
+    "Suporte por chat, tickets e reuniões agendadas",
+    "Ajustes, manutenção e pequenas melhorias",
+    "Suporte premium com tempo de resposta rápido (SLA)",
+    "Revisões trimestrais de resultados e adoção"
+   ]
   },
   {
    "t": "Integrações e desenvolvimento sob medida",
    "d": "Conectar o Alaio ao restante do ambiente do cliente e construir o que não existe de fábrica.",
    "sold": "Projeto de preço fechado",
    "effort": "10–65+ h",
-   "tags": null
+   "tags": null,
+   "deliver": [
+    "Integrações com ERP, contabilidade, e-commerce e telefonia",
+    "WhatsApp, mensageria e ferramentas de marketing",
+    "Apps sob medida na API REST do Alaio",
+    "Automação de processos repetitivos",
+    "Conexões com APIs públicas e marketplaces"
+   ]
   },
   {
    "t": "Serviços de IA com Vibe+",
@@ -87,7 +99,8 @@
    "tags": [
     "NOVO EM 2026",
     "PROJETO + OPERAÇÃO MENSAL DE IA"
-   ]
+   ],
+   "deliver": null
   }
  ],
  "ai": {
@@ -96,79 +109,208 @@
    "não no lugar dele"
   ],
   "intro": "Os planos Vibe+ acrescentam ao Alaio ferramentas para construir com IA. Para os parceiros, isso abre uma nova linha de projetos e de operações mensais de IA, feitas com os dados e a segurança do próprio cliente.",
+  "unlock": [
+   "O que todo plano Vibe+ libera",
+   [
+    [
+     "Vibecode App Builder",
+     ": apps sob medida, bots e ferramentas de IA dentro do Alaio"
+    ],
+    [
+     "Vibecode API",
+     "com mais de 1.900 métodos e API REST ilimitada"
+    ],
+    [
+     "Modelos de IA gratuitos",
+     "para apps e bots, incluindo o CoPilot, ou as chaves do próprio cliente (OpenAI, Anthropic, OpenRouter)"
+    ],
+    [
+     "Servidor MCP",
+     "para conectar ferramentas de IA externas ao Alaio"
+    ],
+    [
+     "Apps do Market ilimitados",
+     "e um catálogo de apps para a conta"
+    ]
+   ]
+  ],
+  "grows": [
+   "O que cresce com o plano",
+   [
+    [
+     "IA ilimitada no Alaio",
+     "a partir do Standard Vibe+"
+    ],
+    [
+     "Voz de IA para tarefa, assistente de chat com IA, acompanhamento de reuniões com IA",
+     "a partir do Standard Vibe+"
+    ],
+    [
+     "Agentes de automação com IA e vendas recorrentes com IA",
+     "a partir do Professional Vibe+"
+    ],
+    [
+     "Processamento de IA prioritário",
+     "no Enterprise Vibe+"
+    ]
+   ]
+  ],
   "offers": [
    [
     "Workshop de prontidão para IA",
-    "Uma sessão de meio dia ou um dia: mapear processos, escolher casos de uso de IA, definir o plano Vibe+ certo e montar um roteiro."
+    "Uma sessão de meio dia ou um dia: mapear processos, escolher casos de uso de IA, definir o plano Vibe+ certo e montar um roteiro.",
+    "COMPARAÇÃO DE PLANOS · DEMO DO COPILOT"
    ],
    [
     "CoPilot para CRM e ligações",
-    "Resumos de ligações, preenchimento automático de campos, roteiros de vendas, análise de fala, recomendações pós-ligação e funções personalizadas do CoPilot."
+    "Resumos de ligações, preenchimento automático de campos, roteiros de vendas, análise de fala, recomendações pós-ligação e funções personalizadas do CoPilot.",
+    "COPILOT NO CRM · ACOMPANHAMENTO"
    ],
    [
     "Chatbot de IA para clientes",
-    "Um bot para Canais Abertos, WhatsApp ou site que responde com IA e passa para uma pessoa quando necessário."
+    "Um bot para Canais Abertos, WhatsApp ou site que responde com IA e passa para uma pessoa quando necessário.",
+    "PLATAFORMA DE BOTS · RESPOSTAS DE IA NOS CANAIS ABERTOS"
    ],
    [
     "App de IA sob medida",
-    "Um app interno feito para o cliente (painel, portal, calculadora, integração) e publicado no catálogo da conta."
+    "Um app interno feito para o cliente (painel, portal, calculadora, integração) e publicado no catálogo da conta.",
+    "VIBECODE APP BUILDER · API COM 1.900+ MÉTODOS"
    ],
    [
     "Agente de IA autônomo",
-    "Um agente que executa tarefas no CRM, em tarefas e em serviços de terceiros, em seu próprio servidor seguro."
+    "Um agente que executa tarefas no CRM, em tarefas e em serviços de terceiros, em seu próprio servidor seguro.",
+    "AGENTE HERMES · SERVIDORES BLACK HOLE"
    ],
    [
     "Automação de fluxos com IA",
-    "Fluxos e regras de automação com etapas de IA, vendas recorrentes com IA e retornos inteligentes."
+    "Fluxos e regras de automação com etapas de IA, vendas recorrentes com IA e retornos inteligentes.",
+    "FLUXOS (PROFESSIONAL+) · VENDAS RECORRENTES COM IA"
    ],
    [
     "Conexão externa de IA (MCP)",
-    "Conectar ChatGPT, Claude ou ferramentas internas de IA ao portal, com as permissões corretas."
+    "Conectar ChatGPT, Claude ou ferramentas internas de IA ao portal, com as permissões corretas.",
+    "SERVIDOR MCP (VIBE+)"
    ],
    [
     "Operação mensal de IA",
-    "Monitoramento, ajuste de prompts, novas automações, treinamento e controle do gasto de créditos."
+    "Monitoramento, ajuste de prompts, novas automações, treinamento e controle do gasto de créditos.",
+    "TUDO ACIMA · CRÉDITOS VIBE"
    ]
   ],
   "prices": "Preços de tabela mensais (dez. 2026): Basic Vibe+ US$ 89 · Standard Vibe+ US$ 199 · Professional Vibe+ US$ 399 · Enterprise Vibe+ a partir de US$ 799, por organização. A cobrança anual tem desconto; veja bitrix24.com.br/prices para as ofertas atuais.",
   "warn": [
    "Venda o resultado, não os tokens.",
    "Cote seus honorários de construção e operação separados dos créditos Vibe e do uso de IA, e combine de antemão quem paga cada um. O Vibecode está em beta: confirme as condições atuais em vibecode.bitrix24.com/pricing antes de cotar."
-  ]
+  ],
+  "pay": [
+   "Como o cliente paga pelo uso de IA",
+   [
+    [
+     "INCLUÍDO NO PLANO",
+     "Construtor de apps, bots, IA integrada e modelos gratuitos não consomem créditos."
+    ],
+    [
+     "PAGO CONFORME O USO",
+     "Servidores Black Hole, modelos de IA medidos, busca na web com IA e o agente Hermes usam créditos Vibe (1 crédito = US$ 1)."
+    ],
+    [
+     "TRAGA SUA PRÓPRIA CHAVE",
+     "Com as chaves de IA do próprio cliente, o uso dos modelos é pago direto ao provedor."
+    ]
+   ]
+  ],
+  "bench": {
+   "head": {
+    "head": "O QUE ENCONTRAMOS PARA SERVIÇOS DE IA",
+    "us": "EUA (USD)",
+    "eu": "EUROPA (EUR)"
+   },
+   "rows": [
+    [
+     "Workshop ou avaliação de prontidão para IA",
+     "US$ 2.500–5.000 (3–5 dias)",
+     "€ 2.490–3.490"
+    ],
+    [
+     "Ativação de um agente de IA nativo do CRM",
+     "US$ 250–300 por agente; agente sob medida a partir de US$ 2.000",
+     "—"
+    ],
+    [
+     "Chatbot de IA feito por uma agência",
+     "US$ 5.000–15.000 (bots simples)",
+     "€ 5.000–25.000 (implantação)"
+    ],
+    [
+     "Projeto de agente de IA, ~6 semanas (parceiros do Copilot Studio)",
+     "US$ 12.000–25.000",
+     "a partir de ~€ 8.500 (piloto de 2 semanas)"
+    ],
+    [
+     "Projeto de automação de fluxos (n8n, Make, Zapier)",
+     "US$ 1.500–15.000",
+     "~€ 9.900 (sprint de 4 semanas)"
+    ],
+    [
+     "Contrato mensal de operação de IA",
+     "US$ 150–1.500 / mês",
+     "€ 490–1.290 / mês"
+    ],
+    [
+     "Consultor de IA ou automação, por hora",
+     "US$ 50–99 (empresas típicas dos EUA)",
+     "€ 100–135 (mediana DACH € 120)"
+    ]
+   ]
+  }
  },
  "pricing": {
   "intro": "Não existe uma tabela de preços única que sirva a todo parceiro. A maioria dos parceiros experientes combina dois ou três destes modelos, sempre vendendo horas pré-pagas e nunca horas abertas, pagas depois.",
+  "labels": {
+   "best": "Ideal para:",
+   "tip": "Dica:"
+  },
   "models": [
    [
     "Horas pré-pagas",
     "Um banco de horas comprado antecipadamente e usado em suporte, ajustes e pequenos projetos.",
-    "Suporte contínuo, clientes com necessidades que mudam"
+    "Suporte contínuo, clientes com necessidades que mudam",
+    "Venda pacotes mínimos (ex.: 10, 20, 40 h) com prazo de validade. Nunca horas abertas, pagas depois."
    ],
    [
     "Projeto de preço fechado",
     "Um escopo claro entregue por um único preço: implantação, uma integração, um app sob medida.",
-    "Implantações e integrações"
+    "Implantações e integrações",
+    "Escreva o escopo, as exclusões e como as mudanças de escopo são precificadas."
    ],
    [
     "Pacotes escalonados",
     "Pacotes Starter, Growth e Advanced definidos por usuários, escopo e suporte.",
-    "Pequenas empresas que querem comparar e decidir rápido"
+    "Pequenas empresas que querem comparar e decidir rápido",
+    "Mantenha 3 níveis. Faça do nível do meio a escolha óbvia."
    ],
    [
     "Contrato mensal",
     "Uma mensalidade fixa por um número combinado de horas, tempo de resposta e revisões.",
-    "Suporte, sucesso do cliente, operação de IA"
+    "Suporte, sucesso do cliente, operação de IA",
+    "Inclua uma revisão trimestral que mostre resultados e proponha o próximo passo."
    ],
    [
     "Descoberta paga",
     "Um workshop curto e pago que termina com mapas de processo, escopo e orçamento.",
-    "Projetos complexos ou pouco claros"
+    "Projetos complexos ou pouco claros",
+    "Abata o valor do projeto se o cliente fechar."
    ],
    [
     "Preço baseado em valor",
     "O preço reflete o resultado para o cliente (horas economizadas, receita ganha), e não só o seu tempo.",
-    "Parceiros maduros com casos comprovados"
+    "Parceiros maduros com casos comprovados",
+    "Sustente com números de clientes semelhantes e uma medida clara de sucesso."
    ]
+  ],
+  "pay": [
+   "Condições de pagamento que protegem seu fluxo de caixa:",
+   "a maioria dos parceiros pede 50% adiantado nos projetos e o restante no go-live, cobra os contratos mensais no início do mês e mantém licença e serviços em linhas separadas da proposta."
   ]
  },
  "market": {
@@ -181,63 +323,73 @@
   "rows": [
    {
     "s": "Consultor / analista de negócios, por hora",
-    "us": "US$ 100–200 (consultoras) · US$ 40–100 (freelancers)",
+    "us": "US$ 100–200 (consultorias) · US$ 40–100 (freelancers)",
     "eu": "€ 80–120",
-    "loc": "R$ 110–240 /h (freelancers)"
+    "loc": "R$ 110–240 /h (freelancers)",
+    "src": "Clutch, Vantage Point, Upwork, freelancermap, ITJobsWatch"
    },
    {
     "s": "Desenvolvedor / integrador, por hora",
     "us": "US$ 50–150",
     "eu": "€ 80–100",
-    "loc": "R$ 50–150 /h (freelancers)"
+    "loc": "R$ 50–150 /h (freelancers)",
+    "src": "Clutch, freelancermap, Vantage Point"
    },
    {
     "s": "Descoberta paga / workshop de processos",
     "us": "US$ 1.000–5.000",
     "eu": "€ 350–4.000",
-    "loc": "n/d"
+    "loc": "n/d",
+    "src": "ivato, BeUpSoft, ACP Group"
    },
    {
     "s": "Implantação: pequena (≤10 usuários, configuração básica)",
     "us": "US$ 1.500–5.000",
     "eu": "€ 1.500–5.000",
-    "loc": "n/d"
+    "loc": "n/d",
+    "src": "HubSpot onboarding, INSIDEA, Cynoteck, Dpoint, BeUpSoft"
    },
    {
     "s": "Implantação: média (10–50 usuários, automação, treinamento)",
     "us": "US$ 5.000–15.000",
     "eu": "€ 5.000–15.000",
-    "loc": "n/d"
+    "loc": "n/d",
+    "src": "Cynoteck, HubSpot agencies, Dpoint, Cenauslug, ACP Group"
    },
    {
     "s": "Implantação: avançada (50+ usuários, integrações, desenvolvimento)",
     "us": "US$ 15.000–50.000+",
     "eu": "€ 15.000–40.000+",
-    "loc": "n/d"
+    "loc": "n/d",
+    "src": "Vendor guides, Cenauslug, Odoo Success Packs"
    },
    {
     "s": "Treinamento, por meio período ou dia",
     "us": "US$ 500–900",
     "eu": "€ 640–960",
-    "loc": "n/d"
+    "loc": "n/d",
+    "src": "Training marketplaces"
    },
    {
     "s": "Uma integração (ERP, e-commerce ou telefonia)",
     "us": "US$ 2.000–10.000",
     "eu": "€ 2.000–10.000",
-    "loc": "n/d"
+    "loc": "n/d",
+    "src": "ACP Group (20–65 h) × rate"
    },
    {
     "s": "Contrato de suporte, 10–20 h / mês",
     "us": "US$ 1.650–3.800 / mo",
     "eu": "€ 500–2.500 / mo",
-    "loc": "n/d"
+    "loc": "n/d",
+    "src": "Vantage Point, ACP Group, B24consult"
    },
    {
     "s": "Administração de CRM gerenciada (“admin como serviço”)",
     "us": "US$ 4.800–9.500 / mo",
     "eu": "n/d",
-    "loc": "n/d"
+    "loc": "n/d",
+    "src": "Vantage Point, Clientell"
    }
   ],
   "local": "BRASIL (BRL)",
@@ -245,7 +397,8 @@
    "Pesquisa, não recomendação.",
    "Estas faixas vêm de pesquisa interna e de fontes públicas (dezembro de 2026) e são mostradas apenas para você conhecer o nível aproximado do mercado. O seu preço é decisão sua, com base em seus custos, equipe, especialização, localização e no valor que você entrega."
   ],
-  "note": "Coluna local: valores publicados por empresas do seu mercado, coletados em dezembro de 2026; “n/d” significa que não encontramos fonte pública confiável."
+  "note": "Coluna local: valores publicados por empresas do seu mercado, coletados em dezembro de 2026; “n/d” significa que não encontramos fonte pública confiável.",
+  "dag": "fonte única, menor confiança"
  },
  "pack": {
   "intro": "Muitos parceiros preferem uma proposta sob medida depois de um diagnóstico rápido. Escopos de referência ainda ajudam: aceleram a cotação e tornam sua oferta fácil de comparar. O preço de cada um é você quem define.",
@@ -253,32 +406,78 @@
    [
     "ATÉ 10 USUÁRIOS",
     "Starter",
-    "Para equipes pequenas que precisam entrar no ar rápido."
+    "Para equipes pequenas que precisam entrar no ar rápido.",
+    [
+     "Configuração do portal, usuários e permissões",
+     "1 funil de vendas com etapas e campos",
+     "Regras básicas de automação",
+     "Importação de dados de planilhas",
+     "2 sessões de treinamento (gravadas)",
+     "30 dias de suporte por e-mail"
+    ]
    ],
    [
     "10–50 USUÁRIOS",
     "Growth",
-    "Para empresas em crescimento que querem automação e adoção."
+    "Para empresas em crescimento que querem automação e adoção.",
+    [
+     "Tudo do Starter",
+     "Descoberta paga e mapa de processos",
+     "Vários funis e processos inteligentes",
+     "Automação e fluxos de trabalho",
+     "1 integração (ex.: contabilidade ou e-commerce)",
+     "Treinamento por função e treinamento de administradores",
+     "3 meses de suporte (10 h / mês)"
+    ]
    ],
    [
     "50+ USUÁRIOS",
     "Advanced",
-    "Para operações complexas, com integrações e trabalho sob medida."
+    "Para operações complexas, com integrações e trabalho sob medida.",
+    [
+     "Tudo do Growth",
+     "Várias integrações (ERP, telefonia, site)",
+     "Apps sob medida com a API REST ou o Vibecode",
+     "Configuração de IA com Vibe+ (CoPilot, chatbot, agentes)",
+     "Programa de treinamento e verificação de adoção",
+     "Contrato mensal com SLA"
+    ]
    ]
   ],
   "set": [
    "Você define o preço.",
    "Use a pesquisa de mercado da página 09 e os prompts da página 10 como ponto de partida. A assinatura do Alaio é cotada à parte, pelo preço oficial."
+  ],
+  "addons": [
+   "Complementos que geram receita recorrente",
+   [
+    [
+     "Contrato de suporte",
+     ": 10–20 h por mês com tempos de resposta."
+    ],
+    [
+     "Operação mensal de IA",
+     ": ajustes, novas automações e controle de créditos."
+    ],
+    [
+     "Revisão trimestral do negócio",
+     "com adoção e resultados."
+    ]
+   ]
   ]
  },
  "tips": {
   "grow": [
-   "Calcule seu custo real por hora antes de definir um preço.",
-   "Cobre pelo valor percebido pelo cliente, não só pelo tempo.",
-   "Venda pacotes mínimos de horas para garantir o caixa e planejar a carga de trabalho.",
-   "Transforme cada projeto em um contrato mensal: suporte, revisões, operação de IA.",
-   "Mantenha pacotes de referência para cotar mais rápido e depois personalize.",
-   "Revise seus preços todo ano, conforme sua equipe e seus resultados crescem."
+   "3 · CRESCER",
+   "Dicas práticas de parceiros experientes",
+   [
+    "Calcule seu custo real por hora antes de definir um preço.",
+    "Cobre pelo valor percebido pelo cliente, não só pelo tempo.",
+    "Venda pacotes mínimos de horas para garantir o caixa e planejar a carga de trabalho.",
+    "Transforme cada projeto em um contrato mensal: suporte, revisões, operação de IA.",
+    "Mantenha pacotes de referência para cotar mais rápido e depois personalize.",
+    "Revise seus preços todo ano, conforme sua equipe e seus resultados crescem."
+   ]
   ],
   "stats": [
    [
