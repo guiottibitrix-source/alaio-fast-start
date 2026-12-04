@@ -449,3 +449,15 @@ html[data-theme="dark"] .ptags span{background:rgba(255,255,255,.08);color:#FFD9
 
 .story-head img{width:60px!important;height:60px!important;border-radius:50%;background:#A677FC!important}
 .ptags .more{background:transparent!important;border-style:dashed!important}
+
+/* 6.1 contatos: ícones em currentColor, legíveis nos dois temas */
+.tc{color:#fff;width:40px;height:40px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
+.tc svg{width:20px;height:20px;display:block}
+.tm.big .tc{width:44px;height:44px}
+.tm.big .tc svg{width:22px;height:22px}
+.tc:hover{background:rgba(255,255,255,.18)}
+html[data-theme="light"] .tc{color:#7438E3;background:#fff;border:1.5px solid #D9C6FF;box-shadow:0 1px 3px rgba(37,30,73,.08)}
+html[data-theme="light"] .tc:hover{background:#7438E3;color:#fff;border-color:#7438E3}
+html[data-theme="light"] .tm{background:#F4EEFF;border-color:#E3D4FF}
+html[data-theme="light"] .tm.big{background:linear-gradient(135deg,#FFF2CD 0%,#F4EEFF 70%);border:1.5px solid #C9A9FF;box-shadow:0 8px 24px rgba(116,56,227,.12)}
+html[data-theme="light"] .tm .tn{color:#251E49}
