@@ -436,3 +436,13 @@ ul.qsum li svg{flex-shrink:0;background:var(--accent);border-radius:50%;padding:
 .principle{position:relative;overflow:hidden}
 .principle:after{content:'';position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#A677FC,#FF8AF3);opacity:.35}
 .pbl li b{display:inline!important;font-size:inherit!important;margin:0!important}
+
+/* partners: logo avatars in story cards, inspiration list */
+.story-head .sav{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7438E3,#A677FC);color:#fff;font-weight:700;font-size:15px}
+.story-head .sav.lg{background:#fff;border:1px solid var(--border);padding:6px}.story-head .sav.lg img{width:100%;height:100%;border-radius:0;background:none;object-fit:contain}
+.plist .bub p{margin-bottom:10px}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.ptags span{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:#fff;color:#7438E3;border:1px solid rgba(116,56,227,.25)}
+html[data-theme="dark"] .ptags span{background:rgba(255,255,255,.08);color:#FFD972;border-color:rgba(255,217,114,.3)}
+.say.r .ptags span{background:rgba(255,255,255,.7)}
+.pvis.photo[src*="summit2"]{width:min(520px,44vw)}
+@media (max-width:1100px){.pvis.photo[src*="summit2"]{width:100%;max-width:520px}}
