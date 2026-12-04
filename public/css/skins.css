@@ -1,7 +1,6 @@
-/* Opções de layout calmas, só com a paleta do brandbook (brand/README.md):
-   base 70–80% neutra (Soft Cloud, Lavender Mist, Vanilla Glow, branco; Midnight Ink no escuro), acento 15–30%, ferramentas 0–5%.
-   A Nuvem (Soft Cloud + violeta) · B Lavanda (Lavender Mist + um bloco violeta) · C Baunilha (Vanilla Glow + Honey Yellow).
-   Tons de superfície no escuro são misturas de Midnight Ink com branco. Logo e ícones nunca são recoloridos. */
+/* Opções de layout (A Aurora, B Ink & Honey, C Violet Pop). Só cores e degradês do brandbook (brand/README.md).
+   Princípio: base neutra (Soft Cloud, branco, Lavender, Vanilla; Midnight Ink no escuro) + UM momento forte de marca por tela (hero)
+   + cor de ferramenta em dose pequena (cartões das lições) + degradê só onde o brandbook permite. Logo e ícones nunca recoloridos. */
 
 /* ---- seletor de layout (cabeçalho) ---- */
 .skinsw{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:var(--card-2);border:1px solid var(--border);flex-shrink:0}
@@ -11,95 +10,127 @@ html[data-theme="dark"] .skinsw button[aria-pressed="true"]{background:#fff;colo
 @media (max-width:720px){.skinsw{display:none}}
 
 /* ---- tokens ---- */
-/* A · Nuvem */
-html[data-skin="A"][data-theme="light"]{--k-bg:#F4F4F4;--k-card:#FFFFFF;--k-card2:#F4EEFF;--k-line:rgba(37,30,73,.10);--k-ink:#251E49;--k-ink2:rgba(37,30,73,.8);--k-ink3:rgba(37,30,73,.64);--k-link:#7438E3;--k-cta:#7438E3;--k-ctaink:#fff;--k-r:24px}
-html[data-skin="A"][data-theme="dark"]{--k-bg:#251E49;--k-card:#2E2758;--k-card2:#383067;--k-line:rgba(255,255,255,.12);--k-ink:#fff;--k-ink2:rgba(255,255,255,.8);--k-ink3:rgba(255,255,255,.62);--k-link:#A677FC;--k-cta:#F4EEFF;--k-ctaink:#251E49;--k-r:24px}
-/* B · Lavanda */
-html[data-skin="B"][data-theme="light"]{--k-bg:#F4EEFF;--k-card:#FFFFFF;--k-card2:#EBE1FF;--k-line:rgba(116,56,227,.14);--k-ink:#251E49;--k-ink2:rgba(37,30,73,.8);--k-ink3:rgba(37,30,73,.64);--k-link:#7438E3;--k-cta:#7438E3;--k-ctaink:#fff;--k-r:30px}
-html[data-skin="B"][data-theme="dark"]{--k-bg:#251E49;--k-card:#2E2758;--k-card2:#383067;--k-line:rgba(255,255,255,.12);--k-ink:#fff;--k-ink2:rgba(255,255,255,.8);--k-ink3:rgba(255,255,255,.62);--k-link:#A677FC;--k-cta:#A677FC;--k-ctaink:#251E49;--k-r:30px}
-/* C · Baunilha */
-html[data-skin="C"][data-theme="light"]{--k-bg:#FFF9E8;--k-card:#FFFFFF;--k-card2:#FFF2CD;--k-line:rgba(37,30,73,.10);--k-ink:#251E49;--k-ink2:rgba(37,30,73,.8);--k-ink3:rgba(37,30,73,.64);--k-link:#7438E3;--k-cta:#FFD972;--k-ctaink:#251E49;--k-r:28px}
-html[data-skin="C"][data-theme="dark"]{--k-bg:#251E49;--k-card:#2E2758;--k-card2:#383067;--k-line:rgba(255,255,255,.12);--k-ink:#fff;--k-ink2:rgba(255,255,255,.8);--k-ink3:rgba(255,255,255,.62);--k-link:#FFD972;--k-cta:#FFD972;--k-ctaink:#251E49;--k-r:28px}
+html[data-skin][data-theme="light"]{--k-card:#FFFFFF;--k-line:rgba(37,30,73,.10);--k-ink:#251E49;--k-ink2:rgba(37,30,73,.8);--k-ink3:rgba(37,30,73,.64);--k-link:#7438E3;--accent-ink:#fff;--glow:0 1px 2px rgba(37,30,73,.05),0 10px 28px rgba(37,30,73,.07)}
+html[data-skin][data-theme="dark"]{--k-bg:#251E49;--k-card:#2E2758;--k-card2:#383067;--k-line:rgba(255,255,255,.12);--k-ink:#fff;--k-ink2:rgba(255,255,255,.8);--k-ink3:rgba(255,255,255,.62);--k-link:#A677FC;--k-cta:#FFD972;--k-ctaink:#251E49;--accent-ink:#251E49;--glow:none}
+html[data-skin="A"][data-theme="light"]{--k-bg:#F4F4F4;--k-card2:#F4EEFF;--k-cta:#7438E3;--k-ctaink:#fff;--k-r:28px}
+html[data-skin="B"][data-theme="light"]{--k-bg:#F4F4F4;--k-card2:#FFF2CD;--k-cta:#251E49;--k-ctaink:#fff;--k-r:32px}
+html[data-skin="C"][data-theme="light"]{--k-bg:#F4EEFF;--k-card2:#FFF2CD;--k-cta:#7438E3;--k-ctaink:#fff;--k-r:30px}
+html[data-skin="A"][data-theme="dark"]{--k-r:28px}html[data-skin="B"][data-theme="dark"]{--k-r:32px}html[data-skin="C"][data-theme="dark"]{--k-r:30px}
 
-/* ---- ligação às variáveis do app ---- */
-html[data-skin]{
+html[data-skin]{background-attachment:fixed!important;
   --bg-1:var(--k-card2);--card:var(--k-card);--card-2:var(--k-card2);--border:var(--k-line);--overlay:var(--k-card);--header:var(--k-bg);
   --text-1:var(--k-ink);--text-2:var(--k-ink2);--text-3:var(--k-ink3);--accent:var(--k-link);--info:var(--k-link);--secondary-accent:var(--k-link);--positive:var(--k-link);
   --menu-bg:var(--k-card2);--menu-on-bg:var(--k-ink);--menu-on-fg:var(--k-card);--surf:var(--k-card);--surf-b:var(--k-line);--surf2:var(--k-card2);
   --cta-bg:var(--k-cta);--cta-fg:var(--k-ctaink);--cta-glow:none;--lk-bg:transparent;--lk-bd:var(--k-line);--lk-fg:var(--k-ink3);
-  --seg-off:var(--k-line);--seg-on:var(--k-link);--pg-dots:none;
-  background-image:none!important;background-color:var(--k-bg)!important}
-html[data-skin][data-theme="light"]{--accent-ink:#fff;--glow:0 1px 2px rgba(37,30,73,.05),0 8px 24px rgba(37,30,73,.05)}
-html[data-skin][data-theme="dark"]{--accent-ink:#251E49;--glow:none}
-html[data-skin="A"][data-theme="dark"]{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px)!important;background-size:28px 28px!important}
-html[data-skin] .top{background:var(--k-bg);border-bottom:1px solid var(--k-line)}
-html[data-skin] .chip,html[data-skin] .themebtn,html[data-skin] .langsel{background:var(--k-card);border-color:var(--k-line);color:var(--k-ink)}
+  --seg-off:var(--k-line);--seg-on:var(--k-link);--pg-dots:none;background-color:var(--k-bg)!important}
+html[data-skin] .top{background:transparent;border-bottom:1px solid var(--k-line)}
+html[data-skin] .chip,html[data-skin] .themebtn,html[data-skin] .langsel,html[data-skin] .skinsw{background:var(--k-card);border-color:var(--k-line);color:var(--k-ink)}
 html[data-skin] .chip.level{background:var(--k-card2);color:var(--k-ink)}
-html[data-skin] .skinsw{background:var(--k-card);border-color:var(--k-line)}
-
-/* hero */
-html[data-skin][data-theme="light"] .c-hero h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:#7438E3}
-html[data-skin] .c-hero small{color:var(--k-link)}
-html[data-skin] .cta{box-shadow:none}
-html[data-skin] .cta:hover{opacity:.9;transform:none}
+html[data-skin] .cta{box-shadow:none}html[data-skin] .cta:hover{opacity:.92;transform:none}
 html[data-skin] .btn.primary,html[data-skin] .fab{background:var(--k-cta);color:var(--k-ctaink);box-shadow:none}
-html[data-skin] .btn.primary:hover{opacity:.9}
+html[data-skin][data-theme="light"] .c-hero h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:#7438E3}
+
+/* fundos: base + brilhos de marca nas bordas (como nos banners do brandbook) */
+html[data-skin="A"][data-theme="light"]{background-image:radial-gradient(900px 520px at 100% -8%,rgba(166,119,252,.32),transparent 62%),radial-gradient(700px 480px at -6% 105%,rgba(255,217,114,.40),transparent 60%)!important}
+html[data-skin="A"][data-theme="dark"]{background-image:radial-gradient(900px 560px at 100% -10%,rgba(116,56,227,.55),transparent 62%),radial-gradient(700px 480px at -6% 105%,rgba(255,138,243,.18),transparent 60%),radial-gradient(600px 400px at 45% 118%,rgba(255,217,114,.10),transparent 60%)!important}
+html[data-skin="B"][data-theme="light"]{background-image:none!important}
+html[data-skin="B"][data-theme="dark"]{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px)!important;background-size:28px 28px!important}
+html[data-skin="C"][data-theme="light"]{background-image:radial-gradient(800px 480px at 0 105%,rgba(255,217,114,.45),transparent 62%),radial-gradient(700px 420px at 100% -10%,rgba(255,138,243,.25),transparent 60%)!important}
+html[data-skin="C"][data-theme="dark"]{background-image:radial-gradient(800px 480px at 100% -10%,rgba(166,119,252,.40),transparent 62%),radial-gradient(700px 420px at 0 108%,rgba(255,217,114,.16),transparent 60%)!important}
+
+/* ===== hero ===== */
 html[data-skin] .spot{border-radius:var(--k-r) var(--k-r) var(--k-r) 110px;box-shadow:var(--glow)}
-html[data-skin] .spot:hover{transform:none}
-html[data-skin] .spot .tg{background:#251E49;color:#fff}
-html[data-skin] .go,html[data-skin] .spot.congrats .go{background:#251E49;color:#fff}
-/* A: cartão branco, número em Lavender */
-html[data-skin="A"] .spot{background:var(--k-card)!important;color:var(--k-ink);border:1px solid var(--k-line)}
-html[data-skin="A"][data-theme="light"] .spot .num{color:#F4EEFF}
-html[data-skin="A"][data-theme="dark"] .spot .num{color:rgba(255,255,255,.08)}
-html[data-skin="A"][data-theme="dark"] .spot .tg,html[data-skin="A"][data-theme="dark"] .go{background:#F4EEFF;color:#251E49}
-/* B: um único bloco Creative Violet */
-html[data-skin="B"] .spot{background:#7438E3!important;color:#fff}
-html[data-skin="B"] .spot .num{color:rgba(255,255,255,.2)}
+html[data-skin] .spot:hover{transform:translateY(-3px)}
+/* A: cartão em degradê da marca (violeta → friendly purple → rosa → amarelo no canto) */
+html[data-skin="A"] .spot{background:radial-gradient(360px 280px at 92% 0,rgba(255,217,114,.95),transparent 64%),radial-gradient(420px 320px at 100% 40%,rgba(255,138,243,.75),transparent 66%),linear-gradient(160deg,#A677FC 0%,#7438E3 62%)!important;color:#fff;box-shadow:0 30px 60px rgba(116,56,227,.28)}
+html[data-skin="A"] .spot .num{color:rgba(255,255,255,.34)}
+html[data-skin="A"] .spot .go{background:#FFD972;color:#251E49}
+html[data-skin="A"] .spot .tg{background:#251E49;color:#fff}
+/* B: faixa Midnight Ink com título branco/amarelo e cartão branco */
+html[data-skin="B"] .c-hero{position:relative;overflow:hidden;margin-top:22px;padding:46px;border-radius:calc(var(--k-r) + 8px);background:radial-gradient(520px 380px at 100% 0,rgba(116,56,227,.75),transparent 62%),radial-gradient(460px 340px at 0 112%,rgba(255,138,243,.28),transparent 62%),radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.4px) 0 0/26px 26px,#251E49;
+  --text-1:#fff;--text-2:rgba(255,255,255,.82);--accent:#FFD972;--cta-bg:#FFD972;--cta-fg:#251E49;--seg-off:rgba(255,255,255,.18);--seg-on:#FFD972;--em:linear-gradient(90deg,#A677FC,#FF8AF3 55%,#FFD972)}
+html[data-skin="B"] .c-hero h1{color:#fff}
+html[data-skin="B"] .c-hero h1 em{background:var(--em);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-skin="B"] .c-hero small{color:#FFD972}
+html[data-skin="B"] .spot{background:#fff!important;color:#251E49;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+html[data-skin="B"] .spot .num{color:#F4EEFF}
 html[data-skin="B"] .spot .go{background:#FFD972;color:#251E49}
-html[data-skin="B"] .spot .tg{background:#fff;color:#251E49}
-/* C: bloco Honey Yellow com texto Midnight Ink */
-html[data-skin="C"] .spot{background:#FFD972!important;color:#251E49}
-html[data-skin="C"] .spot .num{color:rgba(255,255,255,.55)}
+html[data-skin="B"] .spot .tg{background:#251E49;color:#fff}
+html[data-skin="B"][data-theme="dark"] .c-hero{background:radial-gradient(520px 380px at 100% 0,rgba(116,56,227,.8),transparent 62%),radial-gradient(460px 340px at 0 112%,rgba(255,138,243,.25),transparent 62%),radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.4px) 0 0/26px 26px,#1C1640}
+/* C: Creative Violet sólido com botão Honey Yellow e brilho de degradê */
+html[data-skin="C"] .spot{background:radial-gradient(380px 280px at 100% 0,rgba(255,138,243,.55),transparent 64%),radial-gradient(360px 260px at 0 100%,rgba(166,119,252,.65),transparent 64%),#7438E3!important;color:#fff;box-shadow:0 30px 60px rgba(116,56,227,.3)}
+html[data-skin="C"] .spot .num{color:rgba(255,255,255,.22)}
+html[data-skin="C"] .spot .go{background:#FFD972;color:#251E49}
+html[data-skin="C"] .spot .tg{background:#fff;color:#251E49}
+html[data-skin="C"] .c-hero small{color:#7438E3}
 
-/* tiles */
-html[data-skin] .tile,html[data-skin] .tile.t-coral,html[data-skin] .tile.t-violet,html[data-skin] .tile.t-yellow,html[data-skin] .tile.t-ink{background:var(--k-card)!important;color:var(--k-ink)!important;border:1px solid var(--k-line);border-radius:var(--k-r);box-shadow:var(--glow)}
-html[data-skin="C"][data-theme="light"] .tile,html[data-skin="C"][data-theme="light"] .tile.t-coral,html[data-skin="C"][data-theme="light"] .tile.t-violet,html[data-skin="C"][data-theme="light"] .tile.t-yellow,html[data-skin="C"][data-theme="light"] .tile.t-ink{background:#FFF2CD!important;border-color:transparent}
+/* ===== tiles ===== */
+html[data-skin] .tile{border-radius:var(--k-r);border:1px solid var(--k-line);box-shadow:var(--glow);color:var(--k-ink)!important}
 html[data-skin] .tile .tl{color:var(--k-ink2);opacity:1}
+/* A: branco com brilho suave da cor da ferramenta no canto */
+html[data-skin="A"] .tile{background:var(--k-card)!important}
+html[data-skin="A"] .tile.t-coral{background:radial-gradient(150px 130px at 100% 0,rgba(255,112,115,.32),transparent 70%),var(--k-card)!important}
+html[data-skin="A"] .tile.t-violet{background:radial-gradient(150px 130px at 100% 0,rgba(116,56,227,.28),transparent 70%),var(--k-card)!important}
+html[data-skin="A"] .tile.t-yellow{background:radial-gradient(150px 130px at 100% 0,rgba(255,217,114,.65),transparent 70%),var(--k-card)!important}
+html[data-skin="A"] .tile.t-ink{background:radial-gradient(150px 130px at 100% 0,rgba(166,119,252,.32),transparent 70%),var(--k-card)!important}
+/* B: tons pastel das cores do stat-tiles (coral, lavanda, vanilla, branco) */
+html[data-skin="B"][data-theme="light"] .tile.t-coral{background:color-mix(in srgb,#FF7073 22%,#fff)!important}
+html[data-skin="B"][data-theme="light"] .tile.t-violet{background:#F4EEFF!important}
+html[data-skin="B"][data-theme="light"] .tile.t-yellow{background:#FFF2CD!important}
+html[data-skin="B"][data-theme="light"] .tile.t-ink{background:#fff!important}
+html[data-skin="B"][data-theme="dark"] .tile{background:var(--k-card)!important}
+/* C: dois tiles fortes (violeta e amarelo), os outros brancos */
+html[data-skin="C"] .tile{background:var(--k-card)!important}
+html[data-skin="C"] .tile.t-violet{background:#7438E3!important;color:#fff!important;border-color:transparent}
+html[data-skin="C"] .tile.t-violet .tl{color:rgba(255,255,255,.9)}
+html[data-skin="C"] .tile.t-yellow{background:#FFD972!important;color:#251E49!important;border-color:transparent}
+html[data-skin="C"] .tile.t-yellow .tl{color:rgba(37,30,73,.8)}
 
-/* cartões das lições */
-html[data-skin] .lc{background:var(--k-card)!important;color:var(--k-ink)!important;border:1px solid var(--k-line);border-radius:var(--k-r);box-shadow:var(--glow)}
-html[data-skin] .lc:after{background:var(--k-card2);opacity:.9}
-html[data-skin] a.lc:hover{transform:translateY(-3px);box-shadow:var(--glow);border-color:var(--k-link)}
-html[data-skin] .lc .big{color:var(--k-ink)}
+/* ===== cartões das lições ===== */
+html[data-skin] .lc{border-radius:var(--k-r);color:var(--k-ink)!important;border:1px solid var(--k-line);box-shadow:var(--glow)}
+html[data-skin] .lc .big,html[data-skin] .lc b{color:var(--k-ink)}
 html[data-skin] .lc small,html[data-skin] .lc .lprog{color:var(--k-ink2);opacity:1}
 html[data-skin] .lc .bd{background:var(--k-ink);color:var(--k-card)}
+html[data-skin] a.lc:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(37,30,73,.16)}
 html[data-skin] .lc.cur{transform:none;box-shadow:0 0 0 2px var(--k-link)}
 html[data-skin] .lc.lk{background:transparent!important;border:1.5px dashed var(--k-line);color:var(--k-ink3)!important;box-shadow:none}
 html[data-skin] .lc.lk:after{display:none}
+html[data-skin] .lc.lk .big,html[data-skin] .lc.lk b{color:var(--k-ink3)}
 html[data-skin] .lc.lk .bd{background:var(--k-card2);color:var(--k-ink3)}
 html[data-skin] .ltier{background:var(--k-card2);color:var(--k-ink);border:1px solid var(--k-line)}
-/* ferramenta: A = ponto (5%), B = nenhuma, C = aba colorida no topo (20%) */
-html[data-skin="A"] .lc:not(.lk):not(.fin) .big:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--tc);margin:6px 0 0 8px}
-html[data-skin="C"] .lc:not(.lk):not(.fin){border-top:8px solid var(--tc)}
-html[data-skin="C"][data-theme="light"] .lc:not(.lk){background:#fff!important}
+/* A: branco + círculo grande na cor da ferramenta */
+html[data-skin="A"] .lc{background:var(--k-card)!important}
+html[data-skin="A"] .lc:not(.lk):after{background:var(--tc);opacity:.38;right:-40px;bottom:40px;width:120px;height:120px}
+/* B: branco com barra grossa na cor da ferramenta embaixo */
+html[data-skin="B"] .lc{background:var(--k-card)!important}
+html[data-skin="B"] .lc:not(.lk){border-bottom:10px solid var(--tc)}
+html[data-skin="B"] .lc:after{display:none}
+/* C: pastel da cor da ferramenta (16%) com o círculo branco */
+html[data-skin="C"] .lc:not(.lk){background:color-mix(in srgb,var(--tc) 17%,var(--k-card))!important;border-color:color-mix(in srgb,var(--tc) 30%,transparent)}
+html[data-skin="C"] .lc:not(.lk):after{background:var(--k-card);opacity:.6}
 
-/* painéis e jornada */
+/* ===== painéis, jornada, assistente, links ===== */
 html[data-skin] .panel{background:var(--k-card);border:1px solid var(--k-line);border-radius:var(--k-r);box-shadow:var(--glow)}
-html[data-skin] .jitem{background:var(--k-card2)!important;color:var(--k-ink)!important;border:1px solid transparent;border-radius:calc(var(--k-r) - 4px)}
+html[data-skin] .jitem{background:var(--k-card2)!important;color:var(--k-ink)!important;border:1px solid transparent;border-radius:calc(var(--k-r) - 6px)}
 html[data-skin] .jitem.now{box-shadow:none;background:var(--k-card)!important;border:2px solid var(--k-link)}
-html[data-skin] .jitem.next{filter:none;opacity:.7}
+html[data-skin] .jitem.next{filter:none;opacity:.72}
 html[data-skin] .jitem .here{background:var(--k-ink);color:var(--k-card)}
 html[data-skin] .jitem .jlock{background:var(--k-ink);color:var(--k-card)}
-html[data-skin] .askcard{background:var(--k-card2)!important;background-image:none!important;color:var(--k-ink);border:1px solid var(--k-line)!important}
-html[data-skin] .askcard h3{color:var(--k-ink)}html[data-skin] .askcard p{color:var(--k-ink2)}
-html[data-skin] .askcard .cta{background:var(--k-cta);color:var(--k-ctaink)}
+html[data-skin] .askcard{border-radius:var(--k-r)}
 html[data-skin] .hl{background:var(--k-card2)}
+html[data-skin="C"] .hl>span,html[data-skin="A"] .hl>span{background:#7438E3}
 
-/* gerente */
-html[data-skin] .mgrcard{background:var(--k-card2);color:var(--k-ink);border:1px solid var(--k-line);border-radius:var(--k-r)}
-html[data-skin] .mgrcard:before{opacity:.35;background:radial-gradient(rgba(116,56,227,.35) 1px,transparent 1.5px) 0 0/26px 26px}
-html[data-skin="C"][data-theme="light"] .mgrcard{background:#FFF2CD}
-html[data-skin] .mgr-photo{background:#A677FC;box-shadow:0 0 0 6px var(--k-card)}
-html[data-skin] .mgr-tags span{background:var(--k-card);color:var(--k-ink);border:1px solid var(--k-line)}
+/* gerente: cartão de palestrante do brandbook; claro = cor da marca, escuro = tinta */
+html[data-skin] .mgrcard{border-radius:var(--k-r);color:var(--k-ink)}
 html[data-skin] .mgr-name{font-weight:400}
+html[data-skin][data-theme="light"] .mgr-tags span{background:#251E49;color:#fff}
+html[data-skin="A"][data-theme="light"] .mgrcard{background:#A677FC;color:#251E49}
+html[data-skin="A"][data-theme="light"] .mgr-photo{background:#FFD972;box-shadow:0 0 0 6px rgba(255,255,255,.35)}
+html[data-skin="B"][data-theme="light"] .mgrcard{background:#251E49;color:#fff}
+html[data-skin="B"][data-theme="light"] .mgr-photo{background:#7438E3;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+html[data-skin="B"][data-theme="light"] .mgr-tags span{background:#FFD972;color:#251E49}
+html[data-skin="C"][data-theme="light"] .mgrcard{background:#FFD972;color:#251E49}
+html[data-skin="C"][data-theme="light"] .mgr-photo{background:#FF8AF3;box-shadow:0 0 0 6px rgba(255,255,255,.4)}
+html[data-skin][data-theme="dark"] .mgrcard{background:var(--k-card2);color:#fff}
+html[data-skin][data-theme="dark"] .mgr-photo{background:#7438E3}
+html[data-skin][data-theme="dark"] .mgr-tags span{background:#FFD972;color:#251E49}
