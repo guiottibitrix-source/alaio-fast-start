@@ -481,3 +481,44 @@ html[data-theme="light"] .tc:hover path[fill^="url("]{fill:#fff}
 .ecodock.glow button{animation:ecopulse 1.6s ease-in-out infinite}
 @keyframes ecopulse{50%{background:rgba(37,30,73,.16)}}
 @media (max-width:720px){.embedbox{border-radius:22px}.embedbox iframe{height:640px}.ecodock{flex-direction:column;align-items:stretch;gap:6px;padding:12px}.ecodock h4 small{display:none}.ecodock button{min-width:78px}}
+
+/* self-assessment quiz */
+.quiz{margin-top:18px}
+.quiz .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.qladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.qladder li{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--card-2,transparent);font-size:12.5px;color:var(--text-2)}
+.qladder li i{font-style:normal;font:700 11px var(--font);color:var(--text-3)}
+.qladder li b{font:700 13.5px var(--font-display);color:var(--text-1)}
+.qladder li.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);box-shadow:0 0 0 1px var(--accent) inset}
+.qintro .caption{margin:16px 0 14px}
+.qprog{display:flex;align-items:center;gap:14px;font:600 13px var(--font);color:var(--text-2)}
+.qprog .qbar{flex:1}
+.qbar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--text-3) 22%,transparent);overflow:hidden}
+.qbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7438E3,#A677FC 55%,#FF8AF3);transition:width .3s}
+.qq{font:700 clamp(18px,2.4vw,22px)/1.3 var(--font-display);margin:20px 0 14px;color:var(--text-1)}
+.qopts{display:grid;gap:10px}
+.qo{display:flex;gap:12px;align-items:flex-start;text-align:start;padding:13px 16px;border-radius:var(--radius-lg);border:1.5px solid var(--border);background:var(--card-2,transparent);color:var(--text-1);font:500 14.5px/21px var(--font);cursor:pointer;transition:border-color .15s,background .15s}
+.qo:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--border))}
+.qo i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border);font:700 12px var(--font);font-style:normal;color:var(--text-2)}
+.qo.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.qo.on i{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.qres{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.qbadge{flex:none;width:92px;height:92px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(135deg,#7438E3,#A677FC 60%,#FF8AF3);color:#fff;font:800 38px var(--font-display);box-shadow:0 10px 30px color-mix(in srgb,#7438E3 40%,transparent)}
+.qrt{flex:1 1 260px;min-width:0}
+.qkick{font:700 11.5px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.qlevel{margin:2px 0 4px;font:800 clamp(26px,4vw,34px)/1.1 var(--font-display);color:var(--text-1)}
+.qrt p{margin:0 0 8px;color:var(--text-2)}
+.qscore{font:500 15px var(--font);color:var(--text-1)} .qscore strong{font:800 22px var(--font-display)}
+.qres + .qbar{margin-top:18px}
+.qlearn{margin-top:26px} .qlearn h3{margin:0 0 4px}
+.qs{margin-top:14px;padding:14px 16px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--card-2,transparent)}
+.qs h4{margin:0 0 8px;font:700 15px var(--font-display);color:var(--text-1)} .qs .hint{font-weight:500}
+.qslinks{display:flex;flex-wrap:wrap;gap:8px}
+.qrev{margin-top:22px;border-top:1px solid var(--border);padding-top:14px} .qrev summary{cursor:pointer;font:700 14px var(--font-display);color:var(--text-1)}
+.qrl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.qr{padding:12px 14px;border-radius:var(--radius-lg);border:1px solid var(--border)}
+.qr.full{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))} .qr.zero{border-color:color-mix(in srgb,var(--danger) 45%,var(--border))}
+.qrh{display:flex;gap:10px;align-items:flex-start} .qrn{flex:none;font:700 12px var(--font);color:var(--text-3);min-width:18px} .qrq{flex:1;font:600 14px/20px var(--font);color:var(--text-1)}
+.qra{margin-top:6px;font-size:13.5px;color:var(--text-2)} .qra.best{color:var(--text-1)} .qrl{}
+.qrl .qra .qrl{font-weight:700;margin-inline-end:4px}
+@media (max-width:720px){.qladder{grid-template-columns:1fr 1fr}.qbadge{width:72px;height:72px;font-size:30px;border-radius:20px}}

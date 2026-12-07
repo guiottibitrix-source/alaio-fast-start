@@ -16,10 +16,16 @@ LMS de onboarding para novos parceiros Alaio (Bitrix24), aberto no partner porta
 - Idiomas: só EN, DE, ES, PL, PT-BR (os do FAQ). Interface traduzida nos cinco; lições só em inglês. Alemão e polonês sempre formais.
 
 ## Variáveis de ambiente (nomes; valores só no ambiente)
-`AUTH_MODE`, `SESSION_SECRET`, `DATA_DIR`, `AI_API_KEY` (hoje a chave pessoal do dono; ideal trocar por chave só com `vibe:ai`), `FAQ_SOURCE_APP_ID`, `FAQ_SOURCE_KEY`.
+`AUTH_MODE`, `SESSION_SECRET`, `DATA_DIR`, `AI_API_KEY` (hoje a chave pessoal do dono; ideal trocar por chave só com `vibe:ai`), `FAQ_SOURCE_APP_ID`, `FAQ_SOURCE_KEY`, `WEB_SEARCH_KEY` (opcional, Brave Search API: resultados da web no assistente).
 
 ## Lições
-Cada lição é cortada em partes (`parts` em `content/<idioma>/lessons.json`, com `sec` = índices das seções). O progresso guarda as partes abertas; o check só abre com todas abertas (`lib/course.js`). Administrador (`X-Vibe-User-Role=ADMIN`) tem botão para zerar o próprio progresso (`POST /api/reset`).
+Cada lição é cortada em partes (`parts` em `content/<idioma>/lessons.json`, com `sec` = índices das seções). O progresso guarda as partes abertas; o check só abre com todas lidas, isto é, rolada até o fim (`lib/course.js`, `POST .../parts/:i/read`). Administrador (`X-Vibe-User-Role=ADMIN`) tem botão para zerar o próprio progresso (`POST /api/reset`).
+
+## Quiz de autoavaliação
+Lição 2, última parte. `content/en/quiz.json` (20 perguntas, pesos 1/0,5/0/0), `lib/quiz.js` (níveis Cold Boot, Sandbox, Power User, System Architect, Root Access; nota e lista "onde estudar" no servidor), rotas `GET/POST /api/quiz`.
+
+## Assistente
+Só responde sobre Alaio/Bitrix24/parceiros (campo `onTopic`); lê artigos do Helpdesk e os cita; links de YouTube/web sempre, resultados de web só com `WEB_SEARCH_KEY`.
 
 ## Revisão e badges
 `REVISAO.md` tem o checklist de revisão por página e a lista dos 10 badges com o que falta (APIs). Badges definidos em `BADGES` no `public/js/app.js`.

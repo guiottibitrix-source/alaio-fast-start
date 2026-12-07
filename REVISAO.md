@@ -5,7 +5,7 @@ Marque conforme as telas forem revisadas. Estado: [x] feito e publicado · [ ] p
 ## Páginas
 - [~] **Home** — rodadas 1 e 2 aplicadas (saudação, título e 90 dias que mudam ao concluir, tile de badges, progresso nos cartões, detalhes de cada badge ao clicar, atalho do assistente, equipe, mentores e links úteis). Aguardando revisão.
 - [~] Lição 1: Welcome (6 partes + check) — rodada 1 aplicada (cartões de parte sem aba e com borda escura, cabeçalho só com o número, gráfico all-in-one, imagem de transição Bitrix24 para Alaio, check só na última parte); rodada 3: novo layout de blocos (painéis divididos com imagem alternando, listas com check, mini-cartões quando há "Título: texto", dica em aviso colorido) aplicado a todas as lições; rodada 2: cartões das partes opção A (sólidos, abaixo da faixa, atual em Midnight Ink), gráficos dentro dos blocos, imagem vertical de transição, imagem "61%" no cabeçalho da parte 1. Aguardando revisão.
-- [ ] Lição 2: What you sell (4 partes + check)
+- [ ] Lição 2: What you sell (5 partes + check; a 5ª é o quiz de autoavaliação, em `content/en/quiz.json`)
 - [ ] Lição 3: How you earn (4 partes + check)
 - [ ] Lição 4: Selling in practice (4 partes + check)
 - [ ] Lição 5: First steps (5 partes + check)
@@ -26,7 +26,7 @@ Marque conforme as telas forem revisadas. Estado: [x] feito e publicado · [ ] p
 | 10 | Graduate | Confirmar a revisão final | Gold | ativo |
 
 ### Regra dos badges de lição (implementada em `lib/course.js`)
-- **Parte lida:** ao menos **10 s ativos** na parte, com rolagem, clique, toque ou tecla (aba visível). O tempo é contado no servidor. O check final só abre com **todas** as partes lidas.
+- **Parte lida:** o fim da parte foi rolado até aparecer na tela (o cliente avisa o servidor). Progresso antigo pela regra de 10 s continua valendo. O check final só abre com **todas** as partes lidas.
 - **Link válido:** clique em um link da lição (texto ou "Links and resources") **depois** que a parte onde ele está foi lida. Links repetidos contam uma vez; só entram os `http(s)` do conteúdo da lição.
 - **Peso:** link essencial vale 2, de apoio vale 1. Essenciais (heurística): Store, Portal, PDF e Profile nos recursos, e endereços com policy, level, bronze, silver, gold ou pricing. Lição 1: 6 links (2 essenciais); 2: 13 (1); 3: 14 (2); 4: 24 (5); 5: 8 (3).
 - **Selos:** Bronze = lição concluída. Silver = + mínimo de links (30% do total, ao menos 3). Gold = + todos os essenciais e 80% do peso. Platinum = todos os links.

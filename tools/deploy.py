@@ -14,7 +14,7 @@ tgz = tempfile.mktemp(suffix='.tgz')
 subprocess.run(['tar', 'czf', tgz, '--exclude=node_modules', '--exclude=data', '--exclude=.env*', '--exclude=.git', '--exclude=test', '--exclude=tools', '--exclude=design',
                 'package.json', 'package-lock.json', 'server.js', 'BUILD', 'lib', 'content', 'public'], cwd=root, check=True)
 env = {'AUTH_MODE': 'gateway', 'SESSION_SECRET': secrets.token_hex(32), 'DATA_DIR': '/opt/data', 'NODE_ENV': 'production',
-       'AI_API_KEY': os.environ['VIBE_API_KEY'], 'FAQ_SOURCE_APP_ID': os.environ['FAQ_SOURCE_APP_ID'], 'FAQ_SOURCE_KEY': os.environ['FAQ_SOURCE_KEY']}
+       'AI_API_KEY': os.environ['VIBE_API_KEY'], 'FAQ_SOURCE_APP_ID': os.environ['FAQ_SOURCE_APP_ID'], 'FAQ_SOURCE_KEY': os.environ['FAQ_SOURCE_KEY'], **({'WEB_SEARCH_KEY': os.environ['WEB_SEARCH_KEY']} if os.environ.get('WEB_SEARCH_KEY') else {})}
 body = {'source': {'content': base64.b64encode(open(tgz, 'rb').read()).decode()}, 'runtime': 'node24', 'install': 'npm ci --omit=dev',
         'start': 'cd /opt/app && node server.js', 'port': 3000, 'extractTo': '/opt/app', 'healthPath': '/healthz', 'displayName': 'Alaio Fast Start',
         'description': 'Onboarding course for new Alaio partners: lessons, checklists and progress.', 'changelog': (sys.argv[1] if len(sys.argv) > 1 else 'Update')[:2000],

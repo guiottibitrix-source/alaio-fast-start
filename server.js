@@ -11,6 +11,9 @@ import { signToken, verifyToken, gatewayUser } from './lib/auth.js';
 import { createFaq } from './lib/faq.js';
 import { createAi } from './lib/ai.js';
 import { createAssistant } from './lib/assistant.js';
+import { loadQuiz } from './lib/content.js';
+import * as quizLib from './lib/quiz.js';
+import { createWebSearch } from './lib/websearch.js';
 
 export function createApp(opts = {}) {
   const env = { ...process.env, ...opts };
@@ -26,7 +29,7 @@ export function createApp(opts = {}) {
   const dataDir = env.DATA_DIR || './data';
   const ai = opts.ai || createAi({ key: env.AI_API_KEY, model: env.AI_MODEL || 'bitrix/bitrixgpt-5.5' });
   const faq = opts.faq || createFaq({ dir: path.join(dataDir, 'faq'), key: env.FAQ_SOURCE_KEY, appId: env.FAQ_SOURCE_APP_ID, embed: ai.configured ? t => ai.embed(t) : null });
-  const assistant = opts.assistant || createAssistant({ faq, ai, getLesson: (id, lang) => loadLessons(pickLang(lang)).find(l => l.id === id) });
+  const assistant = opts.assistant || createAssistant({ faq, ai, web: createWebSearch({ key: env.WEB_SEARCH_KEY }), getLesson: (id, lang) => loadLessons(pickLang(lang)).find(l => l.id === id) });
   const hits = new Map();   // per-user rate limit for the assistant (it costs AI credits)
   const limited = (key, max = 12) => { const now = Date.now(), a = (hits.get(key) || []).filter(t => now - t < 60000); a.push(now); hits.set(key, a); return a.length > max; };
   if (!opts.faq && faq.configured()) {
@@ -75,13 +78,12 @@ export function createApp(opts = {}) {
         checks: state.lessons[l.id]?.checks || {},
         opened: course.openedParts(state, l.id),
         read: course.readParts(state, l),
-        secs: l.parts ? l.parts.map((_, i) => Math.min(course.MIN_READ, course.secsOf(state, l.id, i))) : [],
         badge: state.badges?.[l.id] || null,
         links: course.linkStats(state, l),
         // Locked lessons expose only the outline, never the body.
         ...(course.isUnlocked(state, l.id) ? { sections: l.sections, resources: l.resources, checkTexts: l.checks, parts: l.parts || [{ t: l.short, d: '', sec: l.sections.map((_, i) => i), vis: 'motif' }] } : {})
       })),
-      confirmed: state.confirmed, minRead: course.MIN_READ,
+      confirmed: state.confirmed,
       xp: course.xp(state), xpMax: lessons.length * course.XP_LESSON + course.XP_FINAL
     };
   };
@@ -109,13 +111,26 @@ export function createApp(opts = {}) {
     course.setCheck(s, lessons, +req.params.id, +req.params.index, req.body?.status)));
   app.post('/api/lessons/:id/parts/:index/open', needUser, mutate((s, lessons, req) =>
     course.openPart(s, lessons, +req.params.id, +req.params.index)));
-  const lastTick = new Map();                                       // server-side clock: credit only the real time elapsed since the previous tick
-  app.post('/api/lessons/:id/parts/:index/tick', needUser, mutate((s, lessons, req) => {
-    const k = `${req.key}:${req.params.id}:${req.params.index}`, now = Date.now(), prev = lastTick.get(k) || 0;
-    lastTick.set(k, now); if (lastTick.size > 5000) lastTick.delete(lastTick.keys().next().value);
-    const elapsed = prev && now - prev < 15000 ? (now - prev) / 1000 : 1;
-    return course.tickPart(s, lessons, +req.params.id, +req.params.index, now - prev < 2500 && prev ? 0 : elapsed);
-  }));
+  app.post('/api/lessons/:id/parts/:index/read', needUser, mutate((s, lessons, req) =>
+    course.readPart(s, lessons, +req.params.id, +req.params.index)));
+  // Self-assessment quiz (lesson 2): questions without weights; grading, level and the study list are computed here.
+  const quizResult = async (quiz, answers, at) => { const g = quizLib.grade(quiz, answers); return { ...g, at, answers, study: g.pct < 100 ? await quizLib.studyList(quiz, g.review, { helpdesk: opts.helpdesk }) : [] }; };
+  app.get('/api/quiz', needUser, async (req, res) => {
+    const state = (await store.get(req.key)) ?? course.emptyState(), quiz = loadQuiz();
+    if (!course.isUnlocked(state, course.QUIZ_LESSON)) return res.status(409).json({ error: 'lesson_locked' });
+    const last = state.quiz; res.json({ ...quizLib.publicQuiz(quiz), result: last ? await quizResult(quiz, last.answers, last.at).catch(() => null) : null });
+  });
+  app.post('/api/quiz', needUser, async (req, res) => {
+    const quiz = loadQuiz();
+    try {
+      const r = await quizResult(quiz, req.body?.answers, new Date().toISOString());
+      await store.update(req.key, cur => course.recordQuiz(cur ?? course.emptyState(), { score: r.score, pct: r.pct, level: r.level.id, at: r.at, answers: r.answers }));
+      res.json(r);
+    } catch (e) {
+      if (e instanceof course.RuleError) return res.status(e.code === 'bad_answers' ? 400 : 409).json({ error: e.code });
+      console.error(e); res.status(500).json({ error: 'server_error' });
+    }
+  });
   app.post('/api/lessons/:id/links', needUser, mutate((s, lessons, req) => course.recordLink(s, lessons, +req.params.id, String(req.body?.url || ''))));
   app.post('/api/reset', needUser, (req, res, next) => {            // test helper: administrators reset only their own progress
     if (req.user.role !== 'ADMIN' && !req.user.guest) return res.status(403).json({ error: 'admin_only' });

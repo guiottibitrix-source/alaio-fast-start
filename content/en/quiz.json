@@ -1,0 +1,629 @@
+{
+ "questions": [
+  {
+   "id": 1,
+   "topic": "platform",
+   "q": "What is Alaio (formerly Bitrix24)?",
+   "o": [
+    {
+     "t": "An all-in-one work platform: CRM, tasks, collaboration, AI and more in one place",
+     "w": 1
+    },
+    {
+     "t": "A CRM for sales teams only",
+     "w": 0.5
+    },
+    {
+     "t": "A messenger for internal team chat",
+     "w": 0
+    },
+    {
+     "t": "A website builder with a shopping cart",
+     "w": 0
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "topic": "platform",
+   "q": "Which one-sentence pitch best describes the value of Alaio?",
+   "o": [
+    {
+     "t": "“The CRM with the largest number of features on the market.”",
+     "w": 0.5
+    },
+    {
+     "t": "“A cheaper alternative to a single messenger app.”",
+     "w": 0
+    },
+    {
+     "t": "“One platform that replaces the five to seven tools your team uses today, at one fixed price for the whole company.”",
+     "w": 1
+    },
+    {
+     "t": "“A tool that only the IT department needs to know about.”",
+     "w": 0
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "topic": "brand",
+   "q": "A client says: “I know Bitrix24. What is Alaio?” What is the best answer?",
+   "o": [
+    {
+     "t": "“It is a new product, so you would have to migrate your data.”",
+     "w": 0
+    },
+    {
+     "t": "“Alaio, formerly Bitrix24: the same platform and the same data, with a new name.”",
+     "w": 1
+    },
+    {
+     "t": "“It is a competitor that replaced Bitrix24.”",
+     "w": 0
+    },
+    {
+     "t": "“It is the same product and nothing is changing.”",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "topic": "brand",
+   "q": "When did the Bitrix24 cloud workspace launch?",
+   "o": [
+    {
+     "t": "1998",
+     "w": 0
+    },
+    {
+     "t": "2024",
+     "w": 0
+    },
+    {
+     "t": "Late 2000s",
+     "w": 0.5
+    },
+    {
+     "t": "2012",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "topic": "platform",
+   "q": "About how many companies use Alaio worldwide?",
+   "o": [
+    {
+     "t": "More than 15 million",
+     "w": 1
+    },
+    {
+     "t": "About 500 thousand",
+     "w": 0
+    },
+    {
+     "t": "About 5 million",
+     "w": 0.5
+    },
+    {
+     "t": "About 100 thousand",
+     "w": 0
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "topic": "pricing",
+   "q": "How is Alaio cloud pricing structured?",
+   "o": [
+    {
+     "t": "Per module: each tool is billed separately",
+     "w": 0
+    },
+    {
+     "t": "A one-time license fee per employee",
+     "w": 0
+    },
+    {
+     "t": "A fixed price per plan for the whole company, with a user limit",
+     "w": 1
+    },
+    {
+     "t": "Per user per month, with discounts on higher plans",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "topic": "plans",
+   "q": "What is the difference between the Essentials and Vibe+ plan lines?",
+   "o": [
+    {
+     "t": "Vibe+ adds AI features but also changes the user limits",
+     "w": 0.5
+    },
+    {
+     "t": "Vibe+ is the same plan with Alaio Vibecode and much more AI on top",
+     "w": 1
+    },
+    {
+     "t": "Vibe+ is a free tier with fewer features",
+     "w": 0
+    },
+    {
+     "t": "Essentials exists only for On-premise",
+     "w": 0
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "topic": "plans",
+   "q": "A company with 40 people needs a paid cloud plan. Which is the smallest one that fits its user limit?",
+   "o": [
+    {
+     "t": "Basic (up to 5 users)",
+     "w": 0
+    },
+    {
+     "t": "Professional (up to 100 users)",
+     "w": 0.5
+    },
+    {
+     "t": "Enterprise (from 250 users)",
+     "w": 0
+    },
+    {
+     "t": "Standard (up to 50 users)",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "topic": "plans",
+   "q": "What role does the Free plan play for a partner?",
+   "o": [
+    {
+     "t": "It is the client’s way in, and your chance to upgrade them later",
+     "w": 1
+    },
+    {
+     "t": "It is reserved for partner demos only",
+     "w": 0
+    },
+    {
+     "t": "It is only for On-premise clients",
+     "w": 0
+    },
+    {
+     "t": "It is a trial that ends after 15 days",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "topic": "work",
+   "q": "A team misses deadlines and nobody sees who is doing what. Which toolset helps most?",
+   "o": [
+    {
+     "t": "Sites and stores",
+     "w": 0
+    },
+    {
+     "t": "CRM pipelines",
+     "w": 0.5
+    },
+    {
+     "t": "Tasks and projects: Kanban, Gantt, workgroups and work reports",
+     "w": 1
+    },
+    {
+     "t": "E-signature",
+     "w": 0
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "topic": "plans",
+   "q": "A client wants AI automation agents. Which plan do you quote?",
+   "o": [
+    {
+     "t": "Professional Essentials",
+     "w": 0
+    },
+    {
+     "t": "Professional Vibe+",
+     "w": 1
+    },
+    {
+     "t": "Standard Vibe+",
+     "w": 0.5
+    },
+    {
+     "t": "Basic",
+     "w": 0
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "topic": "vibecode",
+   "q": "What is Alaio Vibecode?",
+   "o": [
+    {
+     "t": "A tool for developers to write REST integrations by hand",
+     "w": 0.5
+    },
+    {
+     "t": "A video-call tool",
+     "w": 0
+    },
+    {
+     "t": "A marketplace where partners sell finished apps",
+     "w": 0
+    },
+    {
+     "t": "A way to build apps, chatbots and AI agents for Alaio by describing what you need in plain language",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "topic": "vibecode",
+   "q": "Where do Vibecode apps appear for the people who use them?",
+   "o": [
+    {
+     "t": "Where people already work: main menu, deal card, task or messenger",
+     "w": 1
+    },
+    {
+     "t": "Only in the admin settings",
+     "w": 0.5
+    },
+    {
+     "t": "Only in the mobile app",
+     "w": 0
+    },
+    {
+     "t": "Only on a separate website outside Alaio",
+     "w": 0
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "topic": "deploy",
+   "q": "When does On-premise fit a client better than Cloud?",
+   "o": [
+    {
+     "t": "When the client wants unlimited customization and does not care where data lives",
+     "w": 0.5
+    },
+    {
+     "t": "When the client wants to start as fast as possible at the lowest cost",
+     "w": 0
+    },
+    {
+     "t": "When the client has sensitive data or rules that require local servers",
+     "w": 1
+    },
+    {
+     "t": "When the team has fewer than five people",
+     "w": 0
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "topic": "deploy",
+   "q": "Where is Alaio cloud data hosted?",
+   "o": [
+    {
+     "t": "On each partner’s servers",
+     "w": 0
+    },
+    {
+     "t": "In data centers in North America and Europe, GDPR compliant",
+     "w": 1
+    },
+    {
+     "t": "It is not stored; everything stays on the user’s device",
+     "w": 0
+    },
+    {
+     "t": "Only on the client’s own servers",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "topic": "ai",
+   "q": "What is CoPilot?",
+   "o": [
+    {
+     "t": "A video-call recorder",
+     "w": 0
+    },
+    {
+     "t": "A chatbot only for partners",
+     "w": 0
+    },
+    {
+     "t": "A separate paid app from the Market",
+     "w": 0.5
+    },
+    {
+     "t": "The built-in AI assistant across the platform",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "topic": "crm",
+   "q": "A sales team loses leads that come from messengers, email and web forms. What helps?",
+   "o": [
+    {
+     "t": "CRM with the contact center: leads, deals and pipelines in one place",
+     "w": 1
+    },
+    {
+     "t": "Calendar and Drive",
+     "w": 0
+    },
+    {
+     "t": "Workflow automation alone, without a CRM",
+     "w": 0.5
+    },
+    {
+     "t": "Online documents",
+     "w": 0
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "topic": "crm",
+   "q": "A client wants an email and a task created automatically when a deal reaches a stage. Which feature does that?",
+   "o": [
+    {
+     "t": "Manual reminders in the calendar",
+     "w": 0
+    },
+    {
+     "t": "CRM automation (automation rules and workflows)",
+     "w": 1
+    },
+    {
+     "t": "E-signature",
+     "w": 0
+    },
+    {
+     "t": "CoPilot, only when asked",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "topic": "work",
+   "q": "A client wants to sign contracts online without leaving the platform. Which tool?",
+   "o": [
+    {
+     "t": "Online documents (edit the contract, not sign it)",
+     "w": 0.5
+    },
+    {
+     "t": "Sites and stores",
+     "w": 0
+    },
+    {
+     "t": "E-signature",
+     "w": 1
+    },
+    {
+     "t": "Video calls",
+     "w": 0
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "topic": "platform",
+   "q": "A client’s field team works away from the office. What can you promise?",
+   "o": [
+    {
+     "t": "A read-only mobile app",
+     "w": 0
+    },
+    {
+     "t": "A mobile app that only has chat",
+     "w": 0.5
+    },
+    {
+     "t": "Desktop only",
+     "w": 0
+    },
+    {
+     "t": "A full mobile app, including CRM and automation, with no loss of features",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "topics": {
+  "platform": {
+   "title": "The Alaio platform and the pitch",
+   "lesson": [
+    1,
+    "Welcome: Alaio in numbers"
+   ],
+   "links": [
+    [
+     "https://www.bitrix24.com/tools/",
+     "All Alaio tools",
+     "Page"
+    ],
+    [
+     "https://www.bitrix24.com/uses/",
+     "Use cases by role and industry",
+     "Page"
+    ]
+   ],
+   "hd": "",
+   "yt": "overview"
+  },
+  "brand": {
+   "title": "The Alaio brand and company story",
+   "lesson": [
+    1,
+    "Welcome: Bitrix24 is becoming Alaio"
+   ],
+   "links": [
+    [
+     "https://www.bitrix24.com/testimonials/",
+     "Customer success stories",
+     "Page"
+    ]
+   ],
+   "hd": "",
+   "yt": "Alaio rebrand"
+  },
+  "pricing": {
+   "title": "How pricing works",
+   "lesson": [
+    2,
+    "What you sell: plans and savings"
+   ],
+   "links": [
+    [
+     "https://www.bitrix24.com/prices/",
+     "Plans and pricing",
+     "Page"
+    ]
+   ],
+   "hd": "plans payment",
+   "yt": "pricing plans"
+  },
+  "plans": {
+   "title": "Plans, Free plan and Vibe+",
+   "lesson": [
+    2,
+    "What you sell: plans and savings"
+   ],
+   "links": [
+    [
+     "https://www.bitrix24.com/prices/",
+     "Plans and pricing",
+     "Page"
+    ]
+   ],
+   "hd": "free plan",
+   "yt": "plans comparison"
+  },
+  "work": {
+   "title": "Tasks, projects and documents",
+   "lesson": [
+    2,
+    "What you sell: what’s inside"
+   ],
+   "links": [
+    [
+     "https://www.bitrix24.com/tools/tasks_and_projects/",
+     "Tasks and projects",
+     "Page"
+    ],
+    [
+     "https://www.bitrix24.com/tools/communications/",
+     "Communications tools",
+     "Page"
+    ],
+    [
+     "https://helpdesk.bitrix24.com/search.php?q=e-signature",
+     "Helpdesk: e-signature",
+     "Helpdesk"
+    ]
+   ],
+   "hd": "tasks Gantt",
+   "yt": "tasks and projects"
+  },
+  "vibecode": {
+   "title": "Alaio Vibecode",
+   "lesson": [
+    2,
+    "What you sell: Vibecode, Cloud and clients"
+   ],
+   "links": [
+    [
+     "https://helpdesk.bitrix24.com/open/25980703/",
+     "Alaio Vibecode: getting started",
+     "Helpdesk"
+    ],
+    [
+     "https://helpdesk.bitrix24.com/open/25981887/",
+     "What tasks Vibecode can solve",
+     "Helpdesk"
+    ],
+    [
+     "https://vibecode.bitrix24.com",
+     "Alaio Vibecode platform",
+     "Tool"
+    ]
+   ],
+   "hd": "Vibecode",
+   "yt": "Vibecode"
+  },
+  "deploy": {
+   "title": "Cloud, On-premise and data hosting",
+   "lesson": [
+    2,
+    "What you sell: Cloud or On-premise?"
+   ],
+   "links": [
+    [
+     "https://www.bitrix24.com/self-hosted/",
+     "Alaio On-premise",
+     "Page"
+    ]
+   ],
+   "hd": "Cloud vs On-premise",
+   "yt": "cloud vs on-premise"
+  },
+  "ai": {
+   "title": "AI in Alaio: CoPilot",
+   "lesson": [
+    2,
+    "What you sell: what’s inside"
+   ],
+   "links": [],
+   "hd": "CoPilot",
+   "yt": "CoPilot AI"
+  },
+  "crm": {
+   "title": "CRM and automation",
+   "lesson": [
+    2,
+    "What you sell: what’s inside"
+   ],
+   "links": [
+    [
+     "https://www.bitrix24.com/tools/crm/",
+     "CRM tools",
+     "Page"
+    ]
+   ],
+   "hd": "CRM automation rules",
+   "yt": "CRM tutorial"
+  }
+ }
+}

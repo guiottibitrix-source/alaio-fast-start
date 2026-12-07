@@ -5,7 +5,7 @@ import { loadLessons } from '../lib/content.js';
 import { pickLang } from '../lib/langs.js';
 
 const lessons = loadLessons('en');
-const openAll = (s, id) => lessons.find(l => l.id === id).parts.reduce((st, _, i) => { st = c.openPart(st, lessons, id, i); for (let k = 0; k < 2; k++) st = c.tickPart(st, lessons, id, i, 6); return st; }, s);
+const openAll = (s, id) => lessons.find(l => l.id === id).parts.reduce((st, _, i) => { st = c.readPart(st, lessons, id, i); return st; }, s);
 const allOk = (s, id) => { const o = openAll(s, id); return lessons.find(l => l.id === id).checks.reduce((st, _, i) => c.setCheck(st, lessons, id, i, 'ok'), o); };
 
 test('lessons unlock in sequence', () => {
@@ -39,16 +39,16 @@ test('language fallback', () => {
   assert.equal(pickLang('pt'), 'pt-BR'); assert.equal(pickLang('pt-PT'), 'pt-BR'); assert.equal(pickLang('de-AT'), 'de'); assert.equal(pickLang('fr-CA'), 'en'); assert.equal(pickLang('xx'), 'en');
 });
 
-test('the check stays closed until every part of the lesson was opened', () => {
+test('the check stays closed until every part was scrolled to its end (old 10 s progress still counts)', () => {
   let s = c.emptyState();
   assert.throws(() => c.setCheck(s, lessons, 1, 0, 'ok'), { code: 'parts_pending' });
   assert.throws(() => c.completeLesson(s, lessons, 1), { code: 'parts_pending' });
   const n = lessons[0].parts.length;
-  for (let i = 0; i < n - 1; i++) { s = c.openPart(s, lessons, 1, i); s = c.tickPart(s, lessons, 1, i, 6); s = c.tickPart(s, lessons, 1, i, 6); }
+  for (let i = 0; i < n - 1; i++) s = c.readPart(s, lessons, 1, i);
   assert.throws(() => c.setCheck(s, lessons, 1, 0, 'ok'), { code: 'parts_pending' });
   s = c.openPart(s, lessons, 1, n - 1);
-  s = c.tickPart(s, lessons, 1, n - 1, 6); assert.equal(c.allPartsOpened(s, lessons[0]), false, 'opening is not reading');
-  s = c.tickPart(s, lessons, 1, n - 1, 6);
+  assert.equal(c.allPartsOpened(s, lessons[0]), false, 'opening is not reading');
+  s = c.readPart(s, lessons, 1, n - 1);
   assert.equal(c.allPartsOpened(s, lessons[0]), true);
   assert.doesNotThrow(() => c.setCheck(s, lessons, 1, 0, 'ok'));
   assert.throws(() => c.openPart(s, lessons, 2, 0), { code: 'lesson_locked' });
@@ -75,5 +75,9 @@ test('link badges: bronze on completion, silver at the minimum, gold with essent
 test('a link click only counts after its part was read, and tiers never go down', () => {
   const k = c.lessonLinks(lessons[0])[0]; let s = c.openPart(c.emptyState(), lessons, 1, k.part);
   s = c.recordLink(s, lessons, 1, k.url); assert.equal(c.linkStats(s, lessons[0]).opened, 0);
-  s = c.tickPart(c.tickPart(s, lessons, 1, k.part, 6), lessons, 1, k.part, 6); assert.equal(c.linkStats(s, lessons[0]).opened, 1);
+  s = c.readPart(s, lessons, 1, k.part); assert.equal(c.linkStats(s, lessons[0]).opened, 1);
+});
+test('legacy progress (10+ seconds) still counts as read', () => {
+  const s = { lessons: { 1: { checks: {}, secs: { 0: 12 } } }, confirmed: false };
+  assert.equal(c.isRead(s, 1, 0), true); assert.equal(c.isRead(s, 1, 1), false);
 });

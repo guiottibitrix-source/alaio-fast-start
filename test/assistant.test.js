@@ -38,6 +38,22 @@ test('assistant keeps only valid source numbers, cleans leaked fields, shows Hel
   assert.deepEqual(b.sources, []); assert.equal(b.helpdesk.home, 'https://helpdesk.bitrix24.de/'); assert.equal(b.helpdesk.results.length, 1);
 });
 
+test('scope guard: off-topic questions get a refusal with no sources, Helpdesk or web links', async () => {
+  const a = await mk({ onTopic: false, answer: '', sources: [1], helpdesk: [1], web: [], technical: true, covered: true }).answer({ lang: 'pt-BR', message: 'receita de carbonara' });
+  assert.equal(a.onTopic, false); assert.match(a.answer, /Alaio/); assert.deepEqual(a.sources, []); assert.equal(a.helpdesk, null); assert.equal(a.web, null);
+});
+test('assistant reads Helpdesk articles, mentions them and offers web results and search links', async () => {
+  let seen = '';
+  const asst = createAssistant({ faq: fakeFaq, getLesson: () => null,
+    ai: { configured: true, chatJson: async m => { seen = m.at(-1).content; return { onTopic: true, answer: 'See the Helpdesk article "H".', sources: [], helpdesk: [1], web: [1, 9], technical: true, covered: true }; } },
+    helpdesk: async () => [{ title: 'H', url: 'https://helpdesk.bitrix24.com/open/1/' }], article: async () => 'Step one: open CRM.',
+    web: { search: async () => [{ title: 'W', url: 'https://www.bitrix24.com/x', snippet: 's' }] } });
+  const r = await asst.answer({ lang: 'en', message: 'how do I set up automation rules?' });
+  assert.match(seen, /\[H1\] H\nStep one: open CRM\./); assert.match(seen, /\[W1\] W/);
+  assert.deepEqual(r.helpdesk.results.map(x => x.title), ['H']); assert.deepEqual(r.web.results.map(x => x.title), ['W']);
+  assert.ok(r.web.links.some(l => l.kind === 'youtube' && l.url.startsWith('https://www.youtube.com/results?')));
+});
+
 test('API: assistant validates input, requires auth, is rate limited; FAQ sync is admin-only', async () => {
   const assistant = { ready: () => true, answer: async () => ({ answer: 'ok', sources: [], helpdesk: null }) };
   let synced = 0; const faq = { configured: () => true, status: async () => ({ configured: true, syncing: false, langs: {} }), sync: async () => { synced++; }, hasData: async () => true, stale: async () => false };

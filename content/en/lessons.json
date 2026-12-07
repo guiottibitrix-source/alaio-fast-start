@@ -651,6 +651,14 @@
      "src": "/assets/ecosystem.html",
      "title": "Alaio ecosystem map"
     }
+   },
+   {
+    "h": "Self-assessment: how well do you know Alaio?",
+    "w": "full",
+    "text": [
+     "Twenty quick questions about the platform you will be selling. It is not graded and nothing is locked: it just shows where you stand today and what to read next. Take it again whenever you like."
+    ],
+    "quiz": true
    }
   ],
   "resources": [
@@ -750,6 +758,14 @@
      5,
      6,
      7
+    ],
+    "vis": "motif"
+     },
+   {
+    "t": "Self-assessment",
+    "d": "How well do you know Alaio? Find your level",
+    "sec": [
+     9
     ],
     "vis": "motif"
    }
