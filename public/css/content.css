@@ -505,8 +505,9 @@ html[data-theme="dark"] .qo.on{background:#fff;border-color:#fff;color:#251E49} 
 .qtrack i[style*="left:100%"]{margin-left:-22px}
 .qlv{display:flex;justify-content:space-between;margin-top:10px;font:600 11px var(--font);color:var(--text-3)}
 .qlv .on{color:var(--text-1);font-weight:700}
-.qlevel{margin:0;font:600 clamp(28px,4vw,36px)/1.1 var(--font-display);color:var(--text-1)}
-.qlevel small{font:500 16px var(--font);color:var(--text-3);margin-left:8px}
+.quiz h3.qlevel{margin:10px 0 0;font:700 clamp(32px,5vw,44px)/1.05 var(--font-display);letter-spacing:-.01em;color:var(--text-1);display:block}
+.quiz h3.qlevel small{display:inline;font:500 18px var(--font);color:var(--text-3);margin-left:10px}
+.quiz h3.qlevel+.qdesc{margin:-8px 0 8px;font-size:16px;max-width:46em}
 .qlist{display:grid;gap:10px}
 .qs{border-radius:22px;padding:12px 16px 6px;background:color-mix(in srgb,var(--tc) 12%,var(--k-card,var(--card)));border:1px solid color-mix(in srgb,var(--tc) 40%,var(--k-card,var(--card)))}
 .qsh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
