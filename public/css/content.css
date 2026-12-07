@@ -482,54 +482,46 @@ html[data-theme="light"] .tc:hover path[fill^="url("]{fill:#fff}
 @keyframes ecopulse{50%{background:rgba(37,30,73,.16)}}
 @media (max-width:720px){.embedbox{border-radius:22px}.embedbox iframe{height:640px}.ecodock{flex-direction:column;align-items:stretch;gap:6px;padding:12px}.ecodock h4 small{display:none}.ecodock button{min-width:78px}}
 
-/* self-assessment quiz: a neutral Midnight Ink window inside the lesson block (same look in light and dark); only the study cards carry colour */
-.quiz{margin-top:18px;padding:clamp(18px,3vw,28px);border-radius:var(--radius-xl,22px);position:relative;overflow:hidden;color:#fff;
-  background:linear-gradient(160deg,#2B2452,#1E1840);
-  --text-1:#fff;--text-2:rgba(255,255,255,.86);--text-3:rgba(255,255,255,.66);--border:rgba(255,255,255,.3);--card-2:rgba(255,255,255,.1);--accent:#fff;--accent-ink:#251E49;box-shadow:0 14px 40px rgba(37,30,73,.28)}
-.quiz .caption,.quiz .hint{color:var(--text-2)}
-.quiz .btn.primary{background:#fff;color:#251E49;border-color:#fff}
-.quiz .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
-.quiz .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.qladder{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.qladder li{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:var(--radius-lg);border:1px solid var(--border);background:rgba(255,255,255,.08);font-size:12.5px}
-.qladder li i{font:700 11px var(--font);font-style:normal;color:var(--text-3)}
-.qladder li b{font:700 13.5px var(--font-display);color:#fff}
-.qladder li.on{background:#fff;border-color:#fff} .qladder li.on b,.qladder li.on i{color:#251E49}
-.qintro .caption{margin:0 0 16px;font-size:15px}
-.qprog{display:flex;align-items:center;gap:14px;font:600 13px var(--font);color:var(--text-2)}
-.qprog .qbar{flex:1}
-.qbar{height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
-.qbar i{display:block;height:100%;border-radius:99px;background:#fff;transition:width .3s}
-.qq{font:700 clamp(18px,2.4vw,22px)/1.3 var(--font-display);margin:20px 0 14px;color:#fff}
-.qopts{display:grid;gap:10px}
-.qo{display:flex;gap:12px;align-items:flex-start;text-align:start;padding:13px 16px;border-radius:var(--radius-lg);border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:500 14.5px/21px var(--font);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
-.qo:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.7)}
-.qo i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);font:700 12px var(--font);font-style:normal;color:#fff}
-.qo.on{background:#fff;border-color:#fff;color:#251E49;transform:scale(.99)}
-.qo.on i{background:#251E49;border-color:#251E49;color:#fff}
-.qres{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.qbadge{flex:none;width:92px;height:92px;border-radius:26px;display:grid;place-items:center;background:#fff;color:#251E49;font:800 38px var(--font-display);box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.qrt{flex:1 1 260px;min-width:0}
-.qkick{font:700 11.5px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
-.qlevel{margin:2px 0 4px;font:800 clamp(26px,4vw,34px)/1.1 var(--font-display);color:#fff}
-.qrt p{margin:0 0 8px;color:var(--text-2)}
-.qscore{font:500 15px var(--font);color:#fff} .qscore strong{font:800 22px var(--font-display)}
-.qres + .qbar{margin-top:18px}
-.qlearn{margin-top:26px} .qlearn h3{margin:0 0 12px;color:#fff}
-/* one card per topic, in the colour and icon of its Alaio tool */
-.qs{--ti:#251E49;display:flex;gap:14px;align-items:flex-start;margin-top:12px;padding:14px 16px;border-radius:var(--radius-lg);background:#fff;color:#251E49;border-inline-start:6px solid var(--tc);box-shadow:0 6px 18px rgba(0,0,0,.14)}
-.qsi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--tc);color:var(--tcf)}
-.qsb{min-width:0;flex:1}
-.qs h4{margin:2px 0 10px;font:700 15px var(--font-display);color:#251E49} .qs .hint{font-weight:500;color:rgba(37,30,73,.62)}
-.qslinks{display:flex;flex-wrap:wrap;gap:8px}
-.qs .alink{background:color-mix(in srgb,var(--tc) 16%,#fff);color:#251E49;border:1px solid color-mix(in srgb,var(--tc) 45%,#fff)}
-.qs .alink:hover{background:color-mix(in srgb,var(--tc) 30%,#fff)}
-.qs .alink svg{color:color-mix(in srgb,var(--tc) 70%,#251E49)}
-.qrev{margin-top:22px;border-top:1px solid var(--border);padding-top:14px} .qrev summary{cursor:pointer;font:700 14px var(--font-display);color:#fff}
-.qrl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
-.qr{padding:12px 14px;border-radius:var(--radius-lg);border:1px solid var(--border);background:rgba(255,255,255,.08)}
-.qr.full{border-color:rgba(255,255,255,.75)} .qr.zero{border-style:dashed}
-.qrh{display:flex;gap:10px;align-items:flex-start} .qrn{flex:none;font:700 12px var(--font);color:var(--text-3);min-width:18px} .qrq{flex:1;font:600 14px/20px var(--font);color:#fff}
-.qr .stage-pill{background:rgba(255,255,255,.16);color:#fff}
-.qra{margin-top:6px;font-size:13.5px;color:var(--text-2)} .qra.best{color:#fff} .qra .qrk{font-weight:700;margin-inline-end:4px}
-@media (max-width:720px){.qladder{grid-template-columns:1fr 1fr}.qbadge{width:72px;height:72px;font-size:30px;border-radius:20px}}
+/* self-assessment quiz: a calm card; the question takes the glow of its tool (like the lesson cards), the result lists materials per topic */
+.quiz{position:relative;margin-top:18px;display:flex;flex-direction:column;gap:16px;color:var(--text-1)}
+.quiz .qdesc{margin:0;color:var(--text-2);font-size:15px}
+.quiz.qq{overflow:hidden;padding:24px 26px 26px;border-radius:28px;background:var(--k-card,var(--card));border:1px solid var(--border)}
+.quiz.qq:after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:var(--tc);opacity:.34;pointer-events:none}
+.qtag{display:flex;align-items:center;gap:10px;position:relative;z-index:1;font:600 13px var(--font);color:var(--text-1)}
+.qtag i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tc);color:var(--tcf)}
+.qtag span{margin-left:auto;margin-right:56px;color:var(--text-3);white-space:nowrap}.qtag{min-width:0}@media (max-width:620px){.qtag span{margin-right:44px}}
+.qtitle{position:relative;z-index:1;margin:0;font:600 clamp(22px,3vw,28px)/1.2 var(--font-display);color:var(--text-1)}
+.qopts{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qo{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:92px;padding:14px 16px;border-radius:20px;border:1.5px solid var(--border);background:var(--k-card,var(--card));color:var(--text-1);font:500 14.5px/20px var(--font);text-align:start;cursor:pointer;transition:border-color .15s,background .15s}
+.qo i{font:700 11px var(--font);font-style:normal;color:var(--text-3)}
+.qo:hover{border-color:color-mix(in srgb,var(--text-1) 45%,var(--border))}
+.qo.on{background:#251E49;border-color:#251E49;color:#fff} .qo.on i{color:#fff}
+html[data-theme="dark"] .qo.on{background:#fff;border-color:#fff;color:#251E49} html[data-theme="dark"] .qo.on i{color:#251E49}
+.quiz .qback{background:transparent;box-shadow:none;position:relative;z-index:1;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--text-3);font:600 13px var(--font);cursor:pointer;padding:2px 0}
+.qback svg{transform:scaleX(-1)} .qback:hover{color:var(--text-1)}
+.qscale{padding-right:6px}
+.qtrack{position:relative;height:8px;border-radius:9px;background:linear-gradient(90deg,#A677FC,#7438E3 40%,#FF8AF3 75%,#FFD972)}
+.qtrack i{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;border:5px solid #251E49;box-shadow:0 2px 8px rgba(37,30,73,.3)}
+.qtrack i[style*="left:100%"]{margin-left:-22px}
+.qlv{display:flex;justify-content:space-between;margin-top:10px;font:600 11px var(--font);color:var(--text-3)}
+.qlv .on{color:var(--text-1);font-weight:700}
+.qlevel{margin:0;font:600 clamp(28px,4vw,36px)/1.1 var(--font-display);color:var(--text-1)}
+.qlevel small{font:500 16px var(--font);color:var(--text-3);margin-left:8px}
+.qlist{display:grid;gap:10px}
+.qs{border-radius:22px;padding:12px 16px 6px;background:color-mix(in srgb,var(--tc) 12%,var(--k-card,var(--card)));border:1px solid color-mix(in srgb,var(--tc) 40%,var(--k-card,var(--card)))}
+.qsh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.qsh i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tc);color:var(--tcf)}
+.qsh b{font:600 15px var(--font-display);color:var(--text-1)}
+.qlr{display:flex;align-items:baseline;gap:8px;padding:7px 0;font-size:13px;border-top:1px solid color-mix(in srgb,var(--tc) 35%,transparent);color:var(--text-2);text-decoration:none}
+.qlr i{display:inline-grid;align-self:center;color:var(--text-3)}
+.qlr b{font:700 10.5px var(--font);text-transform:uppercase;letter-spacing:.06em;min-width:64px;color:var(--text-1)}
+.qlr span{flex:1;min-width:0}
+.qlr.two{gap:16px;padding:7px 0}.qlr.two a{display:flex;align-items:baseline;gap:8px;flex:1;min-width:0;color:var(--text-2);text-decoration:none}.qlr.two a i{display:inline-grid;align-self:center;color:var(--text-3)}.qlr.two a b{font:700 10.5px var(--font);text-transform:uppercase;letter-spacing:.06em;color:var(--text-1)}.qlr.two a:hover span{color:var(--text-1);text-decoration:underline}@media (max-width:620px){.qlr.two{flex-direction:column;gap:6px}}
+.qlr:hover span{color:var(--text-1);text-decoration:underline}
+.qfoot{display:flex;gap:10px}
+.qrev{border-top:1px solid var(--border);padding-top:12px} .qrev summary{cursor:pointer;font:600 13px var(--font);color:var(--text-3)}
+.qrl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.qr{padding:11px 14px;border-radius:16px;border:1px solid var(--border)} .qr.full{border-color:var(--text-2)} .qr.zero{border-style:dashed}
+.qrh{display:flex;gap:10px;align-items:flex-start} .qrn{flex:none;font:700 12px var(--font);color:var(--text-3);min-width:18px} .qrq{flex:1;font:600 14px/20px var(--font);color:var(--text-1)} .qrh em{font:600 11px var(--font);font-style:normal;color:var(--text-3)}
+.qra{margin-top:5px;font-size:13px;color:var(--text-2)} .qra.best{color:var(--text-1)} .qra .qrk{font-weight:700;margin-inline-end:4px}
+@media (max-width:620px){.qopts{grid-template-columns:1fr}.qlv span:not(.on){display:none}.qlv{justify-content:center}}

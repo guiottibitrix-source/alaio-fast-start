@@ -61,7 +61,7 @@ const FONT_LINKS = { ar: 'Noto+Sans+Arabic:wght@400;500;600', zh: 'Noto+Sans+SC:
 const REGION_BY_LANG = { 'pt-BR': 'BR', es: 'LATAM' };
 async function loadLang(lang) {
   const ui = await api('/api/ui/' + encodeURIComponent(lang));
-  S.lang = ui.lang; S.strings = ui.strings; S.shared = ui.shared; S.shared.ICON.arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
+  S.lang = ui.lang; S.strings = ui.strings; S.shared = ui.shared; S.shared.ICON.arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>'; S.shared.ICON.play = '<rect x="3" y="5.5" width="18" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5-4.5-2.5z"/>'; S.shared.ICON.search = '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
   S.pb = ui.playbook || null; S.partners = ui.partners || [];
   S.ui = { TEAM: ui.TEAM || [], MENTORS: ui.MENTORS || [], REGIONS: ui.REGIONS || {}, RULES: ui.RULES || [] };
   document.documentElement.lang = S.lang;
@@ -259,7 +259,7 @@ function updateCalc() {
 }
 
 /* ---------- self-assessment quiz (lesson 2, last part) ---------- */
-S.quiz = { data: null, answers: [], idx: -1, result: null, busy: false, error: false, review: false };
+S.quiz = { data: null, answers: [], idx: -1, result: null, busy: false, error: false };
 const lvlName = l => esc(l.name);
 async function quizLoad() {
   const Q = S.quiz; if (Q.data || Q.busy) return; Q.busy = true; Q.error = false;
@@ -267,42 +267,41 @@ async function quizLoad() {
   catch { Q.error = true; } finally { Q.busy = false; refreshQuiz(); }
 }
 function refreshQuiz() { const el = $('#quiz'); if (el) el.outerHTML = quizHTML(); }
-function quizLadder(cur) {
-  const L = S.quiz.data.levels;   // names only: the thresholds are not shown
-  return `<ol class="qladder">${L.map(l => `<li class="${l.id === cur ? 'on' : ''}"><i>${l.id}</i><b>${lvlName(l)}</b></li>`).join('')}</ol>`;
+const quizTool = q => tcStyle([q.tool?.color || '#7438E3', q.tool?.ink || '#FFFFFF']);
+function quizRows(g) {   // three short rows per topic: course, one article, videos + web
+  const row = (ic, kind, cap, url, internal) => `<a class="qlr" href="${esc(internal ? url : safeUrl(url))}"${internal ? '' : ' target="_blank" rel="noopener"'}><i>${svg(ic, 'currentColor', 15)}</i><b>${t(kind)}</b><span>${esc(cap)}</span></a>`;
+  const art = g.helpdesk[0] ? [g.helpdesk[0], 'buoy', 'quizKHelpdesk'] : g.links.find(x => x.kind === 'Helpdesk') ? [g.links.find(x => x.kind === 'Helpdesk'), 'buoy', 'quizKHelpdesk'] : g.links[0] ? [g.links[0], 'globe', 'quizKSite'] : null;
+  return (g.lesson ? row('book', 'quizKCourse', g.lesson.label, '#lesson-' + g.lesson.id, true) : '')
+    + (art ? row(art[1], art[2], art[0].title, art[0].url) : '')
+    + `<div class="qlr two"><a href="${esc(safeUrl(g.youtube))}" target="_blank" rel="noopener"><i>${svg('play', 'currentColor', 15)}</i><b>${t('quizKVideos')}</b><span>${esc(t('quizYouTube'))}</span></a><a href="${esc(safeUrl(g.web))}" target="_blank" rel="noopener"><i>${svg('search', 'currentColor', 15)}</i><b>${t('quizKWeb')}</b><span>${esc(t('quizWeb'))}</span></a></div>`;
 }
 function quizResultHTML(r) {
-  const Q = S.quiz.data, wt = w => (w === 1 ? ['quizCorrect', 'full'] : w === 0.5 ? ['quizPartial', 'half'] : ['quizWrong', 'zero']);
+  const Q = S.quiz.data, L = Q.levels, wt = w => (w === 1 ? ['quizCorrect', 'full'] : w === 0.5 ? ['quizPartial', 'half'] : ['quizWrong', 'zero']);
   const rev = r.review.map((x, i) => { const q = Q.questions[i], [lab, cls] = wt(x.weight);
-    return `<li class="qr ${cls}"><div class="qrh"><span class="qrn">${i + 1}</span><span class="qrq">${esc(q.q)}</span><span class="stage-pill ${cls === 'full' ? 'pill-violet' : cls === 'half' ? 'pill-muted' : 'pill-danger'}">${t(lab)}</span></div>
+    return `<li class="qr ${cls}"><div class="qrh"><span class="qrn">${i + 1}</span><span class="qrq">${esc(q.q)}</span><em>${t(lab)}</em></div>
       <div class="qra"><span class="qrk">${esc(t('quizYou'))}</span> ${esc(q.o[x.chosen])}</div>${x.weight < 1 ? `<div class="qra best"><span class="qrk">${esc(t('quizBest'))}</span> ${esc(q.o[x.best])}</div>` : ''}</li>`; }).join('');
-  const study = (r.study || []).map(g => `<div class="qs" style="${tcStyle([g.color || '#7438E3', g.ink || '#FFFFFF'])}"><span class="qsi">${svg(g.icon || 'book', 'currentColor', 20)}</span><div class="qsb"><h4>${esc(g.title)} <span class="hint">· ${esc(t('quizMissed', { list: g.missed.join(', ') }))}</span></h4><div class="qslinks">
-      ${g.lesson ? `<a class="alink" href="#lesson-${g.lesson.id}">${svg('check', 'currentColor', 13)}<span>${esc(t('quizLesson'))}: ${esc(g.lesson.label)}</span></a>` : ''}
-      ${g.links.map(x => alink(x.url, x.title)).join('')}${g.helpdesk.map(x => alink(x.url, `${t('quizHelpdesk')}: ${x.title}`)).join('')}
-      ${alink(g.youtube, t('quizYouTube'))}${alink(g.web, t('quizWeb'))}</div></div></div>`).join('');
-  return `<div class="quiz" id="quiz"><div class="qres"><div class="qbadge l${r.level.id}"><span>${r.level.id}</span></div><div class="qrt"><div class="qkick">${t('quizYourLevel')}</div><h3 class="qlevel">${lvlName(r.level)}</h3><p>${t('quizL' + r.level.id)}</p>
-    <div class="qscore"><strong>${r.score}</strong> / ${r.max} <span class="hint">· ${r.pct}% · ${t('quizPoints')}</span></div></div></div>
-    <div class="qbar" aria-hidden="true"><i style="width:${r.pct}%"></i></div>${quizLadder(r.level.id)}
-    <div class="qlearn"><h3>${t('quizLearn')}</h3>${study || `<p class="caption">${t('quizPerfect')}</p>`}</div>
-    <details class="qrev"><summary>${t('quizReview')}</summary><ol class="qrl">${rev}</ol></details>
-    <div class="actions"><button class="btn ghost" type="button" data-qretake>${t('quizRetake')}</button></div></div>`;
+  const study = (r.study || []).map(g => `<div class="qs" style="${tcStyle([g.color || '#7438E3', g.ink || '#FFFFFF'])}"><div class="qsh"><i>${svg(g.icon || 'book', 'currentColor', 18)}</i><b>${esc(g.title)}</b></div>${quizRows(g)}</div>`).join('');
+  return `<div class="quiz" id="quiz"><div class="qscale"><div class="qtrack"><i style="left:${(r.level.id - 1) * 25}%"></i></div><div class="qlv">${L.map(l => `<span class="${l.id === r.level.id ? 'on' : ''}">${lvlName(l)}</span>`).join('')}</div></div>
+    <h3 class="qlevel">${lvlName(r.level)} <small>${r.score} / ${r.max}</small></h3><p class="qdesc">${t('quizL' + r.level.id)}</p>
+    ${study ? `<div class="qlist">${study}</div>` : `<p class="qdesc">${t('quizPerfect')}</p>`}
+    <div class="qfoot"><button class="btn ghost" type="button" data-qretake>${svg('reset', 'currentColor', 15)} ${t('quizRetake')}</button></div>
+    <details class="qrev"><summary>${t('quizReview')}</summary><ol class="qrl">${rev}</ol></details></div>`;
 }
 function quizHTML() {
   const Q = S.quiz;
-  if (!Q.data) { setTimeout(quizLoad, 0); return `<div class="quiz" id="quiz">${Q.error ? `<p class="caption">${t('quizError')}</p><button class="btn ghost" type="button" data-qreload>${t('quizReload')}</button>` : `<p class="caption">${t('quizLoading')}</p>`}</div>`; }
+  if (!Q.data) { setTimeout(quizLoad, 0); return `<div class="quiz" id="quiz">${Q.error ? `<p class="qdesc">${t('quizError')}</p><button class="btn ghost" type="button" data-qreload>${t('quizReload')}</button>` : `<p class="qdesc">${t('quizLoading')}</p>`}</div>`; }
   if (Q.result && Q.idx < 0) return quizResultHTML(Q.result);
   const n = Q.data.questions.length;
-  if (Q.idx < 0) return `<div class="quiz" id="quiz"><div class="qintro"><p class="caption">${t('quizIntro', { n })}</p><button class="btn primary" type="button" data-qstart>${t('quizStart')}</button></div></div>`;
+  if (Q.idx < 0) return `<div class="quiz" id="quiz"><p class="qdesc">${t('quizIntro', { n })}</p><button class="btn primary" type="button" data-qstart>${t('quizStart')}</button></div>`;
   const q = Q.data.questions[Q.idx], cur = Q.answers[Q.idx];
-  return `<div class="quiz" id="quiz"><div class="qprog"><span>${t('quizQ', { n: Q.idx + 1, total: n })}</span><div class="qbar"><i style="width:${(Q.idx / n) * 100}%"></i></div></div>
-    <h3 class="qq">${esc(q.q)}</h3><div class="qopts" role="radiogroup" aria-label="${esc(q.q)}">${q.o.map((o, i) => `<button type="button" class="qo${cur === i ? ' on' : ''}" role="radio" aria-checked="${cur === i}" data-qopt="${i}"><i>${'ABCD'[i]}</i><span>${esc(o)}</span></button>`).join('')}</div>
-    <div class="actions">${Q.idx && !Q.busy ? `<button class="btn ghost" type="button" data-qprev>${t('quizPrev')}</button>` : ''}</div></div>`;
+  return `<div class="quiz qq" id="quiz" style="${quizTool(q)}"><div class="qtag"><i>${svg(q.tool?.icon || 'book', 'currentColor', 16)}</i>${esc(q.tool?.title || '')}<span>${Q.idx + 1} / ${n}</span></div>
+    <h3 class="qtitle">${esc(q.q)}</h3><div class="qopts" role="radiogroup" aria-label="${esc(q.q)}">${q.o.map((o, i) => `<button type="button" class="qo${cur === i ? ' on' : ''}" role="radio" aria-checked="${cur === i}" data-qopt="${i}"><i>${'ABCD'[i]}</i><span>${esc(o)}</span></button>`).join('')}</div>
+    ${Q.idx && !Q.busy ? `<button class="qback" type="button" data-qprev>${svg('arrow', 'currentColor', 14)} ${t('quizPrev')}</button>` : ''}</div>`;
 }
 async function quizAct(el) {
-  const Q = S.quiz; if (!Q.data) return false;
+  const Q = S.quiz; if (!Q.data) { if (el.closest('[data-qreload]')) { Q.busy = false; quizLoad(); return true; } return false; }
   if (el.closest('[data-qreload]')) { Q.busy = false; Q.data = null; quizLoad(); return true; }
-  if (el.closest('[data-qstart]')) { Q.idx = 0; Q.result = null; Q.answers = Q.data.questions.map(() => null); refreshQuiz(); return true; }
-  if (el.closest('[data-qretake]')) { Q.idx = 0; Q.result = null; Q.answers = Q.data.questions.map(() => null); refreshQuiz(); $('#quiz')?.scrollIntoView({ block: 'nearest' }); return true; }
+  if (el.closest('[data-qstart]') || el.closest('[data-qretake]')) { Q.idx = 0; Q.result = null; Q.answers = Q.data.questions.map(() => null); refreshQuiz(); $('#quiz')?.scrollIntoView({ block: 'nearest' }); return true; }
   const o = el.closest('[data-qopt]');
   if (o) {   // choosing an option moves straight on to the next question (the last one sends the answers)
     if (Q.busy) return true;
