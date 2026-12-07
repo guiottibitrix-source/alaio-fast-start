@@ -464,3 +464,8 @@ html[data-theme="light"] .tm .tn{color:#251E49}
 html:not([data-theme="light"]) .tc path[fill^="url("]{fill:#fff}
 html[data-theme="light"] .tc path[fill^="url("]{fill:#7438E3}
 html[data-theme="light"] .tc:hover path[fill^="url("]{fill:#fff}
+
+/* mapa do ecossistema (iframe) */
+.embedbox{margin:18px 0 6px;border-radius:28px;overflow:hidden;border:1px solid var(--border);height:clamp(660px,88vh,900px);background:var(--card)}
+.embedbox iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:720px){.embedbox{height:720px;border-radius:22px}}

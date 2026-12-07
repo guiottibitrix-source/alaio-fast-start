@@ -11,8 +11,11 @@ const t = (k, v) => { let s = S.strings[k] ?? k; if (v) for (const [a, b] of Obj
 const THEMES = ['auto', 'light', 'dark'];
 const themeMode = () => { const m = LS.get('afs-theme'); return THEMES.includes(m) ? m : 'light'; };
 const resolveTheme = m => { if (m !== 'auto') return m; const h = new Date().getHours(); return (matchMedia('(prefers-color-scheme: dark)').matches || h >= 19 || h < 6) ? 'dark' : 'light'; };
+const syncEco = f => { try { f.contentDocument.documentElement.dataset.theme = document.documentElement.dataset.theme; } catch {} };
+document.addEventListener('load', e => { if (e.target.matches?.('iframe.eco')) syncEco(e.target); }, true);
 function applyTheme() {
   const th = resolveTheme(themeMode()); document.documentElement.dataset.theme = th;
+  document.querySelectorAll('iframe.eco').forEach(syncEco);
   const logo = $('#logoimg'); if (logo) logo.src = th === 'dark' ? '/assets/brand/fast-start-dark.svg' : '/assets/brand/fast-start-light.svg';
   const b = $('#themebtn'); if (b) { const lbl = t('theme' + { auto: 'Auto', light: 'Light', dark: 'Dark' }[themeMode()]); b.title = b.ariaLabel = t('themeLabel') + ': ' + lbl; b.innerHTML = themeIcon(themeMode()); }
 }
@@ -176,6 +179,7 @@ function sectionHTML(s, pos = 0, flip = false, partNo = 1) {
   if (s.fig) b += `<div class="fig">${FIG[s.fig]}</div>${s.figCap ? `<div class="fig-cap">${s.figCap}</div>` : ''}`;
   if (s.steps) b += `<ol class="steps">${s.steps.map(([ti, x]) => `<li><b>${ti}</b>${x}</li>`).join('')}</ol>`;
   if (s.items) b += itemsHTML(s.items, !!s.steps);
+  if (s.embed) b += `<div class="embedbox"><iframe class="eco" src="${esc(s.embed.src)}" title="${esc(s.embed.title || '')}" loading="lazy"></iframe></div>`;
   if (s.playbook) b += playbookHTML();
   if (s.deal) b += `<div class="deal"><i class="dd d1"></i><i class="dd d2"></i><i class="dd d3"></i><i class="dd d4"></i><div class="side"><h4>${t('alaioBrings')}</h4><ul class="points">${s.deal.alaio.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="side partner"><h4>${t('youBring')}</h4><ul class="points">${s.deal.partner.map(x => `<li>${x}</li>`).join('')}</ul></div></div><div class="principle">${s.principle}</div>`;
   if (s.plan) b += `<div class="journey">${s.plan.map(p => `<div class="stage"><div class="days">${p.d}</div><div class="t">${p.t}</div><p>${p.p}</p>${p.l ? `<ul>${p.l.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>`;

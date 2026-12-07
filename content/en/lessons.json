@@ -639,6 +639,18 @@
      "Real scenarios by role and industry on the <a class=\"ext\" href=\"https://www.bitrix24.com/uses/\" target=\"_blank\" rel=\"noopener\">Use cases</a> page",
      "Defining your ideal client is covered in the Partner Growth Course"
     ]
+   },
+   {
+    "h": "The Alaio ecosystem: explore the tools",
+    "w": "full",
+    "text": [
+     "One platform, more than 100 tools. Explore the map the way a client would see it: each color is a product family, and the stars mark the strongest starting points for a first conversation.",
+     "Click a product to zoom in, then click a group to read what is inside. Use the search box when a client asks “do you have…?”, switch on Starting points to see which tools open the best conversations, or press Tour for a guided walk."
+    ],
+    "embed": {
+     "src": "/assets/ecosystem.html",
+     "title": "Alaio ecosystem map"
+    }
    }
   ],
   "resources": [
@@ -725,6 +737,7 @@
     "t": "What’s inside, what sells",
     "d": "The product and the arguments that work",
     "sec": [
+     8,
      3,
      4
     ],
