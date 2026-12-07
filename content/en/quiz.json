@@ -164,22 +164,22 @@
   {
    "id": 8,
    "topic": "plans",
-   "q": "A company with 40 people needs a paid cloud plan. Which is the smallest one that fits its user limit?",
+   "q": "A company with 40 people needs a paid cloud plan. Which is the smallest plan that fits?",
    "o": [
     {
-     "t": "Basic (up to 5 users)",
+     "t": "Basic",
      "w": 0
     },
     {
-     "t": "Professional (up to 100 users)",
+     "t": "Professional",
      "w": 0.5
     },
     {
-     "t": "Enterprise (from 250 users)",
+     "t": "Enterprise",
      "w": 0
     },
     {
-     "t": "Standard (up to 50 users)",
+     "t": "Standard",
      "w": 1
     }
    ]
@@ -481,7 +481,10 @@
     ]
    ],
    "hd": "",
-   "yt": "overview"
+   "yt": "overview",
+   "color": "#FF7073",
+   "ink": "#251E49",
+   "icon": "home"
   },
   "brand": {
    "title": "The Alaio brand and company story",
@@ -497,7 +500,10 @@
     ]
    ],
    "hd": "",
-   "yt": "Alaio rebrand"
+   "yt": "Alaio rebrand",
+   "color": "#A677FC",
+   "ink": "#251E49",
+   "icon": "medal"
   },
   "pricing": {
    "title": "How pricing works",
@@ -513,7 +519,10 @@
     ]
    ],
    "hd": "plans payment",
-   "yt": "pricing plans"
+   "yt": "pricing plans",
+   "color": "#FFC800",
+   "ink": "#251E49",
+   "icon": "pct"
   },
   "plans": {
    "title": "Plans, Free plan and Vibe+",
@@ -529,7 +538,10 @@
     ]
    ],
    "hd": "free plan",
-   "yt": "plans comparison"
+   "yt": "plans comparison",
+   "color": "#FFC800",
+   "ink": "#251E49",
+   "icon": "bag"
   },
   "work": {
    "title": "Tasks, projects and documents",
@@ -555,7 +567,10 @@
     ]
    ],
    "hd": "tasks Gantt",
-   "yt": "tasks and projects"
+   "yt": "tasks and projects",
+   "color": "#EE5EA0",
+   "ink": "#251E49",
+   "icon": "check"
   },
   "vibecode": {
    "title": "Alaio Vibecode",
@@ -581,7 +596,10 @@
     ]
    ],
    "hd": "Vibecode",
-   "yt": "Vibecode"
+   "yt": "Vibecode",
+   "color": "#FF9900",
+   "ink": "#251E49",
+   "icon": "bolt"
   },
   "deploy": {
    "title": "Cloud, On-premise and data hosting",
@@ -597,7 +615,10 @@
     ]
    ],
    "hd": "Cloud vs On-premise",
-   "yt": "cloud vs on-premise"
+   "yt": "cloud vs on-premise",
+   "color": "#5869EE",
+   "ink": "#FFFFFF",
+   "icon": "globe"
   },
   "ai": {
    "title": "AI in Alaio: CoPilot",
@@ -607,7 +628,10 @@
    ],
    "links": [],
    "hd": "CoPilot",
-   "yt": "CoPilot AI"
+   "yt": "CoPilot AI",
+   "color": "#A677FC",
+   "ink": "#251E49",
+   "icon": "spark"
   },
   "crm": {
    "title": "CRM and automation",
@@ -623,7 +647,10 @@
     ]
    ],
    "hd": "CRM automation rules",
-   "yt": "CRM tutorial"
+   "yt": "CRM tutorial",
+   "color": "#5869EE",
+   "ink": "#FFFFFF",
+   "icon": "users"
   }
  }
 }
